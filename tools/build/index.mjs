@@ -11,7 +11,9 @@ async function copyResources(directory = source, prefix = '') {
         const file = prefix + entry.name;
         if (entry.isDirectory()) {
             await copyResources(new URL(entry.name + '/', directory), file + '/');
-        } else if (/\.(?:html|json|png|jpe?g|svg|ico|wav|mp3|m4a|txt)$/.test(entry.name)) {
+        } else if (
+            /\.(?:html|json|webmanifest|png|jpe?g|svg|ico|wav|mp3|m4a|txt)$/.test(entry.name)
+        ) {
             const target = new URL(file, output);
             await mkdir(new URL('.', target), { recursive: true });
             await cp(new URL(entry.name, directory), target);

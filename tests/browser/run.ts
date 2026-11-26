@@ -1,6 +1,7 @@
 import { activateControl, menuPresented } from './control-navigation.ts';
 import { prepareControl } from './control-navigation.ts';
 import { checkSeo } from './seo.ts';
+import { checkPwa } from './pwa.ts';
 import { checkGameLayout } from './game-layout.ts';
 import { checkDeviceDetection } from './device-detection.ts';
 import { MOBILE_USER_AGENT } from './devices.ts';
@@ -4163,9 +4164,10 @@ if (process.argv.includes('--vr-only')) {
     }
     process.exit(0);
 }
-if (process.argv.includes('--seo-only')) {
+if (process.argv.includes('--seo-only') || process.argv.includes('--pwa-only')) {
+    const check = process.argv.includes('--pwa-only') ? checkPwa : checkSeo;
     try {
-        await checkSeo(browser, 'Chromium');
+        await check(browser, 'Chromium');
     } finally {
         await browser.close();
     }
@@ -4175,7 +4177,7 @@ if (process.argv.includes('--seo-only')) {
     ] as const) {
         const session = await engine.launch({ headless: true });
         try {
-            await checkSeo(session, name);
+            await check(session, name);
         } finally {
             await session.close();
         }

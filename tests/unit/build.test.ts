@@ -121,6 +121,47 @@ test('build publishes a complete static dist without changing source files or le
     assert.ok(!html.includes('<!-- platform-picker-prerender -->'));
     assert.ok(html.includes('data-prerendered'));
     assert.match(html, /<link rel="describedby" href="\.\/llms\.txt"/);
+    const manifestHref = html.match(/<link rel="manifest" href="([^"]+)"/)?.[1];
+    assert.ok(manifestHref, 'Browsers must discover the installable app manifest');
+    assert.match(manifestHref, /^\.\/manifest\.webmanifest\?v=[\da-f]{16}$/);
+    const manifestBytes = await readFile(new URL('dist/manifest.webmanifest', root));
+    assert.equal(
+        new URL(manifestHref, 'https://example.com/exolon/').searchParams.get('v'),
+        createHash('sha256').update(manifestBytes).digest('hex').slice(0, 16),
+    );
+    const manifest: {
+        id: string;
+        name: string;
+        short_name: string;
+        start_url: string;
+        scope: string;
+        display: string;
+        icons: { src: string; sizes: string; type: string; purpose: string }[];
+    } = JSON.parse(manifestBytes.toString());
+    assert.equal(manifest.name, 'Exolon');
+    assert.equal(manifest.short_name, 'Exolon');
+    assert.equal(manifest.display, 'standalone');
+    for (const base of ['https://example.com/', 'https://example.com/exolon/']) {
+        const url: URL = new URL(manifestHref, base);
+        assert.equal(new URL(manifest.id, url).href, base, 'Stable app identity');
+        assert.equal(new URL(manifest.scope, url).href, base, 'Scope stays under deployment');
+        assert.equal(new URL(manifest.start_url, url).href, base, 'Start at the platform picker');
+    }
+    for (const size of [192, 512]) {
+        const icon = manifest.icons.find((item) => item.sizes === `${size}x${size}`);
+        assert.ok(icon, `Installability requires a ${size}px icon`);
+        assert.equal(icon.type, 'image/png');
+        assert.equal(icon.purpose, 'any');
+        const url = new URL(icon.src, 'https://example.com/exolon/manifest.webmanifest');
+        assert.ok(url.pathname.startsWith('/exolon/assets/images/shared/icons/'));
+        const bytes = await readFile(new URL('dist/' + url.pathname.slice(8), root));
+        assert.equal(bytes.readUInt32BE(16), size);
+        assert.equal(bytes.readUInt32BE(20), size);
+        assert.equal(
+            url.searchParams.get('v'),
+            createHash('sha256').update(bytes).digest('hex').slice(0, 16),
+        );
+    }
     const sitemap = await readFile(new URL('dist/sitemap.xml', root), 'utf8');
     assert.match(sitemap, /xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9"/);
     assert.deepEqual(

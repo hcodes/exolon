@@ -17,6 +17,13 @@ if (!canonical || new URL(canonical).protocol !== 'https:')
 const picker = renderToString(
     createElement('main', { class: 'game-app game-app_selecting' }, createElement(PlatformPicker)),
 );
+const manifestUrl = new URL('manifest.webmanifest', output);
+const manifest = JSON.parse(await readFile(manifestUrl, 'utf8'));
+for (const icon of manifest.icons) {
+    const version = contentVersion(await readFile(new URL(icon.src, manifestUrl)));
+    icon.src += '?v=' + version;
+}
+await writeFile(manifestUrl, JSON.stringify(manifest, null, 4) + '\n');
 await writeFile(index, await versionHtml(html.replace(marker, () => picker)));
 await writeFile(
     new URL('sitemap.xml', output),
