@@ -60,6 +60,12 @@ export async function checkPlatformPicker(browser: Browser, name: string) {
                 await page.goto('http://127.0.0.1:8091/?level=41' + (legacy ? '&legacy=1' : ''));
                 await page.locator('[data-platform=retro][aria-disabled=false]').waitFor();
                 assert.equal(await page.locator('#platform-picker').isVisible(), true);
+                const cpcHref = await page.locator('[data-platform="cpc"]').getAttribute('href');
+                assert.ok(cpcHref);
+                assert.equal(
+                    new URL(cpcHref, page.url()).searchParams.get('platform'),
+                    'amstrad-cpc',
+                );
                 assert.deepEqual(
                     await page
                         .locator('[data-platform]')

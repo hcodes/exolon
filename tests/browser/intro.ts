@@ -44,7 +44,7 @@ export async function checkIntro(
             try {
                 await openGame(
                     page,
-                    `http://127.0.0.1:8091/?platform=${mode}&level=41${legacy ? '&legacy=1' : ''}`,
+                    `http://127.0.0.1:8091/?platform=${mode === 'cpc' ? 'amstrad-cpc' : mode}&level=41${legacy ? '&legacy=1' : ''}`,
                 );
                 assert.equal(await page.locator('#game').getAttribute('data-intro'), null);
                 assert.equal(await page.locator('#game').getAttribute('data-menu'), 'title');

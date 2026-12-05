@@ -13,7 +13,7 @@ import {
     supportsVrGame,
 } from '../services/game-loader.ts';
 import { unlockAudioContext, disposeAudioContext } from '../services/audio-context.ts';
-import { readGameIdentity, readLaunchPlatform } from '../utils/game-launch.ts';
+import { launchPlatformQuery, readGameIdentity, readLaunchPlatform } from '../utils/game-launch.ts';
 import { readLaunchOptions } from '../utils/settings.ts';
 import { preferences } from '../services/preferences.ts';
 import { createEventScope } from '../lib/events.ts';
@@ -66,7 +66,7 @@ export function mountGame(options: MountOptions = {}) {
         clearLaunchStatus();
         if (mode) {
             const url = new URL(window.location.href);
-            url.searchParams.set('platform', mode);
+            url.searchParams.set('platform', launchPlatformQuery(mode));
             window.history.replaceState(null, '', url);
         }
     }
@@ -132,7 +132,7 @@ export function mountGame(options: MountOptions = {}) {
             pendingContext = undefined;
             clearLaunchStatus();
             const url = new URL(window.location.href);
-            url.searchParams.set('platform', mode);
+            url.searchParams.set('platform', launchPlatformQuery(mode));
             window.history.replaceState(null, '', url);
             render(
                 <App

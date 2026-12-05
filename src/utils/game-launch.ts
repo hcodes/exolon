@@ -4,8 +4,13 @@ import type { GraphicsMode } from '../types/ui.ts';
 
 export type GameIdentity = 'classic' | 'amiga' | 'atari-st' | 'vr';
 export type LaunchPlatform = GraphicsMode | Exclude<GameIdentity, 'classic'>;
+export function launchPlatformQuery(mode: string): string {
+    return mode === 'cpc' ? 'amstrad-cpc' : mode;
+}
 export function readLaunchPlatform(search: string): LaunchPlatform | undefined {
     const requested = (new URLSearchParams(search).get('platform') || '').trim().toLowerCase();
+    if (requested === 'amstrad-cpc') return 'cpc';
+    if (requested === 'cpc') return undefined;
     const value = requested === 'zx-spectrum' ? 'retro' : requested;
     if (value === 'amiga' || value === 'atari-st' || value === 'vr') return value;
     return GRAPHICS_MODES.includes(value as GraphicsMode) ? (value as GraphicsMode) : undefined;

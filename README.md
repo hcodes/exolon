@@ -6,17 +6,17 @@ Exolon in TypeScript and Preact, using Canvas 2D and Web Audio: five worlds, 125
 
 ## Ported platforms and modes
 
-- 🌈 ZX Spectrum
-- 💾 Commodore 64
-- 🖥️ Amstrad CPC
-- ⌨️ Sharp MZ-800
-- 🔴 Amiga
-- 🕹️ Atari ST
-- 🎮 Game Boy
-- 🎨 Game Boy Color
-- ✨ Remastered
-- 🌓 Split — side-by-side graphics modes
-- 🥽 Exolon VR — a separate Three.js/WebXR diorama in the Remastered style
+- 🌈 [ZX Spectrum](https://hcodes.github.io/exolon/?platform=zx-spectrum)
+- 💾 [Commodore 64](https://hcodes.github.io/exolon/?platform=c64)
+- 🖥️ [Amstrad CPC](https://hcodes.github.io/exolon/?platform=amstrad-cpc)
+- ⌨️ [Sharp MZ-800](https://hcodes.github.io/exolon/?platform=sharp-mz800)
+- 🔴 [Amiga](https://hcodes.github.io/exolon/?platform=amiga)
+- 🕹️ [Atari ST](https://hcodes.github.io/exolon/?platform=atari-st)
+- 🎮 [Game Boy](https://hcodes.github.io/exolon/?platform=gameboy)
+- 🎨 [Game Boy Color](https://hcodes.github.io/exolon/?platform=gameboy-color)
+- ✨ [Remastered](https://hcodes.github.io/exolon/?platform=remastered)
+- 🌓 [Split](https://hcodes.github.io/exolon/?platform=split) — side-by-side graphics modes
+- 🥽 [Exolon VR](https://hcodes.github.io/exolon/?platform=vr) — a separate Three.js/WebXR diorama in the Remastered style
 
 Remastered shares 35 saved object families across 54 static block IDs and all 125 screens. Its single `objects.png` atlas preserves original colors, transparent openings, native repeating segments and source foreground masks; mines and the moving pump reuse the operations atlas. Original references, generation prompts, masters and the comparison catalog are documented in [the object artwork archive](originals/images/remastered/objects-2026-11-28/README.md).
 
@@ -37,7 +37,7 @@ Normal builds copy saved artwork without image generation or archive inputs. To 
 
 On HTTPS (or localhost), supporting browsers can offer **Install Exolon** in the address bar or browser menu. On iPhone/iPad, use Safari's Share → Add to Home Screen. The installed app opens in a standalone window at the platform picker. Installation availability is controlled by the browser; this does not add offline play or a Service Worker. The web app manifest and its icons use relative, content-versioned URLs, including deployments under `/exolon/`. Check with `npm run check:browser -- --pwa-only`; Chromium also validates installability through DevTools, while all three engines check metadata, icon decoding and the launch URL. These checks do not exercise an OS installation dialog.
 
-Open a platform directly with `?platform=<name>`: `zx-spectrum` (or `retro`), `c64`, `cpc`, `sharp-mz800`, `amiga`, `atari-st`, `remastered`, `gameboy`, `gameboy-color`, `split` or `vr`. For example, `?platform=c64&level=41` opens the C64 title at screen 41. Without a valid `platform`, the home page shows the platform picker. The former `game` and `graphics` parameters are no longer supported. VR opens only after modern secure-context WebXR and WebGL 2 checks pass; otherwise the picker stays available. Direct links may need a first user action to enable audio. Home → Platforms returns to the picker without immediately reopening the linked platform. Check with `npm run check:browser -- --platform-picker-only`.
+Open a platform directly with `?platform=<name>`: `zx-spectrum` (or `retro`), `c64`, `amstrad-cpc`, `sharp-mz800`, `amiga`, `atari-st`, `remastered`, `gameboy`, `gameboy-color`, `split` or `vr`. For example, `?platform=c64&level=41` opens the C64 title at screen 41. Without a valid `platform`, the home page shows the platform picker. The former `platform=cpc`, `game` and `graphics` URL forms are no longer supported. VR opens only after modern secure-context WebXR and WebGL 2 checks pass; otherwise the picker stays available. Direct links may need a first user action to enable audio. Home → Platforms returns to the picker without immediately reopening the linked platform. Check with `npm run check:browser -- --platform-picker-only`.
 
 The Home button stays at the top-left screen edge on every platform and in both orientations. It opens a compact popup below the button, without a heading or close controls. Navigation actions stay in one horizontal row, scrolling on narrow screens; Platforms comes first and returns to the initial launch screen. Start game, Controls, Scores, Pause/Resume, Restart and Menu appear as applicable. Press Home again, click outside or press Escape/Back to close the popup. Settings contains graphics, audio, CHEAT MODE, display and VR view options, plus a Controls reference for keyboard, TV remote and VR controller buttons. Opening either popup pauses an active game; closing it resumes only the game it paused, unless focus, visibility, tracking or controller loss revoked resumption. Home and Settings never open together. Check with `npm run check:browser -- --home-only` and `npm run check:browser -- --settings-panel-only`.
 

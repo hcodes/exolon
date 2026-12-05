@@ -42,14 +42,21 @@ test('platform query selects every supported mode, with ZX Spectrum naming and c
         'gameboy-color',
         'split',
     ]) {
-        assert.equal(readLaunchOptions('?platform=' + mode, 'retro').graphicsMode, mode);
+        const platform = mode === 'cpc' ? 'amstrad-cpc' : mode;
+        assert.equal(readLaunchOptions('?platform=' + platform, 'retro').graphicsMode, mode);
     }
     assert.equal(readLaunchOptions('?platform=zx-spectrum', 'remastered').graphicsMode, 'retro');
     assert.equal(readLaunchOptions('?platform=Remastered', 'c64').graphicsMode, 'remastered');
 });
 
 test('absent or invalid graphics preserve the saved preference, with a safe default for invalid storage', () => {
-    for (const query of ['', '?platform=', '?platform=unknown', '?platform=%3Cscript%3E']) {
+    for (const query of [
+        '',
+        '?platform=',
+        '?platform=unknown',
+        '?platform=%3Cscript%3E',
+        '?platform=cpc',
+    ]) {
         assert.equal(readLaunchOptions(query, 'gameboy-color').graphicsMode, 'gameboy-color');
         assert.equal(readLaunchOptions(query, null).graphicsMode, 'retro');
     }
@@ -60,7 +67,7 @@ test('existing zero-based debug screen links retain their semantics and valid le
     assert.equal(readLaunchOptions('?screen=25', 'retro').screenIndex, 0);
     assert.equal(readLaunchOptions('?level=41&debug=1&screen=25', 'retro').screenIndex, 40);
     assert.equal(readLaunchOptions('?debug=1&screen=999', 'retro').screenIndex, 124);
-    assert.deepEqual(readLaunchOptions('?level=125&platform=cpc', 'c64'), {
+    assert.deepEqual(readLaunchOptions('?level=125&platform=amstrad-cpc', 'c64'), {
         screenIndex: 124,
         graphicsMode: 'cpc',
     });

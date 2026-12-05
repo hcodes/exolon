@@ -11,7 +11,7 @@ export async function checkDirectLaunch(browser: Browser, name: string) {
             ['zx-spectrum', 'retro', '256'],
             ['retro', 'retro', '256'],
             ['c64', 'c64', '256'],
-            ['cpc', 'cpc', '256'],
+            ['amstrad-cpc', 'cpc', '256'],
             ['sharp-mz800', 'sharp-mz800', '320'],
             ['remastered', 'remastered', '1024'],
             ['gameboy', 'gameboy', '256'],
@@ -43,7 +43,10 @@ export async function checkDirectLaunch(browser: Browser, name: string) {
                 );
                 assert.equal(await page.locator('#settings-panel').isVisible(), false);
                 const address = new URL(page.url());
-                assert.equal(address.searchParams.get('platform'), mode);
+                assert.equal(
+                    address.searchParams.get('platform'),
+                    mode === 'cpc' ? 'amstrad-cpc' : mode,
+                );
                 assert.equal(address.searchParams.get('test'), 'keep');
                 assert.equal(address.hash, '#game');
                 await openHome(page);
@@ -58,7 +61,13 @@ export async function checkDirectLaunch(browser: Browser, name: string) {
                 await page.close();
             }
         }
-        for (const query of ['', 'platform=', 'platform=unknown', 'game=amiga&graphics=c64']) {
+        for (const query of [
+            '',
+            'platform=',
+            'platform=unknown',
+            'platform=cpc',
+            'game=amiga&graphics=c64',
+        ]) {
             const page = await browser.newPage();
             try {
                 await page.route('https://mc.yandex.ru/**', (route) =>

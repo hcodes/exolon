@@ -4,6 +4,7 @@ import {
     readGameIdentity,
     readLaunchPlatform,
     LAUNCH_CHOICES,
+    launchPlatformQuery,
 } from '../../src/utils/game-launch.ts';
 import { GRAPHICS_MODES } from '../../src/constants/graphics.ts';
 import { PLATFORM_CHOICES } from '../../src/constants/platforms.ts';
@@ -91,6 +92,7 @@ test('direct launch requires a valid platform and normalizes its public name', (
         '',
         '?platform=',
         '?platform=unknown',
+        '?platform=cpc',
         '?level=41',
         '?game=amiga&graphics=c64',
     ])
@@ -98,5 +100,10 @@ test('direct launch requires a valid platform and normalizes its public name', (
     assert.equal(readLaunchPlatform('?platform=%20ZX-Spectrum%20'), 'retro');
     assert.equal(readLaunchPlatform('?platform=Remastered'), 'remastered');
     assert.equal(readLaunchPlatform('?platform=Atari-ST'), 'atari-st');
+    assert.equal(readLaunchPlatform('?platform=%20AMSTRAD-CPC%20'), 'cpc');
+    assert.equal(LAUNCH_CHOICES.find((choice) => choice.mode === 'cpc')?.query, 'amstrad-cpc');
+    assert.equal(launchPlatformQuery('cpc'), 'amstrad-cpc');
+    for (const mode of [...GRAPHICS_MODES, 'amiga', 'atari-st', 'vr'])
+        if (mode !== 'cpc') assert.equal(launchPlatformQuery(mode), mode);
     assert.equal(readLaunchPlatform('?platform=c64&game=amiga&graphics=cpc'), 'c64');
 });

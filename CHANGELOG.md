@@ -3,6 +3,10 @@ First public release.
 
 ## 05.12.2026
 
+- Add direct launch links for all platforms and modes to the README list.
+
+- Rename the Amstrad CPC launch URL to `platform=amstrad-cpc` across direct entry, picker links and Version changes. Retain the internal `cpc` graphics identifier, stored preferences and resource paths; the former `platform=cpc` value now opens the platform picker.
+
 - Record compression of the remaining 11 JPEG images and consolidate the favicon's shared yellow fill, saving 179,863 bytes (10.9%) across these assets. Preserve every decoded JPEG pixel and dimension, along with all favicon paths and effective fills.
 
 - Verify archived PNGs and native banners by dimensions and decoded RGBA hashes instead of encoded file bytes, retaining all 31 previous image samples and independent references captured from verified pre-compression Git sources. Keep exact byte checks for other original resources and preserve historical source hashes. Support optimized grayscale PNGs, including the one-bit Sharp banner; test that re-encoding passes while color, alpha and dimension mutations fail.

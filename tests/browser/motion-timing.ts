@@ -120,7 +120,9 @@ export async function checkMotionTiming(browser: Browser, name: string) {
             await page.keyboard.up('Space');
         };
         try {
-            await page.goto(`http://127.0.0.1:8091/?platform=cpc${legacy ? '&legacy=1' : ''}`);
+            await page.goto(
+                `http://127.0.0.1:8091/?platform=amstrad-cpc${legacy ? '&legacy=1' : ''}`,
+            );
             await page.locator('#new-game:not([disabled])').waitFor({ state: 'attached' });
             await page.locator('#game').focus();
             await page.keyboard.press('Enter');
