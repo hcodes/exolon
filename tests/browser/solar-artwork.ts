@@ -23,6 +23,12 @@ export async function checkSolarArtwork(browser: Browser, name: string) {
         await page.route(`**/reference-solar/${body}.png`, (route) =>
             route.fulfill({ contentType: 'image/png', body: bytes }),
         );
+        const jpeg = await readFile(
+            new URL(`../../src/assets/images/remastered/art/${body}.jpg`, import.meta.url),
+        );
+        await page.route(`**/reference-solar/${body}.jpg`, (route) =>
+            route.fulfill({ contentType: 'image/jpeg', body: jpeg }),
+        );
     }
     try {
         await page.goto('http://127.0.0.1:8091/');
@@ -35,8 +41,14 @@ export async function checkSolarArtwork(browser: Browser, name: string) {
             const artwork = await loader.loadRemasteredSpaceArtwork(document, sprites);
             if (!artwork?.moon || !artwork.solarSystem)
                 throw Error('JPEG/alpha artwork must decode');
-            const results: { name: string; alphaDifferences: number; meanColorError: number }[] =
-                [];
+            const results: {
+                name: string;
+                alphaDifferences: number;
+                meanColorError: number;
+                meanEdgeError: number;
+                backgroundSamples: number;
+                backgroundPeak: number;
+            }[] = [];
             for (const [name, source] of [
                 ['moon', artwork.moon],
                 ['solar-system', artwork.solarSystem],
@@ -49,21 +61,70 @@ export async function checkSolarArtwork(browser: Browser, name: string) {
                 const context = canvas.getContext('2d')!;
                 context.drawImage(original, 0, 0);
                 const before = context.getImageData(0, 0, 1254, 1254).data;
+                const jpeg = new Image();
+                jpeg.src = `./reference-solar/${name}.jpg`;
+                await jpeg.decode();
+                context.drawImage(jpeg, 0, 0);
+                const raw = context.getImageData(0, 0, 1254, 1254).data;
+                // Sample JPEG backgrounds where a surrounding 17px square is
+                // transparent in the PNG. Extra colored borders must fail too.
+                const coverage = new Uint32Array(1255 * 1255);
+                for (let y = 0; y < 1254; y++) {
+                    let row = 0;
+                    for (let x = 0; x < 1254; x++) {
+                        if (before[(y * 1254 + x) * 4 + 3]) row++;
+                        coverage[(y + 1) * 1255 + x + 1] = coverage[y * 1255 + x + 1] + row;
+                    }
+                }
+                let backgroundSamples = 0,
+                    backgroundPeak = 0;
+                for (let y = 8; y < 1246; y += 4)
+                    for (let x = 8; x < 1246; x += 4) {
+                        const visible =
+                            coverage[(y + 9) * 1255 + x + 9] -
+                            coverage[(y - 8) * 1255 + x + 9] -
+                            coverage[(y + 9) * 1255 + x - 8] +
+                            coverage[(y - 8) * 1255 + x - 8];
+                        if (visible) continue;
+                        backgroundSamples++;
+                        const offset = (y * 1254 + x) * 4;
+                        backgroundPeak = Math.max(
+                            backgroundPeak,
+                            raw[offset],
+                            raw[offset + 1],
+                            raw[offset + 2],
+                        );
+                    }
                 context.clearRect(0, 0, 1254, 1254);
                 context.drawImage(source, 0, 0);
                 const after = context.getImageData(0, 0, 1254, 1254).data;
                 let alphaDifferences = 0,
                     error = 0,
-                    weight = 0;
+                    weight = 0,
+                    edgeError = 0,
+                    edgeWeight = 0;
                 for (let offset = 0; offset < before.length; offset += 4) {
                     if (before[offset + 3] !== after[offset + 3]) alphaDifferences++;
                     const alpha = before[offset + 3] / 255;
                     weight += alpha * 3;
-                    for (let channel = 0; channel < 3; channel++)
-                        error +=
+                    for (let channel = 0; channel < 3; channel++) {
+                        const difference =
                             Math.abs(before[offset + channel] - after[offset + channel]) * alpha;
+                        error += difference;
+                        if (alpha >= 16 / 255 && alpha <= 240 / 255) {
+                            edgeError += difference;
+                            edgeWeight += alpha;
+                        }
+                    }
                 }
-                results.push({ name, alphaDifferences, meanColorError: error / weight });
+                results.push({
+                    name,
+                    alphaDifferences,
+                    meanColorError: error / weight,
+                    meanEdgeError: edgeError / edgeWeight,
+                    backgroundSamples,
+                    backgroundPeak,
+                });
             }
             return results;
         });
@@ -72,6 +133,15 @@ export async function checkSolarArtwork(browser: Browser, name: string) {
             assert.ok(
                 image.meanColorError < 6,
                 `${image.name} JPEG color error ${image.meanColorError}`,
+            );
+            assert.ok(image.backgroundSamples > 100, `${image.name} has background coverage`);
+            assert.ok(
+                image.backgroundPeak <= 3,
+                `${image.name} hidden JPEG background must be black, peak ${image.backgroundPeak}`,
+            );
+            assert.ok(
+                image.meanEdgeError < 6,
+                `${image.name} translucent edge color error ${image.meanEdgeError}`,
             );
         }
         assert.equal(
@@ -89,7 +159,7 @@ export async function checkSolarArtwork(browser: Browser, name: string) {
             'Gameplay sprite atlases remain PNG',
         );
         console.log(
-            `PASS: ${name} JPEG Moon/planets preserve every alpha pixel; mean color errors ${result.map((item) => item.meanColorError.toFixed(2)).join('/')}.`,
+            `PASS: ${name} JPEG Moon/planets preserve every alpha pixel and clean backgrounds; mean color errors ${result.map((item) => item.meanColorError.toFixed(2)).join('/')}, translucent edge errors ${result.map((item) => item.meanEdgeError.toFixed(2)).join('/')}.`,
         );
     } finally {
         await page.close();

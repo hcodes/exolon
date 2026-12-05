@@ -1,0 +1,28 @@
+{
+  "created": "2026-12-05",
+  "reason": "Preserve recompressed copies separately and restore verified archival originals without changing independent test hashes",
+  "resources": [
+    {
+      "file": "originals/images/remastered/archive/intro-red-planet.jpg",
+      "sha256": "cec1a5bb8dd7f8b267eafc6750eca4294f40bdfa9a75cbd62f4e4568a54afdf2",
+      "bytes": 797423,
+      "restoredFrom": "78c847a6a7d087253498fa0e8fc03a2d1c350607",
+      "recompressed": {
+        "file": "intro-red-planet-recompressed.jpg",
+        "sha256": "7ba8bd12e9cbd6b65f8d61883d9cacfa9ca2a76d8ba4a2f5a751d0b060b8c2a5",
+        "bytes": 730810
+      }
+    },
+    {
+      "file": "originals/images/remastered/intro-green-weapon.jpg",
+      "sha256": "d54bcd1018ac5c2297f7fa669ae06eff748532f2410285fe80596e90302ce3fd",
+      "bytes": 862525,
+      "restoredFrom": "78c847a6a7d087253498fa0e8fc03a2d1c350607",
+      "recompressed": {
+        "file": "intro-green-weapon-recompressed.jpg",
+        "sha256": "c7f5f8f2e7a3b934864a15b79bdfc2d736c4b00853c06cf4b6b36af6ecfab3ae",
+        "bytes": 763600
+      }
+    }
+  ]
+}

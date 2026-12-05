@@ -2198,10 +2198,7 @@ function menuPlanets(c: CanvasRenderingContext2D, compact = false, art?: Remaste
         c.save();
         c.globalAlpha = compact ? 1 : cycle >= 34000 ? reappear : Math.min(1, (1 - progress) * 5);
         c.translate(px, py);
-        // The final approach stretches the surface along its inward trajectory.
-        const stretch = 1 + progress * progress * 1.6;
         if (progress > 0) c.rotate((Math.atan2(-dy, -dx) + turn) * progress);
-        c.scale(stretch, 1 / stretch);
         if (art)
             art.draw(
                 c,

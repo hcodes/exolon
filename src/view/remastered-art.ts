@@ -2,7 +2,11 @@ import type { HeroPose, Point, Rectangle, RemasteredArtwork } from '../types/gra
 import { traceAstronautBoot } from './astronaut.ts';
 import { createRemasteredEnemies } from './remastered-enemies.ts';
 import { createRemasteredOperations } from './remastered-operations.ts';
-import { createRemasteredObjects, OBJECT_CELLS } from './remastered-objects.ts';
+import {
+    createRemasteredObjects,
+    getRemasteredObjectFrame,
+    getRemasteredObjectPlacement,
+} from './remastered-objects.ts';
 import type { ObjectSprite } from './remastered-objects.ts';
 import { getRemasteredSpaceIndex } from './remastered-space.ts';
 import { spectrumPalette } from './palette.ts';
@@ -57,8 +61,8 @@ const OBJECT_ALIASES = {
 } as const;
 type Sprite = keyof typeof SPRITES | ObjectSprite | keyof typeof OBJECT_ALIASES;
 
-// Nozzle mouths measured in the current packed 256px ship cell, then converted
-// to its original 88x64 display space. Earlier artwork used different outlets.
+// Measured nozzle mouths in the ship's original 88x64 display space.
+// Atlas frame padding does not change these placement coordinates.
 const SHIP_PROFILE = {
     w: 88,
     h: 64,
@@ -67,12 +71,14 @@ const SHIP_PROFILE = {
         { x: (221.5 * 88) / 256, y: (217 * 64) / 256 },
     ],
 };
-// Cyan laser nozzle mouths in the packed 256px emitter cell.
+// Cyan laser nozzle mouths measured in the preceding normalized source cell.
+// Keep the same relative placement inside the new rectangular frame.
 const BEAM_PROFILE = {
     size: 256,
     outlets: { left: { x: 30, y: 235 }, right: { x: 224, y: 235 } },
 };
-// Measured amber glass in the packed 256px portal cell; no separate lamp fixtures.
+// Amber glass measured in the preceding normalized cell; sampling converts these
+// relative coordinates to the current rectangular frame, without stretching it.
 const PORTAL_PROFILE = {
     size: 256,
     lenses: [
@@ -89,23 +95,31 @@ export function createRemasteredArt(document: Document, images: RemasteredArtwor
     const enemies = createRemasteredEnemies(document, images.enemies);
     const operations = createRemasteredOperations(document, images.operations);
     const objects = createRemasteredObjects(document, images.objects);
-    const portalLamps = new Map<number, HTMLCanvasElement>();
+    const portalLamps = new Map<number, { surface: HTMLCanvasElement; crop: Rectangle }>();
     function portalLamp(index: number, ink: number) {
         const key = index * 8 + ink;
-        let surface = portalLamps.get(key);
-        if (surface) return surface;
+        const cached = portalLamps.get(key);
+        if (cached) return cached;
         const lens = PORTAL_PROFILE.lenses[index];
-        surface = document.createElement('canvas');
-        surface.width = Math.ceil(lens.w);
-        surface.height = Math.ceil(lens.h);
+        const frame = getRemasteredObjectFrame('portal');
+        const x = Math.floor((lens.x * frame.w) / PORTAL_PROFILE.size);
+        const y = Math.floor((lens.y * frame.h) / PORTAL_PROFILE.size);
+        const crop = {
+            x,
+            y,
+            w: Math.ceil(((lens.x + lens.w) * frame.w) / PORTAL_PROFILE.size) - x,
+            h: Math.ceil(((lens.y + lens.h) * frame.h) / PORTAL_PROFILE.size) - y,
+        };
+        const surface = document.createElement('canvas');
+        surface.width = crop.w;
+        surface.height = crop.h;
         const paint = surface.getContext('2d')!;
-        const cell = OBJECT_CELLS.portal;
         paint.drawImage(
             images.objects,
-            (cell % 6) * 256 + lens.x,
-            Math.floor(cell / 6) * 256 + lens.y,
-            lens.w,
-            lens.h,
+            frame.x + x,
+            frame.y + y,
+            crop.w,
+            crop.h,
             0,
             0,
             surface.width,
@@ -129,8 +143,9 @@ export function createRemasteredArt(document: Document, images: RemasteredArtwor
             }
             paint.putImageData(pixels, 0, 0);
         }
-        portalLamps.set(key, surface);
-        return surface;
+        const result = { surface, crop };
+        portalLamps.set(key, result);
+        return result;
     }
     function spaceImage(panel: number) {
         return panel < 12
@@ -178,19 +193,34 @@ export function createRemasteredArt(document: Document, images: RemasteredArtwor
                 (marker.y >= area.y + area.h / 2 ? 2 : 0) +
                 (marker.x >= area.x + area.w / 2 ? 1 : 0);
             const lens = PORTAL_PROFILE.lenses[index];
-            const x = area.x + (lens.x * area.w) / PORTAL_PROFILE.size;
-            const y = area.y + (lens.y * area.h) / PORTAL_PROFILE.size;
-            const w = (lens.w * area.w) / PORTAL_PROFILE.size,
-                h = (lens.h * area.h) / PORTAL_PROFILE.size;
+            const { destination, scale } = getRemasteredObjectPlacement('portal', area);
+            function drawLamp(ink: number) {
+                const { surface, crop } = portalLamp(index, ink);
+                c.drawImage(
+                    surface,
+                    destination.x + crop.x * scale,
+                    destination.y + crop.y * scale,
+                    crop.w * scale,
+                    crop.h * scale,
+                );
+            }
             const phase = Math.max(0, Number.isFinite(time) ? time : 0) / 800;
             const ink = (6 + Math.floor(phase)) & 7;
             const progress = phase - Math.floor(phase);
             const blend = progress * progress * (3 - 2 * progress);
             c.save();
-            c.drawImage(portalLamp(index, ink), x, y, w, h);
+            c.beginPath();
+            c.rect(
+                destination.x + (lens.x * destination.w) / PORTAL_PROFILE.size,
+                destination.y + (lens.y * destination.h) / PORTAL_PROFILE.size,
+                (lens.w * destination.w) / PORTAL_PROFILE.size,
+                (lens.h * destination.h) / PORTAL_PROFILE.size,
+            );
+            c.clip();
+            drawLamp(ink);
             if (blend > 0) {
                 c.globalAlpha *= blend;
-                c.drawImage(portalLamp(index, (ink + 1) & 7), x, y, w, h);
+                drawLamp((ink + 1) & 7);
             }
             c.restore();
         },
@@ -242,9 +272,11 @@ export function createRemasteredArt(document: Document, images: RemasteredArtwor
             );
         },
         drawShipEngines(c: CanvasRenderingContext2D, area: Rectangle, time: number, phase: number) {
+            const { destination } = getRemasteredObjectPlacement('ship', area);
             c.save();
-            c.translate(area.x, area.y);
-            c.scale(area.w / SHIP_PROFILE.w, area.h / SHIP_PROFILE.h);
+            c.translate(destination.x, destination.y);
+            const scale = destination.w / SHIP_PROFILE.w;
+            c.scale(scale, scale);
             const seconds = time * 0.001;
             for (const [index, outlet] of SHIP_PROFILE.outlets.entries()) {
                 const offset = phase + index * 2.17;
@@ -343,7 +375,7 @@ export function createRemasteredArt(document: Document, images: RemasteredArtwor
             return true;
         },
         reset() {
-            for (const lamp of portalLamps.values()) lamp.width = lamp.height = 0;
+            for (const { surface } of portalLamps.values()) surface.width = surface.height = 0;
             portalLamps.clear();
             objects.reset();
             enemies.reset();

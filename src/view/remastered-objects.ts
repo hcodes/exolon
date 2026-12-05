@@ -40,6 +40,80 @@ export const OBJECT_CELLS = {
     turret: 34,
 } as const;
 export type ObjectSprite = keyof typeof OBJECT_CELLS;
+// Original display rectangles, including transparent placement margins.
+const OBJECT_SIZES: Readonly<Record<ObjectSprite, readonly [number, number]>> = {
+    beamFoot: [24, 16],
+    beamEmitter: [40, 24],
+    ship: [88, 64],
+    planet: [32, 32],
+    crystalBed: [32, 24],
+    gantry: [88, 80],
+    yellowRock: [40, 64],
+    radar: [40, 64],
+    standingRocket: [32, 48],
+    portal: [32, 48],
+    supply: [16, 16],
+    spherePod: [32, 48],
+    grillePlatform: [64, 16],
+    rockColumn: [24, 40],
+    gantryColumn: [32, 56],
+    doubleLauncher: [32, 24],
+    thrusterPod: [24, 24],
+    suitChamber: [40, 56],
+    beaconHead: [32, 32],
+    beaconBase: [32, 40],
+    yellowEdging: [32, 8],
+    yellowColumn: [8, 32],
+    oreHopper: [32, 40],
+    crystalHill: [48, 24],
+    stageGate: [64, 120],
+    indicatorBracket: [24, 24],
+    upperTurret: [48, 16],
+    lowerLauncher: [48, 16],
+    mushroom: [24, 32],
+    barrel: [24, 32],
+    diagonalRail: [24, 24],
+    voltageTerminals: [64, 48],
+    circuitPlatform: [64, 16],
+    openColumn: [24, 40],
+    turret: [48, 40],
+};
+
+/** Largest integer-pixel frame with the original aspect ratio inside its cell. */
+export function getRemasteredObjectFrame(name: ObjectSprite): Rectangle {
+    const [width, height] = OBJECT_SIZES[name];
+    let a = width,
+        b = height;
+    while (b) {
+        const remainder = a % b;
+        a = b;
+        b = remainder;
+    }
+    const unitWidth = width / a,
+        unitHeight = height / a;
+    const scale = Math.floor(256 / Math.max(unitWidth, unitHeight));
+    const w = unitWidth * scale,
+        h = unitHeight * scale;
+    const index = OBJECT_CELLS[name];
+    return {
+        x: (index % 6) * 256 + Math.floor((256 - w) / 2),
+        y: Math.floor(index / 6) * 256 + Math.floor((256 - h) / 2),
+        w,
+        h,
+    };
+}
+
+export function getRemasteredObjectPlacement(name: ObjectSprite, area: Rectangle) {
+    const source = getRemasteredObjectFrame(name);
+    const scale = Math.min(area.w / source.w, area.h / source.h);
+    const w = source.w * scale,
+        h = source.h * scale;
+    return {
+        source,
+        scale,
+        destination: { x: area.x + (area.w - w) / 2, y: area.y + (area.h - h) / 2, w, h },
+    };
+}
 export const OBJECT_BLOCKS: Readonly<Record<number, ObjectSprite>> = {
     0: 'beamFoot',
     1: 'beamEmitter',
@@ -107,11 +181,20 @@ export function createRemasteredObjects(document: Document, image: HTMLImageElem
         area: Rectangle,
         attribute?: number,
     ) {
-        const index = OBJECT_CELLS[name];
-        const x = (index % 6) * 256;
-        const y = Math.floor(index / 6) * 256;
+        const { source, destination } = getRemasteredObjectPlacement(name, area);
+        const { x, y, w, h } = source;
         if (attribute === undefined) {
-            c.drawImage(image, x, y, 256, 256, area.x, area.y, area.w, area.h);
+            c.drawImage(
+                image,
+                x,
+                y,
+                w,
+                h,
+                destination.x,
+                destination.y,
+                destination.w,
+                destination.h,
+            );
             return;
         }
         const ink = Number.isFinite(attribute) ? attribute & 7 : 7;
@@ -119,10 +202,11 @@ export function createRemasteredObjects(document: Document, image: HTMLImageElem
         let surface = variants.get(key);
         if (!surface) {
             surface = document.createElement('canvas');
-            surface.width = surface.height = 256;
+            surface.width = w;
+            surface.height = h;
             const paint = surface.getContext('2d')!;
-            paint.drawImage(image, x, y, 256, 256, 0, 0, 256, 256);
-            const pixels = paint.getImageData(0, 0, 256, 256);
+            paint.drawImage(image, x, y, w, h, 0, 0, w, h);
+            const pixels = paint.getImageData(0, 0, w, h);
             const data = pixels.data;
             const color = ink === 7 ? '#ffffff' : spectrumPalette(ink | 64).base;
             const red = parseInt(color.slice(1, 3), 16) / 255;
@@ -146,7 +230,7 @@ export function createRemasteredObjects(document: Document, image: HTMLImageElem
             paint.putImageData(pixels, 0, 0);
             variants.set(key, surface);
         }
-        c.drawImage(surface, area.x, area.y, area.w, area.h);
+        c.drawImage(surface, destination.x, destination.y, destination.w, destination.h);
     }
     function repeat(
         c: CanvasRenderingContext2D,

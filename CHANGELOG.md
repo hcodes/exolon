@@ -3,6 +3,14 @@ First public release.
 
 ## 05.12.2026
 
+- Restore the two preserved Remastered intro JPEGs byte-for-byte from their verified Git originals after recompression broke the archival-resource test. Keep both recompressed copies in a separate archive with provenance; retain all independent expected hashes.
+
+- Bake the native aspect ratios of all 35 Remastered object families into their shared atlas, correcting the 29 rectangular families previously stored as squares. Draw cropped frames with a single uniform scale, retaining repeating sections, palette variants, mirrored rails, original placements and collision geometry. Update portal-glass sampling for the new frames and keep title planets round throughout their black-hole flight. Verify all families and all 125 screens against the preserved preceding artwork.
+
+- Rebuild the optional Moon and solar-system JPEGs from the preserved PNGs, clearing hidden and nearly transparent RGB without extending their silhouettes. Use full-resolution 4:4:4 color to reduce edge artifacts, preserve both alpha masks byte-for-byte and keep stars behind the planets. Check raw backgrounds and translucent edges against the independent PNGs.
+
+- Remove the redundant CHEAT MODE description from Settings and close the resulting space above its options.
+
 - Restore the five native platform banner PNGs byte-for-byte from their verified historical versions after recompression changed their encoding. Preserve the independent PNG/RGBA hashes and repair static social-preview generation without weakening tests or changing the artwork.
 
 - Move keyboard, TV remote and VR controller reference text into a shared Controls group in Settings. Remove the former Home/footer copies while preserving the original Controls/Define Keys entry, accessible game descriptions and live touch controls.

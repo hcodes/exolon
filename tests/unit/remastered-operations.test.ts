@@ -140,7 +140,7 @@ test('operation cells preserve colored artwork and their caller-owned destinatio
 });
 
 test('portal glass reuses painted lens crops, preserves white highlights and releases its tint cache', () => {
-    const { document, images, context, surfaces, paints, writes } = fixture([
+    const { document, images, context, surfaces, paints, writes, draws } = fixture([
         255, 250, 240, 255, 255, 180, 0, 128,
     ]);
     const art = createRemasteredArt(document, images);
@@ -148,7 +148,11 @@ test('portal glass reuses painted lens crops, preserves white highlights and rel
     const marker = { x: 176, y: 56 };
     art.drawPortalLamp(context, area, marker, 0);
     assert.equal(surfaces.length, 1);
-    assert.deepEqual(paints[0].args, [images.objects, 794.78, 362.46, 15.61, 15.64, 0, 0, 16, 16]);
+    assert.deepEqual(paints[0].args, [images.objects, 828, 362, 12, 16, 0, 0, 12, 16]);
+    assert.ok(
+        Math.abs((draws[0][3] as number) / 12 - (draws[0][4] as number) / 16) < 1e-10,
+        'Painted glass uses the same scale on both axes',
+    );
     assert.equal(writes.length, 0, 'Initial amber uses the painted glass without flattening it');
     art.drawPortalLamp(context, area, marker, 800);
     assert.ok(

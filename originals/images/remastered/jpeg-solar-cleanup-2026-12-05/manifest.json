@@ -1,0 +1,65 @@
+{
+  "created": "2026-12-05",
+  "quality": 0.9,
+  "width": 1254,
+  "height": 1254,
+  "transparentBackground": [
+    0,
+    0,
+    0
+  ],
+  "encoder": "libjpeg-turbo version 3.2.0 (build 20260630)",
+  "chromaSubsampling": "4:4:4",
+  "edgePadding": 0,
+  "minimumSeedAlpha": 16,
+  "images": [
+    {
+      "name": "moon",
+      "source": "../jpeg-solar-2026-12-05/previous-moon.png",
+      "sourceBytes": 1730245,
+      "sourceSha256": "74b16609aa7646b1ba85d31d756dad9161a2de47d90f0a41cfb17012940e5c88",
+      "previousColor": {
+        "file": "previous-moon.jpg",
+        "bytes": 355958,
+        "sha256": "c6bac67756196fb1a60ffdbc99be692f28d7b841d9dcd1d3210d85d2d6587ce7"
+      },
+      "files": [
+        {
+          "file": "moon.jpg",
+          "bytes": 394909,
+          "sha256": "67bf2265ed5e3a317b1a87ede302a565efc263fc80836bbf06ad9d8916a64772"
+        },
+        {
+          "file": "moon-alpha.png",
+          "bytes": 116833,
+          "sha256": "609ee9f1375a127a272b8964477d08f7f23509cd0b6068b002d154ce1a4fdbe9"
+        }
+      ],
+      "alphaUnchanged": true
+    },
+    {
+      "name": "solar-system",
+      "source": "../jpeg-solar-2026-12-05/previous-solar-system.png",
+      "sourceBytes": 2050455,
+      "sourceSha256": "d3026b45bee27c85f9c6d78896b77bacd3cf7cd9c1708fcaa968d2d8cb4f5acd",
+      "previousColor": {
+        "file": "previous-solar-system.jpg",
+        "bytes": 425538,
+        "sha256": "18139c0da9d0d6030c1a96733a0ecf749445ea8c07ce66a4e2a7c33467bc5ca9"
+      },
+      "files": [
+        {
+          "file": "solar-system.jpg",
+          "bytes": 437526,
+          "sha256": "2ddfe77092d8378c8631e6055a346f0f0d0b9119d7f91322d1ce6168812f02aa"
+        },
+        {
+          "file": "solar-system-alpha.png",
+          "bytes": 451977,
+          "sha256": "ca8596422510151b6e23277ad02da2319b200fbcee4c201d2396742033e18de4"
+        }
+      ],
+      "alphaUnchanged": true
+    }
+  ]
+}

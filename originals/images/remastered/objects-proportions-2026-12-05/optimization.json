@@ -1,0 +1,15 @@
+{
+  "created": "2026-12-05",
+  "operation": "External PNG recompression observed after atlas preparation",
+  "sourceSha256": "343be79ba4d1f692055e8d4490fabc6c016d09ccdcdafeb0c1297d38234f2f2e",
+  "sourceBytes": 2559321,
+  "file": "src/assets/images/remastered/art/objects.png",
+  "sha256": "4786af0c965e88ad61ade23f2c5fcd1c6bed2beb69f0ed6cf067acb84402db4a",
+  "bytes": 1979993,
+  "differences": {
+    "alpha": 0,
+    "visibleRgbChannels": 0,
+    "premultipliedChannels": 0,
+    "hiddenRgbChannels": 0
+  }
+}

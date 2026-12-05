@@ -226,6 +226,12 @@ export async function checkRemasteredTitle(browser: Browser, name: string) {
             const approaching = planets(7000);
             if (initialPlanets.length !== 17 || approaching.length !== 17)
                 throw Error('Planets must approach gradually before disappearing');
+            if (
+                [...initialPlanets, ...approaching].some((body) => Math.abs(body.w - body.h) > 1e-8)
+            )
+                throw Error(
+                    'Title planet sprites must retain their circular proportions during flight',
+                );
             function distance(planet: (typeof planetFrames)[number]) {
                 return Math.hypot(planet.x + planet.w / 2 - 128, planet.y + planet.h / 2 - 63);
             }

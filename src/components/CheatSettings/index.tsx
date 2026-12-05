@@ -7,9 +7,6 @@ export function CheatSettings() {
         <SettingsGroup label="CHEAT MODE">
             <div class="cheat-settings" id="cheat-settings">
                 <div class="cheat-settings__content">
-                    <p id="cheat-description" class="cheat-settings__description">
-                        Changes apply immediately. High scores are saved locally.
-                    </p>
                     <div class="cheat-settings__options">
                         <label class="cheat-settings__option">
                             <Checkbox

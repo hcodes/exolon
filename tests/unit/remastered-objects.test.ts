@@ -127,11 +127,38 @@ test('a single object sprite preserves its caller-owned rectangle and atlas cell
     const { image, document, context, draws, surfaces } = fixture();
     const objects = createRemasteredObjects(document, image);
     objects.draw(context, 'ship', { x: 10, y: 20, w: 88, h: 64 });
-    const index = OBJECT_CELLS.ship;
-    assert.deepEqual(draws, [
-        [image, (index % 6) * 256, Math.floor(index / 6) * 256, 256, 256, 10, 20, 88, 64],
-    ]);
+    assert.deepEqual(draws, [[image, 513, 36, 253, 184, 10, 20, 88, 64]]);
     assert.equal(surfaces.length, 0, 'Untinted masters must retain their painted material colors');
+});
+
+test('every object family scales uniformly even inside a differently shaped destination', () => {
+    const { image, document, context, draws } = fixture();
+    const objects = createRemasteredObjects(document, image);
+    for (const name of Object.keys(OBJECT_CELLS) as (keyof typeof OBJECT_CELLS)[]) {
+        for (const [w, h] of [
+            [96, 96],
+            [80, 48],
+            [24, 72],
+        ]) {
+            draws.length = 0;
+            objects.draw(context, name, { x: 10, y: 20, w, h });
+            const [, , , sw, sh, dx, dy, dw, dh] = draws[0] as [
+                HTMLImageElement,
+                number,
+                number,
+                number,
+                number,
+                number,
+                number,
+                number,
+                number,
+            ];
+            assert.ok(Math.abs(dw / sw - dh / sh) < 1e-10, `${name} changes proportions`);
+            assert.ok(
+                dx >= 10 && dy >= 20 && dx + dw <= 10 + w + 1e-10 && dy + dh <= 20 + h + 1e-10,
+            );
+        }
+    }
 });
 
 test('barrel stacks and short edging reuse native segments without stretching them', () => {

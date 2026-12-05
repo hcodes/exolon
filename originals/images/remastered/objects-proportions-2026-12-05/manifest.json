@@ -1,0 +1,537 @@
+{
+  "created": "2026-12-05",
+  "width": 1536,
+  "height": 1536,
+  "source": "previous-objects.png",
+  "sourceSha256": "3d7262d1f6e7286958ff2c8e249779e629e97faa3af3be5c00d0a9e36035e542",
+  "file": "src/assets/images/remastered/art/objects.png",
+  "sha256": "343be79ba4d1f692055e8d4490fabc6c016d09ccdcdafeb0c1297d38234f2f2e",
+  "bytes": 2559321,
+  "cells": [
+    {
+      "name": "beamFoot",
+      "index": 0,
+      "native": {
+        "w": 24,
+        "h": 16
+      },
+      "frame": {
+        "x": 0,
+        "y": 43,
+        "w": 255,
+        "h": 170
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "beamEmitter",
+      "index": 1,
+      "native": {
+        "w": 40,
+        "h": 24
+      },
+      "frame": {
+        "x": 256,
+        "y": 51,
+        "w": 255,
+        "h": 153
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "ship",
+      "index": 2,
+      "native": {
+        "w": 88,
+        "h": 64
+      },
+      "frame": {
+        "x": 513,
+        "y": 36,
+        "w": 253,
+        "h": 184
+      },
+      "resampling": "nearest"
+    },
+    {
+      "name": "planet",
+      "index": 3,
+      "native": {
+        "w": 32,
+        "h": 32
+      },
+      "frame": {
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "crystalBed",
+      "index": 4,
+      "native": {
+        "w": 32,
+        "h": 24
+      },
+      "frame": {
+        "x": 1024,
+        "y": 32,
+        "w": 256,
+        "h": 192
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "gantry",
+      "index": 5,
+      "native": {
+        "w": 88,
+        "h": 80
+      },
+      "frame": {
+        "x": 1281,
+        "y": 13,
+        "w": 253,
+        "h": 230
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "yellowRock",
+      "index": 6,
+      "native": {
+        "w": 40,
+        "h": 64
+      },
+      "frame": {
+        "x": 48,
+        "y": 256,
+        "w": 160,
+        "h": 256
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "radar",
+      "index": 7,
+      "native": {
+        "w": 40,
+        "h": 64
+      },
+      "frame": {
+        "x": 304,
+        "y": 256,
+        "w": 160,
+        "h": 256
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "standingRocket",
+      "index": 8,
+      "native": {
+        "w": 32,
+        "h": 48
+      },
+      "frame": {
+        "x": 555,
+        "y": 256,
+        "w": 170,
+        "h": 255
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "portal",
+      "index": 9,
+      "native": {
+        "w": 32,
+        "h": 48
+      },
+      "frame": {
+        "x": 811,
+        "y": 256,
+        "w": 170,
+        "h": 255
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "supply",
+      "index": 10,
+      "native": {
+        "w": 16,
+        "h": 16
+      },
+      "frame": {
+        "x": 1024,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "spherePod",
+      "index": 11,
+      "native": {
+        "w": 32,
+        "h": 48
+      },
+      "frame": {
+        "x": 1323,
+        "y": 256,
+        "w": 170,
+        "h": 255
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "grillePlatform",
+      "index": 12,
+      "native": {
+        "w": 64,
+        "h": 16
+      },
+      "frame": {
+        "x": 0,
+        "y": 608,
+        "w": 256,
+        "h": 64
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "rockColumn",
+      "index": 13,
+      "native": {
+        "w": 24,
+        "h": 40
+      },
+      "frame": {
+        "x": 307,
+        "y": 512,
+        "w": 153,
+        "h": 255
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "gantryColumn",
+      "index": 14,
+      "native": {
+        "w": 32,
+        "h": 56
+      },
+      "frame": {
+        "x": 568,
+        "y": 514,
+        "w": 144,
+        "h": 252
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "doubleLauncher",
+      "index": 15,
+      "native": {
+        "w": 32,
+        "h": 24
+      },
+      "frame": {
+        "x": 768,
+        "y": 544,
+        "w": 256,
+        "h": 192
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "thrusterPod",
+      "index": 16,
+      "native": {
+        "w": 24,
+        "h": 24
+      },
+      "frame": {
+        "x": 1024,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "suitChamber",
+      "index": 17,
+      "native": {
+        "w": 40,
+        "h": 56
+      },
+      "frame": {
+        "x": 1318,
+        "y": 514,
+        "w": 180,
+        "h": 252
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "beaconHead",
+      "index": 18,
+      "native": {
+        "w": 32,
+        "h": 32
+      },
+      "frame": {
+        "x": 0,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "beaconBase",
+      "index": 19,
+      "native": {
+        "w": 32,
+        "h": 40
+      },
+      "frame": {
+        "x": 282,
+        "y": 768,
+        "w": 204,
+        "h": 255
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "yellowEdging",
+      "index": 20,
+      "native": {
+        "w": 32,
+        "h": 8
+      },
+      "frame": {
+        "x": 512,
+        "y": 864,
+        "w": 256,
+        "h": 64
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "yellowColumn",
+      "index": 21,
+      "native": {
+        "w": 8,
+        "h": 32
+      },
+      "frame": {
+        "x": 864,
+        "y": 768,
+        "w": 64,
+        "h": 256
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "oreHopper",
+      "index": 22,
+      "native": {
+        "w": 32,
+        "h": 40
+      },
+      "frame": {
+        "x": 1050,
+        "y": 768,
+        "w": 204,
+        "h": 255
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "crystalHill",
+      "index": 23,
+      "native": {
+        "w": 48,
+        "h": 24
+      },
+      "frame": {
+        "x": 1280,
+        "y": 832,
+        "w": 256,
+        "h": 128
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "stageGate",
+      "index": 24,
+      "native": {
+        "w": 64,
+        "h": 120
+      },
+      "frame": {
+        "x": 60,
+        "y": 1024,
+        "w": 136,
+        "h": 255
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "indicatorBracket",
+      "index": 25,
+      "native": {
+        "w": 24,
+        "h": 24
+      },
+      "frame": {
+        "x": 256,
+        "y": 1024,
+        "w": 256,
+        "h": 256
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "upperTurret",
+      "index": 26,
+      "native": {
+        "w": 48,
+        "h": 16
+      },
+      "frame": {
+        "x": 512,
+        "y": 1109,
+        "w": 255,
+        "h": 85
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "lowerLauncher",
+      "index": 27,
+      "native": {
+        "w": 48,
+        "h": 16
+      },
+      "frame": {
+        "x": 768,
+        "y": 1109,
+        "w": 255,
+        "h": 85
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "mushroom",
+      "index": 28,
+      "native": {
+        "w": 24,
+        "h": 32
+      },
+      "frame": {
+        "x": 1056,
+        "y": 1024,
+        "w": 192,
+        "h": 256
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "barrel",
+      "index": 29,
+      "native": {
+        "w": 24,
+        "h": 32
+      },
+      "frame": {
+        "x": 1312,
+        "y": 1024,
+        "w": 192,
+        "h": 256
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "diagonalRail",
+      "index": 30,
+      "native": {
+        "w": 24,
+        "h": 24
+      },
+      "frame": {
+        "x": 0,
+        "y": 1280,
+        "w": 256,
+        "h": 256
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "voltageTerminals",
+      "index": 31,
+      "native": {
+        "w": 64,
+        "h": 48
+      },
+      "frame": {
+        "x": 256,
+        "y": 1312,
+        "w": 256,
+        "h": 192
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "circuitPlatform",
+      "index": 32,
+      "native": {
+        "w": 64,
+        "h": 16
+      },
+      "frame": {
+        "x": 512,
+        "y": 1376,
+        "w": 256,
+        "h": 64
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "openColumn",
+      "index": 33,
+      "native": {
+        "w": 24,
+        "h": 40
+      },
+      "frame": {
+        "x": 819,
+        "y": 1280,
+        "w": 153,
+        "h": 255
+      },
+      "resampling": "smooth"
+    },
+    {
+      "name": "turret",
+      "index": 34,
+      "native": {
+        "w": 48,
+        "h": 40
+      },
+      "frame": {
+        "x": 1026,
+        "y": 1303,
+        "w": 252,
+        "h": 210
+      },
+      "resampling": "smooth"
+    }
+  ]
+}

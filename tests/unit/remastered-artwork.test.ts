@@ -426,10 +426,15 @@ test('required object artwork retains named drawing compatibility', () => {
 test('all shared fixture families draw from one atlas and unknown blocks fall back', () => {
     const { art, context, calls, images } = drawingFixture();
     const area = { x: 8, y: 16, w: 48, h: 40 };
-    for (const block of [26, 31, 32, 40]) {
-        assert.equal(art.drawFixture(context, block, area), true);
+    for (const [block, w, h] of [
+        [26, 32, 24],
+        [31, 32, 32],
+        [32, 32, 40],
+        [40, 32, 40],
+    ]) {
+        assert.equal(art.drawFixture(context, block, { ...area, w, h }), true);
         assert.equal(calls.at(-1)![0], images.objects);
-        assert.deepEqual(calls.at(-1)!.slice(-4), [8, 16, 48, 40]);
+        assert.deepEqual(calls.at(-1)!.slice(-4), [8, 16, w, h]);
     }
     assert.equal(art.drawFixture(context, 999, area), false);
     assert.equal(calls.length, 4);
@@ -450,7 +455,7 @@ test('turret and launcher masters retain their full original body placement', ()
 test('block 53 uses one shared frame sprite at the original placement bounds', () => {
     const { art, context, calls, images } = drawingFixture();
     assert.equal(art.drawFixture(context, 53, { x: 88, y: 120, w: 24, h: 40 }), true);
-    assert.deepEqual(calls, [[images.objects, 768, 1280, 256, 256, 88, 120, 24, 40]]);
+    assert.deepEqual(calls, [[images.objects, 819, 1280, 153, 255, 88, 120, 24, 40]]);
 });
 
 test('solar SCORE artwork is optional and publishes independently of space pages', async () => {

@@ -3,8 +3,10 @@ import type { Browser } from 'playwright';
 import type { Graphics } from '../../src/types/graphics.ts';
 import type { World } from '../../src/types/game.ts';
 import { serveReferenceModules } from './reference-mode.ts';
+import { checkRemasteredObjectProportions } from './remastered-object-proportions.ts';
 
 export async function checkRemasteredObjects(browser: Browser, name: string): Promise<void> {
+    await checkRemasteredObjectProportions(browser, name);
     const page = await browser.newPage();
     await serveReferenceModules(page);
     try {
