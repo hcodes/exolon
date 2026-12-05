@@ -419,6 +419,8 @@ export function createNativeApplication({
     for (const [id, delta] of [
         ['previous-screen', -1],
         ['next-screen', 1],
+        ['previous-ten-screens', -10],
+        ['next-ten-screens', 10],
     ] as const)
         events.on(element(id), 'click', () => {
             if (!resources || !state || !options.levelSelection) return;

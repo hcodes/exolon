@@ -809,8 +809,10 @@ export async function checkRemasteredSpace(browser: Browser, name: string) {
             'space-extra.jpg',
             'space-planets.jpg',
             'space-phenomena.jpg',
-            'solar-system.png',
-            'moon.png',
+            'solar-system.jpg',
+            'solar-system-alpha.png',
+            'moon.jpg',
+            'moon-alpha.png',
         ]) {
             const launch = await browser.newPage();
             let release!: () => void;

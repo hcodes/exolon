@@ -4,6 +4,7 @@ export type Bytes = number[] | Uint8Array;
 export type Rgba = Uint8ClampedArray<ArrayBufferLike>;
 export type Point = { x: number; y: number };
 export type Rectangle = Point & { w: number; h: number };
+export type SolarArtwork = HTMLImageElement | HTMLCanvasElement;
 export interface RemasteredArtwork {
     objects: HTMLImageElement;
     hero: HTMLImageElement;
@@ -14,8 +15,8 @@ export interface RemasteredArtwork {
     spaceExtra?: HTMLImageElement;
     spacePlanets?: HTMLImageElement;
     spacePhenomena?: HTMLImageElement;
-    solarSystem?: HTMLImageElement;
-    moon?: HTMLImageElement;
+    solarSystem?: SolarArtwork;
+    moon?: SolarArtwork;
 }
 export interface GraphicTile extends Point {
     bitmap: Bytes;

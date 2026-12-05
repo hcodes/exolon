@@ -1539,7 +1539,7 @@ function machines(
         (state.objects || []).filter((object) => !object.active).map((object) => object.instance),
     );
     for (const object of state.objects || []) {
-        if (destroyed.has(object.instance!)) continue;
+        if (!object.active || destroyed.has(object.instance!)) continue;
         const x = object.x * 8,
             y = object.y * 8;
         if (object.type === 5 && art) {
@@ -1567,11 +1567,10 @@ function machines(
                     '#332a16',
                     1,
                 );
-            const color = object.active ? '#ff4c5a' : '#efaa4c';
+            const color = '#ff4c5a';
             oval(c, x + 8, y - 5.4, 1.2, 0.8, color);
             glow(c, x + 8, y - 5.4, 3, `${color}55`);
         }
-        if (!object.active) continue;
         if (object.type === 3) {
             // The original 16×8 glyph pairs have a stepped rectangular muzzle,
             // a narrow ribbed shaft and eight one-pixel recoil positions.
@@ -1762,7 +1761,19 @@ function machines(
             if (art) {
                 c.save();
                 c.globalAlpha *= 0.94 + Math.sin(time * 0.028 + object.id) * 0.06;
-                art.drawOperation(c, 'exhaust', { x, y: y + 8, w: 8, h: 16 });
+                const emitter =
+                    object.block === 1
+                        ? instances(state).find((item) => item.instance === object.instance)
+                        : undefined;
+                if (emitter)
+                    art.drawBeamExhaust(
+                        c,
+                        emitter,
+                        x < emitter.x + emitter.w / 2 ? 'left' : 'right',
+                        time,
+                        object.id,
+                    );
+                else art.drawOperation(c, 'exhaust', { x, y: y + 8, w: 8, h: 16 });
                 c.restore();
                 continue;
             }

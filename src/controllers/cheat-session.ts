@@ -66,9 +66,11 @@ export function createCheatSession(options: CheatSessionOptions) {
         byId('cheat-navigation').hidden = !cheatOptions.levelSelection;
         byId('cheat-screen').textContent =
             `SCREEN ${String((getState()?.screenIndex || 0) + 1).padStart(3, '0')} / ${SCREEN_COUNT}`;
-        byId('previous-screen').disabled = !getState() || getState().screenIndex <= 0;
-        byId('next-screen').disabled =
-            !getState() || getState().screenIndex >= getWorld().screens.length - 1;
+        for (const id of ['previous-screen', 'previous-ten-screens'] as const)
+            byId(id).disabled = !getState() || getState().screenIndex <= 0;
+        for (const id of ['next-screen', 'next-ten-screens'] as const)
+            byId(id).disabled =
+                !getState() || getState().screenIndex >= getWorld().screens.length - 1;
     }
 
     function changeCheatOptions(options: typeof cheatOptions) {
@@ -99,6 +101,8 @@ export function createCheatSession(options: CheatSessionOptions) {
     }
     gestures.on(byId('previous-screen'), 'click', () => changeCheatScreen(-1));
     gestures.on(byId('next-screen'), 'click', () => changeCheatScreen(1));
+    gestures.on(byId('previous-ten-screens'), 'click', () => changeCheatScreen(-10));
+    gestures.on(byId('next-ten-screens'), 'click', () => changeCheatScreen(10));
 
     return {
         get options() {

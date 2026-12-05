@@ -59,8 +59,8 @@ export async function checkRemasteredArtwork(browser: Browser, name: string) {
         );
         assert.equal(
             requests.length,
-            10,
-            'Selected Remastered loads four sprite atlases, four optional space pages, the solar atlas and Moon',
+            12,
+            'Selected Remastered loads four PNG sprite atlases, four JPEG space pages, two solar JPEGs and two alpha masks',
         );
         assert.ok(
             requests.every((url) => new URL(url).searchParams.has('v')),
@@ -69,7 +69,7 @@ export async function checkRemasteredArtwork(browser: Browser, name: string) {
         await page.locator('#graphics-mode').selectOption('retro');
         await page.locator('#graphics-mode').selectOption('remastered');
         await closeSettings(page);
-        assert.equal(requests.length, 10, 'Repeated selection shares the decoded artwork');
+        assert.equal(requests.length, 12, 'Repeated selection shares the decoded artwork');
         const result = await page.evaluate(async () => {
             const [
                 { createRemasteredRenderer },

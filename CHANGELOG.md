@@ -1,6 +1,18 @@
 ## v1.0.0
 First public release.
 
+## 05.12.2026
+
+- Convert optional Remastered Moon and solar-system color artwork to JPEG with separate lossless PNG alpha masks, reducing their combined download from 3,780,700 to 1,350,306 bytes. Compose each transparent surface once after both files decode; preserve optional loading, original dimensions, rings, halos and procedural fallbacks. Keep all gameplay sprite atlases in PNG and archive the exact preceding files.
+
+- Add double-chevron screen-selection buttons for ten-screen jumps beside the single-chevron one-screen buttons in classic, native and VR applications. Preserve each platform's boundary behavior and keep all four controls clear of Home and Fullscreen on narrow displays.
+
+- Animate Remastered laser fire with travelling texture folds, changing length and independently bending plumes anchored at each nozzle. Keep the saved thermal colors and simulation-clock pause; verify visible 100ms motion at native size beyond brightness flicker.
+
+- Align both Remastered laser exhausts with the cyan nozzle mouths measured in the saved emitter artwork. Preserve map coordinates, beam collisions and flame timing; check all ten placements at both scales with direct and cached scenery.
+
+- Hide the Remastered mine body after contact, retaining its separate flame and the original explosion and respawn rules. Check all 53 mine placements and the procedural fallback.
+
 ## 29.11.2026
 
 - Add a golden-yellow Moon after Venus and before Earth in Remastered SCORE. Raise and settle the Moon above Earth’s left horizon, retaining both bodies in the finale and reduced motion. Load its detailed transparent artwork independently with a matching yellow procedural fallback; preserve the wide Earth, its timing and the score table.

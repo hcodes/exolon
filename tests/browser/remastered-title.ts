@@ -2,8 +2,10 @@ import assert from 'node:assert/strict';
 import type { Browser } from 'playwright';
 import type { Graphics } from '../../src/types/graphics.ts';
 import { serveReferenceModules } from './reference-mode.ts';
+import { checkSolarArtwork } from './solar-artwork.ts';
 
 export async function checkRemasteredTitle(browser: Browser, name: string) {
+    await checkSolarArtwork(browser, name);
     const page = await browser.newPage({ reducedMotion: 'no-preference' });
     await serveReferenceModules(page);
     const errors: string[] = [];

@@ -34,6 +34,36 @@ export type OperationsSprite = keyof typeof CELLS;
 export function createRemasteredOperations(document: Document, image: HTMLImageElement) {
     const tinted = new Map<number, HTMLCanvasElement>();
     return {
+        drawExhaust(c: CanvasRenderingContext2D, area: Rectangle, time: number, phase: number) {
+            const seconds = Number.isFinite(time) ? time * 0.001 : 0;
+            const length =
+                area.h *
+                (1 +
+                    Math.sin(seconds * 19 + phase) * 0.11 +
+                    Math.sin(seconds * 37 + phase * 1.7) * 0.06);
+            // Travelling deformation carries hot folds away from a fixed mouth.
+            // Slightly overlapping source strips keep filtered edges continuous.
+            for (let strip = 0; strip < 16; strip++) {
+                const progress = strip / 16;
+                const bend = progress * progress * (3 - 2 * progress);
+                const wave =
+                    Math.sin(progress * 10 - seconds * 31 + phase) * 0.65 +
+                    Math.sin(progress * 23 - seconds * 57 + phase * 1.7) * 0.35;
+                const width = area.w * (1 + wave * bend * 0.2);
+                const height = Math.min(8.5, 128 - strip * 8);
+                c.drawImage(
+                    image,
+                    (CELLS.exhaust % 6) * 128,
+                    Math.floor(CELLS.exhaust / 6) * 128 + strip * 8,
+                    128,
+                    height,
+                    area.x + (area.w - width) / 2 + wave * bend * area.w * 0.18,
+                    area.y + progress * length,
+                    width,
+                    (height * length) / 128,
+                );
+            }
+        },
         draw(c: CanvasRenderingContext2D, name: OperationsSprite, area: Rectangle, color?: number) {
             const index = CELLS[name];
             const x = (index % 6) * 128;

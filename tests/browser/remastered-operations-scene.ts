@@ -93,9 +93,16 @@ export async function checkRemasteredOperationsScene(
             canvas.width = 256;
             canvas.height = 176;
             const context = canvas.getContext('2d')!;
-            function render(state: GameState) {
+            function render(state: GameState, textured = true) {
                 calls.length = 0;
-                drawRemasteredScene(context, state, graphics, 0, undefined, art);
+                drawRemasteredScene(
+                    context,
+                    state,
+                    graphics,
+                    0,
+                    undefined,
+                    textured ? art : undefined,
+                );
                 return context.getImageData(0, 0, 256, 176).data.slice();
             }
             function source(screen: number, type: number, id?: number) {
@@ -230,6 +237,11 @@ export async function checkRemasteredOperationsScene(
             for (const active of [true, false]) {
                 render({ ...mine, objects: [{ ...mine.objects[0], active }] });
                 const call = calls.find((call) => call.name === 'mine');
+                if (!active) {
+                    require(!call, 'Spent mine body must disappear beneath its separate flame');
+                    frames++;
+                    continue;
+                }
                 require(Boolean(
                     call &&
                     call.area.x === 80 &&
@@ -239,6 +251,19 @@ export async function checkRemasteredOperationsScene(
                     call.color === undefined,
                 ), 'Mine base must occupy its original glyph row, not the cell above it');
                 frames++;
+            }
+            for (const textured of [true, false]) {
+                const baseline = render({ ...mine, objects: [] }, textured);
+                const spent = render(
+                    {
+                        ...mine,
+                        objects: [{ ...mine.objects[0], active: false }],
+                    },
+                    textured,
+                );
+                require(spent.every(
+                    (value, index) => value === baseline[index],
+                ), `Spent mine body remains in ${textured ? 'textured' : 'procedural'} scenery`);
             }
             let minePlacements = 0;
             for (let screenIndex = 0; screenIndex < 125; screenIndex++) {
@@ -268,6 +293,13 @@ export async function checkRemasteredOperationsScene(
                 }
                 require(changed ===
                     mines.length * 128, `Mine body disappeared on screen ${screenIndex + 1}`);
+                const spent = render({
+                    ...state,
+                    objects: mines.map((object) => ({ ...object, active: false })),
+                });
+                require(spent.every(
+                    (value, index) => value === baseline[index],
+                ), `Spent mine body remains on screen ${screenIndex + 1}`);
                 minePlacements += mines.length;
             }
             require(minePlacements === 53, 'Original 53 mine placements must all be checked');

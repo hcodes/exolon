@@ -13,10 +13,31 @@ function imageDocument(
 ) {
     const requests: string[] = [];
     const finish = new Map<string, () => void>();
+    const composites: { name: string; operation: string }[] = [];
     const document = {
         createElement(tag: string) {
+            if (tag === 'canvas')
+                return {
+                    width: 0,
+                    height: 0,
+                    getContext() {
+                        return {
+                            globalCompositeOperation: 'source-over',
+                            drawImage(
+                                this: { globalCompositeOperation: string },
+                                image: { name: string },
+                            ) {
+                                composites.push({
+                                    name: image.name,
+                                    operation: this.globalCompositeOperation,
+                                });
+                            },
+                        };
+                    },
+                };
             assert.equal(tag, 'img');
             const image = {
+                name: '',
                 naturalWidth: 0,
                 naturalHeight: 0,
                 onload: null as (() => void) | null,
@@ -24,9 +45,10 @@ function imageDocument(
                 set src(value: string) {
                     requests.push(value);
                     const name = value.split('/').pop()!.split('?')[0];
+                    image.name = name;
                     const dimensions = Object.hasOwn(outcomes, name)
                         ? outcomes[name]
-                        : name === 'solar-system.png' || name === 'moon.png'
+                        : /^(solar-system|moon)(\.jpg|-alpha\.png)$/.test(name)
                           ? null
                           : name === 'objects.png'
                             ? [1536, 1536]
@@ -58,7 +80,7 @@ function imageDocument(
             return image;
         },
     } as unknown as Document;
-    return { document, requests, finish };
+    return { document, requests, finish, composites };
 }
 
 test('Remastered decodes one shared object atlas alongside hero, enemies and operations', async () => {
@@ -433,8 +455,8 @@ test('block 53 uses one shared frame sprite at the original placement bounds', (
 
 test('solar SCORE artwork is optional and publishes independently of space pages', async () => {
     const { document, finish } = imageDocument(
-        { 'solar-system.png': [1254, 1254] },
-        new Set(['solar-system.png']),
+        { 'solar-system.jpg': [1254, 1254], 'solar-system-alpha.png': [1254, 1254] },
+        new Set(['solar-system.jpg']),
     );
     const sprites = await loadRemasteredArtwork(document);
     assert.ok(sprites);
@@ -442,7 +464,7 @@ test('solar SCORE artwork is optional and publishes independently of space pages
     const pending = loadRemasteredSpaceArtwork(document, sprites, (data) => updates.push(data));
     await new Promise<void>(setImmediate);
     assert.equal(updates.length, 4);
-    finish.get('solar-system.png')!();
+    finish.get('solar-system.jpg')!();
     const result = await pending;
     assert.ok(result?.solarSystem);
     assert.ok(updates.at(-1)?.solarSystem);
@@ -451,7 +473,10 @@ test('solar SCORE artwork is optional and publishes independently of space pages
 
 test('invalid solar artwork preserves the independently loaded scenery', async () => {
     for (const dimensions of [null, [1, 1], [1254, 1253], [1253, 1254]] as const) {
-        const { document } = imageDocument({ 'solar-system.png': dimensions });
+        const { document } = imageDocument({
+            'solar-system.jpg': dimensions,
+            'solar-system-alpha.png': [1254, 1254],
+        });
         const sprites = await loadRemasteredArtwork(document);
         assert.ok(sprites);
         const result = await loadRemasteredSpaceArtwork(document, sprites);
@@ -463,14 +488,17 @@ test('invalid solar artwork preserves the independently loaded scenery', async (
 });
 
 test('Moon artwork publishes independently after required sprites without delaying launch', async () => {
-    const { document, finish } = imageDocument({ 'moon.png': [1254, 1254] }, new Set(['moon.png']));
+    const { document, finish } = imageDocument(
+        { 'moon.jpg': [1254, 1254], 'moon-alpha.png': [1254, 1254] },
+        new Set(['moon.jpg']),
+    );
     const sprites = await loadRemasteredArtwork(document);
     assert.ok(sprites);
     const updates: RemasteredArtwork[] = [];
     const pending = loadRemasteredSpaceArtwork(document, sprites, (data) => updates.push(data));
     await new Promise<void>(setImmediate);
     assert.equal(updates.length, 4);
-    finish.get('moon.png')!();
+    finish.get('moon.jpg')!();
     const complete = await pending;
     assert.ok(complete?.moon);
     assert.ok(updates.at(-1)?.moon);
@@ -481,7 +509,10 @@ test('Moon artwork publishes independently after required sprites without delayi
 
 test('missing or malformed Moon artwork keeps the other optional scenery', async () => {
     for (const dimensions of [null, [1, 1], [1254, 1253], [1253, 1254]] as const) {
-        const { document } = imageDocument({ 'moon.png': dimensions });
+        const { document } = imageDocument({
+            'moon.jpg': dimensions,
+            'moon-alpha.png': [1254, 1254],
+        });
         const sprites = await loadRemasteredArtwork(document);
         assert.ok(sprites);
         const complete = await loadRemasteredSpaceArtwork(document, sprites);
@@ -493,4 +524,49 @@ test('missing or malformed Moon artwork keeps the other optional scenery', async
                 complete.spacePhenomena,
         );
     }
+});
+
+test('JPEG solar artwork waits for its valid alpha mask before publishing transparent canvases', async () => {
+    for (const [name, key] of [
+        ['moon', 'moon'],
+        ['solar-system', 'solarSystem'],
+    ] as const) {
+        const { document, finish, composites } = imageDocument(
+            {
+                [`${name}.jpg`]: [1254, 1254],
+                [`${name}-alpha.png`]: [1254, 1254],
+            },
+            new Set([`${name}-alpha.png`]),
+        );
+        const sprites = await loadRemasteredArtwork(document);
+        assert.ok(sprites);
+        const updates: RemasteredArtwork[] = [];
+        const pending = loadRemasteredSpaceArtwork(document, sprites, (data) => updates.push(data));
+        await new Promise<void>(setImmediate);
+        assert.ok(updates.every((data) => !data[key]));
+        finish.get(`${name}-alpha.png`)?.();
+        const result = await pending;
+        assert.ok(result?.[key]);
+        assert.deepEqual(composites, [
+            { name: `${name}.jpg`, operation: 'source-over' },
+            { name: `${name}-alpha.png`, operation: 'destination-in' },
+        ]);
+    }
+});
+
+test('missing or malformed solar alpha masks retain procedural bodies and other scenery', async () => {
+    for (const name of ['moon', 'solar-system'])
+        for (const dimensions of [null, [1, 1], [1254, 1253], [1253, 1254]] as const) {
+            const { document } = imageDocument({
+                [`${name}.jpg`]: [1254, 1254],
+                [`${name}-alpha.png`]: dimensions,
+            });
+            const sprites = await loadRemasteredArtwork(document);
+            assert.ok(sprites);
+            const result = await loadRemasteredSpaceArtwork(document, sprites);
+            assert.equal(result?.[name === 'moon' ? 'moon' : 'solarSystem'], undefined);
+            assert.ok(
+                result?.space && result.spaceExtra && result.spacePlanets && result.spacePhenomena,
+            );
+        }
 });

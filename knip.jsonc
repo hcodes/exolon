@@ -12,6 +12,7 @@
         // Documented offline command-line probes, outside package.json scripts.
         "tools/recovery/timing/{c64,cpc,sharp}.mjs",
         "tools/graphics/space-backgrounds.mjs",
+        "tools/graphics/solar-artwork.mjs",
         "tools/graphics/enemies.mjs",
         "tools/graphics/operations.mjs",
         "tools/graphics/objects.mjs",

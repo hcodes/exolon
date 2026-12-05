@@ -1,6 +1,7 @@
 import { activateControl, menuPresented } from './control-navigation.ts';
 import { prepareControl } from './control-navigation.ts';
 import { checkSeo } from './seo.ts';
+import { checkScreenNavigation } from './screen-navigation.ts';
 import { checkPwa } from './pwa.ts';
 import { checkGameLayout } from './game-layout.ts';
 import { checkDeviceDetection } from './device-detection.ts';
@@ -2501,6 +2502,7 @@ async function checkCheatSettings(session: Browser, name: string) {
     );
 }
 async function checkCheatMode(session: Browser, name: string) {
+    await checkScreenNavigation(session, name);
     const touch = name === 'WebKit';
     const page = await session.newPage({
         viewport: { width: 1100, height: 1100 },
@@ -2574,6 +2576,11 @@ async function checkCheatMode(session: Browser, name: string) {
             ['99', '10'],
             'CHEAT MODE never consumes bullets or rockets',
         );
+        await activate('#next-ten-screens');
+        assert.equal((await page.locator('#sector').textContent())!, '011 / 125');
+        assert.equal(await page.locator('#pause').getAttribute('aria-pressed'), 'true');
+        await activate('#previous-ten-screens');
+        assert.equal((await page.locator('#sector').textContent())!, '001 / 125');
         await activate('#next-screen');
         assert.equal(await overlayOpen(page), true);
         assert.equal(await page.locator('#overlay-title').isVisible(), false);

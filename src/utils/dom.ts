@@ -28,6 +28,8 @@ export interface GameElements {
     'bonus-stop': HTMLButtonElement;
     'previous-screen': HTMLButtonElement;
     'next-screen': HTMLButtonElement;
+    'previous-ten-screens': HTMLButtonElement;
+    'next-ten-screens': HTMLButtonElement;
     fullscreen: HTMLButtonElement;
     'split-divider': HTMLButtonElement;
     'save-name': HTMLButtonElement;

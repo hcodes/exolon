@@ -447,6 +447,12 @@ export function createVrApplication({
     function previousScreen() {
         changeScreen(-1);
     }
+    function previousTenScreens() {
+        changeScreen(-10);
+    }
+    function nextTenScreens() {
+        changeScreen(10);
+    }
     function handleNameOpen() {
         void openName();
     }
@@ -607,6 +613,8 @@ export function createVrApplication({
         ['vr-name-cancel', closeName],
         ['vr-previous-screen', previousScreen],
         ['vr-next-screen', nextScreen],
+        ['vr-previous-ten-screens', previousTenScreens],
+        ['vr-next-ten-screens', nextTenScreens],
         ['vr-platforms', returnPlatforms],
         ['vr-name-open', handleNameOpen],
     ] as const)

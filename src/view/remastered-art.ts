@@ -67,6 +67,11 @@ const SHIP_PROFILE = {
         { x: (221.5 * 88) / 256, y: (217 * 64) / 256 },
     ],
 };
+// Cyan laser nozzle mouths in the packed 256px emitter cell.
+const BEAM_PROFILE = {
+    size: 256,
+    outlets: { left: { x: 30, y: 235 }, right: { x: 224, y: 235 } },
+};
 // Measured amber glass in the packed 256px portal cell; no separate lamp fixtures.
 const PORTAL_PROFILE = {
     size: 256,
@@ -215,6 +220,26 @@ export function createRemasteredArt(document: Document, images: RemasteredArtwor
             );
             c.restore();
             return true;
+        },
+        drawBeamExhaust(
+            c: CanvasRenderingContext2D,
+            area: Rectangle,
+            side: 'left' | 'right',
+            time: number,
+            phase: number,
+        ) {
+            const outlet = BEAM_PROFILE.outlets[side];
+            operations.drawExhaust(
+                c,
+                {
+                    x: area.x + (outlet.x * area.w) / BEAM_PROFILE.size - (4 * area.w) / 40,
+                    y: area.y + (outlet.y * area.h) / BEAM_PROFILE.size,
+                    w: (8 * area.w) / 40,
+                    h: (16 * area.h) / 24,
+                },
+                time,
+                phase,
+            );
         },
         drawShipEngines(c: CanvasRenderingContext2D, area: Rectangle, time: number, phase: number) {
             c.save();

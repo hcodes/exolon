@@ -13,6 +13,24 @@ function load(document: Document, name: string, width: number, height: number, f
     });
 }
 
+/** Restore lossless transparency around optional JPEG bodies once, before publication. */
+async function loadSolarArtwork(document: Document, name: string) {
+    const [color, mask] = await Promise.all([
+        load(document, `${name}.jpg`, 1254, 1254),
+        load(document, `${name}-alpha.png`, 1254, 1254),
+    ]);
+    if (!color || !mask) return null;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 1254;
+    const context = canvas.getContext('2d');
+    if (!context) return null;
+    context.drawImage(color, 0, 0);
+    context.globalCompositeOperation = 'destination-in';
+    context.drawImage(mask, 0, 0);
+    context.globalCompositeOperation = 'source-over';
+    return canvas;
+}
+
 /** One complete sprite set; a missing atlas cannot become another visual style. */
 export async function loadRemasteredArtwork(document: Document): Promise<RemasteredArtwork | null> {
     const [objects, hero, enemies, operations, title] = await Promise.all([
@@ -41,7 +59,10 @@ export async function loadRemasteredSpaceArtwork(
         height: number,
         width = 1536,
     ) {
-        const image = await load(document, name, width, height);
+        const image =
+            key === 'solarSystem' || key === 'moon'
+                ? await loadSolarArtwork(document, name)
+                : await load(document, name, width, height);
         if (!image) return;
         latest = { ...latest, [key]: image };
         loaded = true;
@@ -52,8 +73,8 @@ export async function loadRemasteredSpaceArtwork(
         page('spaceExtra', 'space-extra.jpg', 2640),
         page('spacePlanets', 'space-planets.jpg', 2640),
         page('spacePhenomena', 'space-phenomena.jpg', 3168),
-        page('solarSystem', 'solar-system.png', 1254, 1254),
-        page('moon', 'moon.png', 1254, 1254),
+        page('solarSystem', 'solar-system', 1254, 1254),
+        page('moon', 'moon', 1254, 1254),
     ]);
     return loaded ? latest : null;
 }

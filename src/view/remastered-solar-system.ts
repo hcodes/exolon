@@ -1,4 +1,4 @@
-import type { Rectangle } from '../types/graphics.ts';
+import type { Rectangle, SolarArtwork } from '../types/graphics.ts';
 
 // Solid-disc centers/radii measured in 418px solar cells and the separate 1254px Moon image.
 const BODIES = {
@@ -17,10 +17,10 @@ export type SolarBody = keyof typeof BODIES;
 
 export function drawSolarSystemBody(
     c: CanvasRenderingContext2D,
-    image: HTMLImageElement | undefined,
+    image: SolarArtwork | undefined,
     name: SolarBody,
     area: Rectangle,
-    moon?: HTMLImageElement,
+    moon?: SolarArtwork,
 ) {
     const source = name === 'moon' ? moon : image;
     if (!source) return false;

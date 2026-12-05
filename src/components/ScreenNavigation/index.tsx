@@ -10,12 +10,20 @@ export function ScreenNavigation({ vr = false }: { vr?: boolean }) {
             hidden
         >
             <Button
+                id={vr ? 'vr-previous-ten-screens' : 'previous-ten-screens'}
+                class="screen-navigation__button"
+                variant="secondary"
+                aria-label="Previous 10 screens"
+            >
+                «
+            </Button>
+            <Button
                 id={vr ? 'vr-previous-screen' : 'previous-screen'}
                 class="screen-navigation__button"
                 variant="secondary"
                 aria-label="Previous screen"
             >
-                «
+                ‹
             </Button>
             <span
                 id={vr ? 'vr-screen-number' : 'cheat-screen'}
@@ -29,6 +37,14 @@ export function ScreenNavigation({ vr = false }: { vr?: boolean }) {
                 class="screen-navigation__button"
                 variant="secondary"
                 aria-label="Next screen"
+            >
+                ›
+            </Button>
+            <Button
+                id={vr ? 'vr-next-ten-screens' : 'next-ten-screens'}
+                class="screen-navigation__button"
+                variant="secondary"
+                aria-label="Next 10 screens"
             >
                 »
             </Button>
