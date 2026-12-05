@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { TITLE_RECORDINGS } from '../../src/view/audio.ts';
+import { archivedPngs } from '../fixtures/png-pixels.ts';
+import { pngFingerprint } from '../helpers/png.ts';
 
 // Direct locations and independently captured original SHA-256; no path resolver.
 const originals = [
@@ -323,50 +325,6 @@ const originals = [
         '7e72b8bcd1741c173bb814ae193052e2419b756a308da0f134d76f8de29f7c2c',
     ],
     [
-        'originals/images/amiga/screen-000.png',
-        'a4664cafdb3b6081fc99528fe4c3e88c15717df562cd759aa218ee0d92ca5858',
-    ],
-    [
-        'originals/images/amiga/screen-024.png',
-        '2b88b241b44b7f57b97f61c0a6833f0c813da32441d97b0a41e5a7b86eb582f0',
-    ],
-    [
-        'originals/images/amiga/screen-025.png',
-        'c35b7d700c5cb0fb3674d65b8b9f590d0f086f95751ddec698e8916cbc4681fc',
-    ],
-    [
-        'originals/images/amiga/screen-049.png',
-        '3ef9848f67f0c785d27abadac7e0e512240911aa05c73dd70d102de60c32fb7f',
-    ],
-    [
-        'originals/images/amiga/screen-050.png',
-        'c6591ed5fb9bf84847528abb85e796f9453e2609d31f01cb4998b4275999dd30',
-    ],
-    [
-        'originals/images/amiga/screen-074.png',
-        '6d149632959b52e74ba6335682cbf781078f0b87cc90c7092719809cf9bdc70d',
-    ],
-    [
-        'originals/images/amiga/screen-075.png',
-        'bae0dcde9fcacd8281964dcde54f93aae5988cce676672d2c6b276ad0cad3c77',
-    ],
-    [
-        'originals/images/amiga/screen-099.png',
-        '241aa9e92b79d725ee56cb5367d97bd5c5f6d8b7f7b3962b1f34aabf608c6ec1',
-    ],
-    [
-        'originals/images/amiga/screen-100.png',
-        'd5faabc2b24b49fb0cb90af9d9e610483b61a915099e4d1afa7d13b4a1b87405',
-    ],
-    [
-        'originals/images/amiga/screen-124.png',
-        '4ae652fd26f6d2352dc795619d4b9a351a3af46ca9d2a7a3403cf6ab4df7ed35',
-    ],
-    [
-        'originals/images/amstrad-cpc/source/exolon-cpc-loading.png',
-        'cb3341adfe0bc033927408e0e47731a5fe505d30bad64176badefe1f0fa6c709',
-    ],
-    [
         'originals/images/atari-st/reference/README.md',
         '70a92a875c2089328c55b926e07efa3baf6a3f33c5f009df381e5f6bb94c25b4',
     ],
@@ -375,56 +333,8 @@ const originals = [
         '4ba8b19311d4023fba8d9d3590769e596a072bf8008392c4ce3fac8d454c31ee',
     ],
     [
-        'originals/images/atari-st/reference/source-bonus-roulette.png',
-        '51d9b7e8fae7fe56f5d8c8213270a2beb0fc4f6d244cf6f3f70b10c0e8fb1a3a',
-    ],
-    [
-        'originals/images/atari-st/reference/source-bravery.png',
-        '3bc03231bb876b69d4f7d5d334d0030843454208f23933d05bfd746f943984cd',
-    ],
-    [
-        'originals/images/atari-st/reference/source-ending.png',
-        'a9cd54641b98cb49e4220c048fad8268a3911ee17e2c1c818c85b2ad6033c26d',
-    ],
-    [
-        'originals/images/atari-st/reference/source-game-over.png',
-        'd75505e2fda251ce53a4e013a6479c4659452ea9c0075cd3d655f0f489626a4e',
-    ],
-    [
-        'originals/images/atari-st/reference/source-name.png',
-        '84e7889fae81eebec22cfaf71edbefd38a430c792cd53c07c3b1c5035cdb8424',
-    ],
-    [
         'originals/images/atari-st/reference/source-pages.json',
         'ded9633b0d8487cf06e1a0997bbaef0883c34238174cdf6030ddd971eaae8290',
-    ],
-    [
-        'originals/images/atari-st/reference/source-scores-0.png',
-        '505576e5605761e76db63efbc43a1503a3886cc02b9abfea95a8bc3c031e9d06',
-    ],
-    [
-        'originals/images/atari-st/reference/source-scores-1.png',
-        '505576e5605761e76db63efbc43a1503a3886cc02b9abfea95a8bc3c031e9d06',
-    ],
-    [
-        'originals/images/atari-st/reference/source-scores-145.png',
-        'abaffe2da6bcd442af2daa7abc908c2f064dc1b1f81900afcb8ed4e83800f794',
-    ],
-    [
-        'originals/images/atari-st/reference/source-scores-16.png',
-        '6dbe5de56f87d6504f3f415eb65abf315548ff9fff38bcb5d972455b1b25475e',
-    ],
-    [
-        'originals/images/atari-st/reference/source-scores-8.png',
-        '505576e5605761e76db63efbc43a1503a3886cc02b9abfea95a8bc3c031e9d06',
-    ],
-    [
-        'originals/images/atari-st/reference/source-scores-9.png',
-        '4df50b7e8ebcaedbaa22a8ba47278d75237c0f6ec4a00219b29ebfb7407d9650',
-    ],
-    [
-        'originals/images/atari-st/reference/source-title.png',
-        'ef1c3d84964a3928299561bd7c6d900dc5784325e69a24987e06fb2ed6a40521',
     ],
     [
         'originals/images/remastered/archive/intro-red-planet.jpg',
@@ -435,18 +345,6 @@ const originals = [
         'd54bcd1018ac5c2297f7fa669ae06eff748532f2410285fe80596e90302ce3fd',
     ],
     [
-        'originals/images/shared/reference/exolon-loading-comparison.png',
-        'ed304f41b0876501ef4adc5596a83e6e06bc79af3e59be43ee3e21ff1943298e',
-    ],
-    [
-        'originals/images/sharp-mz800/reference/datelsoft-gameplay.png',
-        '155f6b0003b7ef33622e430f7d8a208548fd190c4fd56585d2e8f23a89d073e8',
-    ],
-    [
-        'originals/images/sharp-mz800/reference/datelsoft-menu.png',
-        'fc609f39eaeb465fde61300d4349a98cb83211b82e7fbe1356fd0d5ceb6f8f29',
-    ],
-    [
         'originals/metadata/asset-layout.json',
         'f92d0e07fad9fca34a608ad915bab914a9dcbfc951a677f9c30e4fa4e2730caa',
     ],
@@ -455,10 +353,17 @@ const originals = [
         '53e6f602f530b52f596ea550115f2109ecf81668a70f7e89ce8131241ea1e97c',
     ],
 ] as const;
-test('archived original resources retain every preserved byte and source hash', async () => {
+test('non-PNG archived originals retain every preserved byte and source hash', async () => {
     for (const [file, expected] of originals) {
         const bytes = await readFile(new URL('../../' + file, import.meta.url));
         assert.equal(createHash('sha256').update(bytes).digest('hex'), expected, file);
+    }
+});
+test('archived PNGs retain their original dimensions, colors and transparency after recompression', async () => {
+    assert.equal(Object.keys(archivedPngs).length, 26, 'Retain the complete previous PNG sample');
+    for (const [file, reference] of Object.entries(archivedPngs)) {
+        const bytes = await readFile(new URL('../../' + file, import.meta.url));
+        assert.deepEqual(pngFingerprint(bytes), reference.pixels, file);
     }
 });
 test('runtime title descriptors name actual active resources directly', async () => {

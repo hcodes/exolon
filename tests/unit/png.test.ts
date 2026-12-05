@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { decodePng, encodePng } from '../../tools/graphics/png.mjs';
 import { createSocialPreview } from '../../tools/build/social-preview.mjs';
+import { pngFingerprint } from '../helpers/png.ts';
 
 const palette = [
     [10, 20, 30],
@@ -68,6 +69,58 @@ for (const fixture of fixtures)
         );
     });
 
+test('PNG decodes optimized grayscale samples and transparent gray at every supported depth', () => {
+    const grayscale = [
+        {
+            depth: 1,
+            png: 'iVBORw0KGgoAAAANSUhEUgAAAAUAAAACAQAAAAC4ESvwAAAADElEQVR4nGPIYJwAAAHOAPoEXhdrAAAAAElFTkSuQmCC',
+            rows: [
+                [0, 1, 1, 0, 1],
+                [1, 0, 0, 1, 0],
+            ],
+        },
+        {
+            depth: 2,
+            png: 'iVBORw0KGgoAAAANSUhEUgAAAAUAAAACAgAAAAD/sVEgAAAAAnRSTlMAAQGU/a4AAAAOSURBVHicY5BuYHwSAwAEtAHd7DlLagAAAABJRU5ErkJggg==',
+            rows: [
+                [0, 1, 2, 3, 2],
+                [3, 2, 1, 0, 1],
+            ],
+            transparent: 1,
+        },
+        {
+            depth: 4,
+            png: 'iVBORw0KGgoAAAANSUhEUgAAAAUAAAACBAAAAABw8aSAAAAAEElEQVR4nGNgXb+A8VcYAwALAwKmS7a4KAAAAABJRU5ErkJggg==',
+            rows: [
+                [0, 5, 10, 15, 10],
+                [15, 10, 5, 0, 5],
+            ],
+        },
+        {
+            depth: 8,
+            png: 'iVBORw0KGgoAAAANSUhEUgAAAAUAAAACCAAAAAC1AUmBAAAAAnRSTlMAVW2SaEMAAAAVSURBVHicY2AIXfV/FeP/1atXhwIAIU8F/5DkRd4AAAAASUVORK5CYII=',
+            rows: [
+                [0, 85, 170, 255, 170],
+                [255, 170, 85, 0, 85],
+            ],
+            transparent: 85,
+        },
+    ];
+    for (const fixture of grayscale) {
+        const result = decodePng(Buffer.from(fixture.png, 'base64'));
+        assert.equal(result.width, 5);
+        assert.equal(result.height, 2);
+        assert.deepEqual(
+            [...result.rgba],
+            fixture.rows.flat().flatMap((sample) => {
+                const level = (sample * 255) / ((1 << fixture.depth) - 1);
+                return [level, level, level, sample === fixture.transparent ? 0 : 255];
+            }),
+            `${fixture.depth}-bit grayscale`,
+        );
+    }
+});
+
 test('PNG rejects missing palette entries and corrupt palette checksums', () => {
     const missing =
         'iVBORw0KGgoAAAANSUhEUgAAAAIAAAABAQMAAADO7O3JAAAABUlEQVR4nGNwABcWoFQAAAAFSURBVAAAQgBBPklxYQAAAABJRU5ErkJggg==';
@@ -83,6 +136,37 @@ test('PNG rejects missing palette entries and corrupt palette checksums', () => 
 test('PNG RGBA encoding retains channel bytes and transparent RGB', () => {
     const rgba = Uint8Array.from([12, 34, 56, 0, 78, 90, 123, 128, 45, 67, 89, 255]);
     assert.deepEqual(decodePng(encodePng(3, 1, rgba)).rgba, rgba);
+});
+
+test('PNG preservation accepts another encoding and detects pixel, alpha and dimension changes', () => {
+    const fixture = fixtures[2];
+    const rgba = Uint8Array.from(
+        fixture.rows.flat().flatMap((index) => [...palette[index], fixture.alpha?.[index] ?? 255]),
+    );
+    const expected = {
+        width: 7,
+        height: 5,
+        rgbaSha256: createHash('sha256').update(rgba).digest('hex'),
+    };
+    const indexed = Buffer.from(fixture.png, 'base64'),
+        truecolor = encodePng(7, 5, rgba);
+    assert.notDeepEqual(indexed, truecolor);
+    assert.deepEqual(pngFingerprint(indexed), expected);
+    assert.deepEqual(pngFingerprint(truecolor), expected);
+    for (const channel of [12, 15]) {
+        const altered = rgba.slice();
+        altered[channel] ^= 1;
+        assert.notDeepEqual(
+            pngFingerprint(encodePng(7, 5, altered)),
+            expected,
+            channel === 15 ? 'Alpha mutation must fail' : 'Color mutation must fail',
+        );
+    }
+    assert.notDeepEqual(
+        pngFingerprint(encodePng(5, 7, rgba)),
+        expected,
+        'Same pixel bytes with different dimensions must fail',
+    );
 });
 
 test('social preview accepts the optimized banner and retains every original pixel', async () => {

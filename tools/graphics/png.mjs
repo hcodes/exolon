@@ -1,4 +1,4 @@
-// Lossless codec for non-interlaced 8-bit RGB/RGBA and 1/2/4/8-bit indexed assets.
+// Non-interlaced 8-bit RGB/RGBA and 1/2/4/8-bit indexed or grayscale assets.
 import { inflateSync, deflateSync } from 'node:zlib';
 const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 function crc32(bytes) {
@@ -41,9 +41,14 @@ export function decodePng(bytes) {
         depth = bytes[24],
         color = bytes[25],
         indexed = color === 3,
-        channels = color === 2 ? 3 : color === 6 ? 4 : indexed ? 1 : 0;
-    if (!(indexed ? [1, 2, 4, 8].includes(depth) : depth === 8) || !channels || bytes[28] !== 0)
-        throw Error('Only non-interlaced 8-bit RGB/RGBA or indexed PNG is supported');
+        grayscale = color === 0,
+        channels = color === 2 ? 3 : color === 6 ? 4 : indexed || grayscale ? 1 : 0;
+    if (
+        !(indexed || grayscale ? [1, 2, 4, 8].includes(depth) : depth === 8) ||
+        !channels ||
+        bytes[28] !== 0
+    )
+        throw Error('Only non-interlaced 8-bit RGB/RGBA, indexed or grayscale PNG is supported');
     const data = [];
     let palette, transparency;
     for (let offset = 8; offset < bytes.length;) {
@@ -66,6 +71,8 @@ export function decodePng(bytes) {
         if (transparency && transparency.length > palette.length / 3)
             throw Error('Invalid PNG palette transparency');
     }
+    if (grayscale && transparency && transparency.length !== 2)
+        throw Error('Invalid PNG grayscale transparency');
     const raw = inflateSync(Buffer.concat(data)),
         stride = Math.ceil((width * channels * depth) / 8),
         rgb = Buffer.alloc(stride * height),
@@ -91,12 +98,20 @@ export function decodePng(bytes) {
         }
     }
     for (let i = 0; i < width * height; i++) {
-        if (indexed) {
+        if (indexed || grayscale) {
             // Samples are packed most-significant first; padding ends at each scanline.
             const bit = (i % width) * depth,
                 index =
                     (rgb[Math.floor(i / width) * stride + (bit >> 3)] >> (8 - depth - (bit & 7))) &
                     ((1 << depth) - 1);
+            if (grayscale) {
+                const level = (index * 255) / ((1 << depth) - 1);
+                rgba.set(
+                    [level, level, level, transparency?.readUInt16BE(0) === index ? 0 : 255],
+                    i * 4,
+                );
+                continue;
+            }
             if (index >= palette.length / 3) throw Error('Undefined PNG palette index');
             rgba[i * 4] = palette[index * 3];
             rgba[i * 4 + 1] = palette[index * 3 + 1];

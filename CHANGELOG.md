@@ -3,6 +3,8 @@ First public release.
 
 ## 05.12.2026
 
+- Verify archived PNGs and native banners by dimensions and decoded RGBA hashes instead of encoded file bytes, retaining all 31 previous image samples and independent references captured from verified pre-compression Git sources. Keep exact byte checks for other original resources and preserve historical source hashes. Support optimized grayscale PNGs, including the one-bit Sharp banner; test that re-encoding passes while color, alpha and dimension mutations fail.
+
 - Record compression of 936 PNG files across runtime artwork and image archives, reducing their combined size from 473,189,837 to 365,277,717 bytes (22.8%) while retaining every image's dimensions. Keep historical byte hashes unchanged; the existing archival and native-banner byte-preservation checks report the recompressed files.
 
 - Decode optimized indexed PNGs in the offline graphics codec, including 1/2/4/8-bit palettes, packed scanlines and palette transparency. Restore complete social-preview builds from the compressed loading banner without rewriting source artwork or archival hashes; verify its pixels against the preserved independent RGBA hash.
