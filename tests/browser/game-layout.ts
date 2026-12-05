@@ -1,3 +1,4 @@
+import { choosePlatform } from './navigation.ts';
 import assert from 'node:assert/strict';
 import type { Browser, Page } from 'playwright';
 import { installVrSupport } from './vr-support.ts';
@@ -85,9 +86,7 @@ export async function checkGameLayout(browser: Browser, name: string) {
             if (platform === 'vr') await installVrSupport(page);
             try {
                 await page.goto(`http://127.0.0.1:8091/${legacy ? '?legacy=1' : ''}`);
-                await page
-                    .locator(`[data-platform="${platform}"][aria-disabled="false"]`)
-                    .press('Enter');
+                await choosePlatform(page, platform);
                 await page.locator('#new-game:not([disabled])').waitFor({ state: 'attached' });
                 if (platform === 'vr') await page.locator('#game[data-ready="true"]').waitFor();
                 for (const [width, height] of [
@@ -133,9 +132,7 @@ export async function checkGameLayout(browser: Browser, name: string) {
                         });
                 }, legacy);
                 await mobile.goto(`http://127.0.0.1:8091/${legacy ? '?legacy=1' : ''}`);
-                await mobile
-                    .locator(`[data-platform="${platform}"][aria-disabled="false"]`)
-                    .press('Enter');
+                await choosePlatform(mobile, platform);
                 await mobile.locator('#new-game:not([disabled])').waitFor({ state: 'attached' });
                 if (platform === 'vr') await mobile.locator('#game[data-ready="true"]').waitFor();
                 const portrait = await layout(mobile);

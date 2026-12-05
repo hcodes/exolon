@@ -286,9 +286,7 @@ export async function checkVrImmersive(browser: Browser, name: string) {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     try {
-        await page.goto('http://127.0.0.1:8091/');
-        await page.locator('[data-platform="vr"][aria-disabled="false"]').focus();
-        await page.keyboard.press('Enter');
+        await page.goto('http://127.0.0.1:8091/?platform=vr');
         await page.locator('#game[data-ready="true"]').waitFor();
         assert.equal(await page.locator('#settings-panel').isHidden(), true);
         assert.equal(
@@ -411,9 +409,7 @@ export async function checkVrCancelledSetup(browser: Browser, name: string) {
         const errors: string[] = [];
         page.on('pageerror', (error) => errors.push(error.message));
         try {
-            await page.goto('http://127.0.0.1:8091/');
-            await page.locator('[data-platform="vr"][aria-disabled="false"]').focus();
-            await page.keyboard.press('Enter');
+            await page.goto('http://127.0.0.1:8091/?platform=vr');
             await page.locator('#game[data-ready="true"]').waitFor();
             await page.locator('#vr-enter:not([disabled])').focus();
             await page.keyboard.press('Enter');

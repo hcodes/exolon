@@ -1,5 +1,6 @@
 import classNames from 'classnames';
 import { versionAssetUrl } from '../../services/asset-url.ts';
+import { PLATFORM_IMAGES } from '../../constants/assets.ts';
 import { LAUNCH_CHOICES } from '../../utils/game-launch.ts';
 import './index.css';
 import { LoadingSpinner } from '../LoadingSpinner/index.tsx';
@@ -63,6 +64,18 @@ export function PlatformPicker() {
                                 width={320}
                                 height={240}
                             />
+                            {mode === 'split' && (
+                                <span class="platform-picker__comparison" aria-hidden="true">
+                                    <img
+                                        class="platform-picker__comparison-image"
+                                        draggable={false}
+                                        src={versionAssetUrl(PLATFORM_IMAGES.remastered)}
+                                        alt=""
+                                        width={320}
+                                        height={240}
+                                    />
+                                </span>
+                            )}
                         </span>
                         <span class="platform-picker__name">
                             <span class="platform-picker__mark" aria-hidden="true" />

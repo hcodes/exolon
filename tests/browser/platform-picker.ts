@@ -18,13 +18,14 @@ export async function checkPlatformPicker(browser: Browser, name: string) {
     await checkPickerTitle(browser, name);
     await checkPickerStars(browser, name);
     await checkPickerShip(browser, name);
-    await checkVrLanding(browser);
+    await checkSplitLanding(browser);
     const modes = [
         ['retro', 'title-128k.mp3'],
         ['cpc', 'cpc/title.m4a'],
         ['c64', 'c64/title.m4a'],
         ['sharp-mz800', 'sharp-mz800/title.m4a'],
         ['remastered', 'title-ambient.m4a'],
+        ['split', 'title-ambient.m4a'],
     ] as const;
     for (const legacy of [false, true])
         for (const [mode, track] of modes) {
@@ -72,13 +73,22 @@ export async function checkPlatformPicker(browser: Browser, name: string) {
                         .evaluateAll((elements) =>
                             elements.map((e) => (e as HTMLElement).dataset.platform),
                         ),
-                    ['retro', 'c64', 'cpc', 'sharp-mz800', 'amiga', 'atari-st', 'remastered', 'vr'],
+                    [
+                        'retro',
+                        'c64',
+                        'cpc',
+                        'sharp-mz800',
+                        'amiga',
+                        'atari-st',
+                        'remastered',
+                        'split',
+                    ],
                 );
                 if (mode === 'retro')
                     for (const [platform, label] of [
                         ['amiga', 'Amiga 500'],
                         ['atari-st', 'Atari ST'],
-                        ['vr', 'Exolon VR (In progress)'],
+                        ['split', 'Split'],
                     ]) {
                         const banner = page.locator(`[data-platform="${platform}"]`);
                         assert.equal(
@@ -90,7 +100,7 @@ export async function checkPlatformPicker(browser: Browser, name: string) {
                             `Choose ${label} and start music`,
                         );
                         assert.equal(
-                            await banner.locator('img').getAttribute('alt'),
+                            await banner.locator('.platform-picker__image').getAttribute('alt'),
                             `${label} loading screen`,
                         );
                     }
@@ -118,7 +128,7 @@ export async function checkPlatformPicker(browser: Browser, name: string) {
                 await link.waitFor();
                 assert.equal(
                     await link
-                        .locator('img')
+                        .locator('.platform-picker__image')
                         .evaluate(
                             (image) =>
                                 (image as HTMLImageElement).complete &&
@@ -161,7 +171,11 @@ export async function checkPlatformPicker(browser: Browser, name: string) {
                 );
                 assert.equal(
                     await page.locator('#game').getAttribute('width'),
-                    mode === 'remastered' ? '1024' : mode === 'sharp-mz800' ? '320' : '256',
+                    mode === 'remastered' || mode === 'split'
+                        ? '1024'
+                        : mode === 'sharp-mz800'
+                          ? '320'
+                          : '256',
                 );
                 await page.waitForFunction(() => window.__platformAudio.active > 0);
                 assert.equal(
@@ -265,7 +279,7 @@ export async function checkPlatformPicker(browser: Browser, name: string) {
     );
 }
 
-async function checkVrLanding(browser: Browser) {
+async function checkSplitLanding(browser: Browser) {
     for (const legacy of [false, true]) {
         const page = await browser.newPage();
         await installVrSupport(page);
@@ -281,36 +295,33 @@ async function checkVrLanding(browser: Browser) {
                     '#scene',
             );
             await page.locator('[data-platform="retro"][aria-disabled="false"]').waitFor();
-            const banner = page.locator(`[data-platform="vr"][aria-disabled="${legacy}"]`);
+            assert.equal(await page.locator('[data-platform="vr"]').count(), 0);
+            const banner = page.locator('[data-platform="split"][aria-disabled="false"]');
             await banner.waitFor();
-            if (!legacy) {
-                const address = new URL((await banner.getAttribute('href'))!, page.url());
-                assert.equal(address.searchParams.get('platform'), 'vr');
-                assert.equal(address.searchParams.get('graphics'), null);
-                assert.equal(address.searchParams.get('level'), '41');
-                assert.equal(address.searchParams.get('test'), 'keep');
-                assert.equal(address.hash, '#scene');
-            }
+            const address = new URL((await banner.getAttribute('href'))!, page.url());
+            assert.equal(address.searchParams.get('platform'), 'split');
+            assert.equal(address.searchParams.get('graphics'), null);
+            assert.equal(address.searchParams.get('level'), '41');
+            assert.equal(address.searchParams.get('test'), 'keep');
+            assert.equal(address.hash, '#scene');
             assert.equal(await page.locator('#game').count(), 0);
             assert.equal(
                 requests.some((url) => /\/(?:runtime|legacy)\/vr(?:-|\.js)/.test(url)),
                 false,
-                'VR stays deferred on its preferred landing URL',
+                'Hidden VR never loads from the home picker',
             );
-            if (legacy) {
-                assert.equal(await banner.getAttribute('href'), null);
-                await banner.click({ force: true });
-                assert.equal(await page.locator('#platform-picker').isVisible(), true);
-                assert.equal(await page.locator('#game').count(), 0);
-                assert.equal(
-                    requests.some((url) => /\/(?:runtime|legacy)\/vr(?:-|\.js)/.test(url)),
-                    false,
-                    'Legacy VR selection never requests a VR engine',
-                );
-                await page.locator('[data-platform="retro"]').focus();
-                await page.keyboard.press('Enter');
-                await page.locator('#new-game:not([disabled])').waitFor({ state: 'attached' });
-            }
+            await page.locator('[data-platform="remastered"]').focus();
+            await page.keyboard.press('ArrowRight');
+            assert.equal(
+                await page.evaluate(
+                    () => (document.activeElement as HTMLElement)?.dataset.platform,
+                ),
+                'split',
+            );
+            await page.keyboard.press('Enter');
+            await page.locator('#new-game:not([disabled])').waitFor({ state: 'attached' });
+            assert.equal(await page.locator('#graphics-mode').inputValue(), 'split');
+            assert.equal(await page.locator('#split-divider').isVisible(), true);
         } finally {
             await page.close();
         }

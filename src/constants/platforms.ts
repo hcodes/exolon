@@ -17,4 +17,4 @@ export const PLATFORM_CHOICES = [
         image: PLATFORM_IMAGES.remastered,
     },
 ] as const;
-export type PlatformMode = (typeof PLATFORM_CHOICES)[number]['mode'];
+export type PlatformMode = (typeof PLATFORM_CHOICES)[number]['mode'] | 'split';

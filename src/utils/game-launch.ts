@@ -1,3 +1,4 @@
+import type { PlatformMode } from '../constants/platforms.ts';
 import { PLATFORM_CHOICES } from '../constants/platforms.ts';
 import { GRAPHICS_MODES } from '../constants/graphics.ts';
 import type { GraphicsMode } from '../types/ui.ts';
@@ -20,7 +21,12 @@ export function readGameIdentity(search: string): GameIdentity {
     return value === 'amiga' || value === 'atari-st' || value === 'vr' ? value : 'classic';
 }
 // Game identity is separate from the current game's Graphics/Split choices.
-export const LAUNCH_CHOICES = [
+export const LAUNCH_CHOICES: readonly {
+    mode: PlatformMode | Exclude<GameIdentity, 'classic'>;
+    query: string;
+    name: string;
+    image: string;
+}[] = [
     ...PLATFORM_CHOICES.slice(0, -1),
     {
         mode: 'amiga',
@@ -36,9 +42,9 @@ export const LAUNCH_CHOICES = [
     } as const,
     PLATFORM_CHOICES[PLATFORM_CHOICES.length - 1],
     {
-        mode: 'vr',
-        query: 'vr',
-        name: 'Exolon VR (In progress)',
-        image: './assets/images/vr/banner.png',
+        mode: 'split',
+        query: 'split',
+        name: 'Split',
+        image: PLATFORM_CHOICES[0].image,
     } as const,
 ] as const;

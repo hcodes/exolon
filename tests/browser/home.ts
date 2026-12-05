@@ -3,7 +3,7 @@ import type { Browser } from 'playwright';
 import type { World } from '../../src/types/game.ts';
 import { MOBILE_USER_AGENT } from './devices.ts';
 import { installVrSupport } from './vr-support.ts';
-import { closeHome, openHome, openSettings } from './navigation.ts';
+import { choosePlatform, closeHome, openHome, openSettings } from './navigation.ts';
 
 export async function checkHome(browser: Browser, name: string) {
     for (const legacy of [false, true]) {
@@ -37,7 +37,7 @@ export async function checkHome(browser: Browser, name: string) {
                         await route.fulfill({ response, json: world });
                     });
                 }
-                await page.locator(`[data-platform="${platform}"][aria-disabled="false"]`).click();
+                await choosePlatform(page, platform, 'click');
                 await page.locator('#game').waitFor();
                 const home = page.getByRole('button', { name: 'Home', exact: true });
                 await home.waitFor();

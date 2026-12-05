@@ -11,7 +11,7 @@ declare global {
             resolvers: ((supported: boolean) => void)[];
             system: EventTarget;
         };
-        __oldVrBanner?: HTMLElement;
+        __oldSplitBanner?: HTMLElement;
     }
 }
 
@@ -62,22 +62,6 @@ export async function installVrSupport(page: Page, support: Support = 'supported
 
 async function settled(page: Page) {
     await page.locator('[data-platform="retro"][aria-disabled="false"]').waitFor();
-    await page.waitForFunction(
-        () =>
-            document.querySelector<HTMLElement>('[data-platform="vr"]')?.title !==
-            'Checking VR support…',
-    );
-}
-
-function bannerAppearance(element: Element) {
-    const style = getComputedStyle(element);
-    return {
-        borderColor: style.borderColor,
-        boxShadow: style.boxShadow,
-        outline: style.outline,
-        transform: style.transform,
-        zIndex: style.zIndex,
-    };
 }
 
 export async function checkVrSupport(browser: Browser, name: string) {
@@ -103,36 +87,11 @@ export async function checkVrSupport(browser: Browser, name: string) {
                 'http://127.0.0.1:8091/?platform=vr' + (support === 'legacy' ? '&legacy=1' : ''),
             );
             await settled(page);
-            const card = page.locator('[data-platform="vr"]');
+            assert.equal(await page.locator('[data-platform="vr"]').count(), 0);
             assert.equal(
-                await card.getAttribute('aria-disabled'),
-                'true',
-                `${support}: VR disabled`,
+                await page.locator('[data-platform="split"]').getAttribute('aria-disabled'),
+                'false',
             );
-            assert.equal(await card.getAttribute('href'), null);
-            assert.equal(await card.getAttribute('tabindex'), '-1');
-            assert.equal(
-                await card.evaluate((element) => getComputedStyle(element).filter),
-                'grayscale(1)',
-            );
-            assert.ok(await card.getAttribute('title'));
-            const appearance = await card.evaluate(bannerAppearance);
-            await card.hover();
-            assert.deepEqual(
-                await card.evaluate(bannerAppearance),
-                appearance,
-                `${support}: hovering an unavailable VR banner leaves its appearance unchanged`,
-            );
-            await card.focus();
-            assert.deepEqual(
-                await card.evaluate(bannerAppearance),
-                appearance,
-                `${support}: focusing an unavailable VR banner leaves its appearance unchanged`,
-            );
-            await card.click({ force: true });
-            await card.dispatchEvent('click', { ctrlKey: true, button: 0 });
-            await page.keyboard.press('Enter');
-            await page.keyboard.press('Space');
             assert.equal(await page.locator('#game').count(), 0);
             assert.ok(
                 !requests.some((address) =>
@@ -141,7 +100,7 @@ export async function checkVrSupport(browser: Browser, name: string) {
                     ),
                 ),
             );
-            await page.locator('[data-platform="remastered"]').focus();
+            await page.locator('[data-platform="split"]').focus();
             await page.keyboard.press('ArrowRight');
             assert.equal(
                 await page.evaluate(
@@ -154,7 +113,7 @@ export async function checkVrSupport(browser: Browser, name: string) {
                 await page.evaluate(
                     () => (document.activeElement as HTMLElement)?.dataset.platform,
                 ),
-                'remastered',
+                'split',
             );
             await page.keyboard.press('Tab');
             assert.notEqual(
@@ -177,9 +136,9 @@ export async function checkVrSupport(browser: Browser, name: string) {
     try {
         await page.goto('http://127.0.0.1:8091/?level=41&test=keep#scene');
         await page.waitForFunction(() => window.__vrCapability.resolvers.length === 1);
-        const card = page.locator('[data-platform="vr"]');
-        assert.equal(await card.getAttribute('aria-disabled'), 'true');
-        await card.click({ force: true });
+        const card = page.locator('[data-platform="split"]');
+        assert.equal(await page.locator('[data-platform="vr"]').count(), 0);
+        assert.equal(await card.getAttribute('aria-disabled'), 'false');
         assert.equal(await page.locator('#game').count(), 0);
         await page.evaluate(() =>
             window.__vrCapability.system.dispatchEvent(new Event('devicechange')),
@@ -192,19 +151,20 @@ export async function checkVrSupport(browser: Browser, name: string) {
         await settled(page);
         assert.equal(
             await card.getAttribute('aria-disabled'),
-            'true',
-            'An obsolete support result cannot reenable VR',
+            'false',
+            'An obsolete VR support result cannot disable Split',
         );
         await page.evaluate(() =>
             window.__vrCapability.system.dispatchEvent(new Event('devicechange')),
         );
         await page.waitForFunction(() => window.__vrCapability.resolvers.length === 3);
         await page.evaluate(() => window.__vrCapability.resolvers[2](true));
-        await page.locator('[data-platform="vr"][aria-disabled="false"]').waitFor();
+        await page.locator('[data-platform="split"][aria-disabled="false"]').waitFor();
         assert.equal(await card.evaluate((element) => getComputedStyle(element).filter), 'none');
-        assert.equal(await card.getAttribute('tabindex'), '0');
+        assert.equal(await card.getAttribute('tabindex'), null);
+        assert.equal(await page.locator('[data-platform="vr"]').count(), 0);
         const address = new URL((await card.getAttribute('href'))!, page.url());
-        assert.equal(address.searchParams.get('platform'), 'vr');
+        assert.equal(address.searchParams.get('platform'), 'split');
         assert.equal(address.searchParams.get('level'), '41');
         assert.equal(address.searchParams.get('test'), 'keep');
         assert.equal(address.hash, '#scene');
@@ -215,15 +175,15 @@ export async function checkVrSupport(browser: Browser, name: string) {
         await page.waitForFunction(() => window.__vrCapability.resolvers.length === 4);
         assert.equal(
             await page.evaluate(() => (document.activeElement as HTMLElement)?.dataset.platform),
-            'vr',
-            'A pending recheck preserves the selected VR banner',
+            'split',
+            'A pending VR recheck preserves the selected Split banner',
         );
         await page.evaluate(() => window.__vrCapability.resolvers[3](true));
-        await page.locator('[data-platform="vr"][aria-disabled="false"]').waitFor();
+        await page.locator('[data-platform="split"][aria-disabled="false"]').waitFor();
         assert.equal(
             await page.evaluate(() => (document.activeElement as HTMLElement)?.dataset.platform),
-            'vr',
-            'A positive recheck cannot redirect the next activation to another game',
+            'split',
+            'A positive VR recheck cannot redirect the next activation to another game',
         );
         await page.evaluate(() =>
             window.__vrCapability.system.dispatchEvent(new Event('devicechange')),
@@ -231,21 +191,22 @@ export async function checkVrSupport(browser: Browser, name: string) {
         await page.waitForFunction(() => window.__vrCapability.resolvers.length === 5);
         await page.evaluate(() => window.__vrCapability.resolvers[4](false));
         await settled(page);
-        assert.notEqual(
+        assert.equal(
             await page.evaluate(() => (document.activeElement as HTMLElement)?.dataset.platform),
-            'vr',
-            'Confirmed loss moves focus out of the unavailable banner',
+            'split',
+            'VR support loss leaves Split focus unchanged',
         );
         await page.evaluate(() =>
             window.__vrCapability.system.dispatchEvent(new Event('devicechange')),
         );
         await page.waitForFunction(() => window.__vrCapability.resolvers.length === 6);
         await page.evaluate(() => {
-            window.__oldVrBanner = document.querySelector<HTMLElement>('[data-platform="vr"]')!;
+            window.__oldSplitBanner =
+                document.querySelector<HTMLElement>('[data-platform="split"]')!;
         });
         await page.locator('[data-platform="retro"]').press('Enter');
         await page.locator('#new-game:not([disabled])').waitFor({ state: 'attached' });
-        const oldBanner = await page.evaluate(() => window.__oldVrBanner!.outerHTML);
+        const oldBanner = await page.evaluate(() => window.__oldSplitBanner!.outerHTML);
         await page.evaluate(() => {
             window.__vrCapability.resolvers[5](true);
         });
@@ -257,7 +218,7 @@ export async function checkVrSupport(browser: Browser, name: string) {
         );
         assert.equal(await page.locator('#game').getAttribute('data-graphics'), 'retro');
         assert.equal(
-            await page.evaluate(() => window.__oldVrBanner!.outerHTML),
+            await page.evaluate(() => window.__oldSplitBanner!.outerHTML),
             oldBanner,
             'Late capability probes never touch disposed banner DOM',
         );
@@ -274,6 +235,6 @@ export async function checkVrSupport(browser: Browser, name: string) {
         await page.close();
     }
     console.log(
-        `PASS: ${name} VR banner grayscale, unavailable/legacy/pending activation gates, keyboard skipping, capability changes and stale probes.`,
+        `PASS: ${name} hidden VR, guarded direct entry, Split navigation, capability changes and stale probes.`,
     );
 }

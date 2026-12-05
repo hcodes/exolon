@@ -24,7 +24,7 @@ test('Amiga is a separate game identity and never a graphics or Split mode', () 
     );
     assert.deepEqual(
         LAUNCH_CHOICES.map((choice) => choice.mode),
-        ['retro', 'c64', 'cpc', 'sharp-mz800', 'amiga', 'atari-st', 'remastered', 'vr'],
+        ['retro', 'c64', 'cpc', 'sharp-mz800', 'amiga', 'atari-st', 'remastered', 'split'],
     );
     assert.equal(
         LAUNCH_CHOICES.find((choice) => choice.mode === 'amiga')?.image,
@@ -47,15 +47,21 @@ test('Atari ST has its own game identity, banner and independent presentation', 
     );
 });
 
-test('VR has a separate modern game identity and the final launch banner', () => {
+test('VR keeps its direct game identity while Split replaces its home banner', () => {
     assert.equal(readGameIdentity('?platform=vr&level=41'), 'vr');
     assert.equal(readGameIdentity('?graphics=vr'), 'classic');
     assert.deepEqual(LAUNCH_CHOICES.at(-1), {
-        mode: 'vr',
-        query: 'vr',
-        name: 'Exolon VR (In progress)',
-        image: './assets/images/vr/banner.png',
+        mode: 'split',
+        query: 'split',
+        name: 'Split',
+        image: './assets/images/zx-spectrum/loading.png',
     });
+    assert.equal(readLaunchPlatform('?platform=vr'), 'vr');
+    assert.equal(readLaunchPlatform('?platform=split'), 'split');
+    assert.equal(
+        LAUNCH_CHOICES.some((choice) => String(choice.mode) === 'vr'),
+        false,
+    );
     assert.equal(
         GRAPHICS_MODES.some((mode) => String(mode) === 'vr'),
         false,

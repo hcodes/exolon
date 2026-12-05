@@ -54,7 +54,7 @@ export function createLanding({
         onChooseAtariSt: () => choosePlatform('atari-st'),
         onChooseVr: () => choosePlatform('vr'),
     });
-    picker.setAvailable(PLATFORM_CHOICES.map(({ mode }) => mode));
+    picker.setAvailable([...PLATFORM_CHOICES.map(({ mode }) => mode), 'split']);
     const fullscreen = createFullscreenControl(
         shell,
         document.querySelector<HTMLButtonElement>('#fullscreen')!,

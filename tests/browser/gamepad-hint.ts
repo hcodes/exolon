@@ -1,4 +1,4 @@
-import { openSettings } from './navigation.ts';
+import { choosePlatform, openSettings } from './navigation.ts';
 import assert from 'node:assert/strict';
 import type { Browser, Page } from 'playwright';
 import type { VirtualGamepad } from './types.ts';
@@ -11,8 +11,7 @@ declare global {
 }
 
 async function choose(page: Page, platform: string) {
-    await page.locator(`[data-platform="${platform}"][aria-disabled="false"]`).focus();
-    await page.keyboard.press('Enter');
+    await choosePlatform(page, platform);
     await page.locator('#new-game:not([disabled])').waitFor({ state: 'attached' });
 }
 

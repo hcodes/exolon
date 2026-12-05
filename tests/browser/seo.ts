@@ -12,18 +12,11 @@ export async function checkSeo(browser: Browser, name: string) {
         assert.equal(await page.locator('h1').textContent(), 'EXOLONOMANIA');
         assert.equal(await page.locator('h1').count(), 1);
         assert.equal(await page.locator('#platform-picker [data-platform]').count(), 8);
-        assert.equal(await page.locator('#platform-picker a[href]').count(), 7);
-        const vr = page.locator('[data-platform="vr"]');
-        assert.equal(await vr.getAttribute('href'), null);
-        assert.equal(await vr.getAttribute('aria-disabled'), 'true');
-        const address = page.url();
-        await vr.click({ force: true });
-        await vr.click({ button: 'middle', force: true });
-        assert.equal(page.url(), address, 'Disabled prerendered VR never navigates');
+        assert.equal(await page.locator('#platform-picker a[href]').count(), 8);
+        assert.equal(await page.locator('[data-platform="vr"]').count(), 0);
         assert.equal(
-            staticContext.pages().length,
-            1,
-            'Disabled prerendered VR cannot open another tab',
+            await page.locator('[data-platform="split"]').getAttribute('href'),
+            '?platform=split',
         );
         assert.equal(await page.locator('noscript').isVisible(), true);
         assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), canonical);

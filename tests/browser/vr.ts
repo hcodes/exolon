@@ -1,5 +1,5 @@
 import { prepareControl } from './control-navigation.ts';
-import { openSettings, closeHome, closeSettings } from './navigation.ts';
+import { choosePlatform, openSettings, closeHome, closeSettings } from './navigation.ts';
 import assert from 'node:assert/strict';
 import type { Browser, Page, Request, Route } from 'playwright';
 import type { World } from '../../src/types/game.ts';
@@ -37,8 +37,7 @@ async function prepare(page: Page) {
 }
 
 async function choose(page: Page, mode = 'vr') {
-    await page.locator(`[data-platform="${mode}"][aria-disabled="false"]`).focus();
-    await page.keyboard.press('Enter');
+    await choosePlatform(page, mode);
 }
 
 async function ready(page: Page) {
@@ -136,14 +135,12 @@ async function checkPreview(browser: Browser, name: string): Promise<boolean> {
             Boolean(document.createElement('canvas').getContext('webgl2')),
         );
         if (!webgl) {
-            assert.equal(
-                await page.locator('[data-platform="vr"]').getAttribute('aria-disabled'),
-                'true',
-            );
-            console.log(`SKIP: ${name} VR preview: WebGL 2 unavailable; banner disabled.`);
+            assert.equal(await page.locator('[data-platform="vr"]').count(), 0);
+            console.log(`SKIP: ${name} VR preview: WebGL 2 unavailable; picker remains available.`);
             return false;
         }
-        await page.locator('[data-platform="vr"][aria-disabled="false"]').waitFor();
+        await page.locator('[data-platform="split"][aria-disabled="false"]').waitFor();
+        assert.equal(await page.locator('[data-platform="vr"]').count(), 0);
         assert.equal(await page.locator('#game').count(), 0, 'Preferred VR URL still opens picker');
         assert.deepEqual(
             requests.filter((address) => {
@@ -177,9 +174,12 @@ async function checkPreview(browser: Browser, name: string): Promise<boolean> {
             contexts: window.__vrAudio.contexts.length,
             gestures: window.__vrAudio.gestures,
         }));
-        assert.equal(audio.contexts, 1, 'VR reuses the selection-unlocked audio context');
-        assert.ok(audio.gestures.length > 0 && audio.gestures[0] !== false);
+        assert.equal(audio.contexts, 1, 'Direct VR entry owns one audio context');
         await activate(page, 'new-game');
+        assert.ok(
+            await page.evaluate(() => window.__vrAudio.gestures.some((active) => active !== false)),
+            'A user action unlocks direct-entry audio',
+        );
         await mode(page, 'playing');
         await page.locator('#game').focus();
         const ammo = Number(await page.locator('#game').getAttribute('data-ammo'));
@@ -261,7 +261,8 @@ async function checkPreview(browser: Browser, name: string): Promise<boolean> {
             );
         for (let index = 0; index < 2; index++) {
             await activate(page, 'vr-platforms');
-            await page.locator('[data-platform="vr"][aria-disabled="false"]').waitFor();
+            await page.locator('[data-platform="split"][aria-disabled="false"]').waitFor();
+            assert.equal(await page.locator('[data-platform="vr"]').count(), 0);
             await choose(page);
             await ready(page);
             await mode(page, 'title');
@@ -289,15 +290,7 @@ async function checkMissingWebGl(browser: Browser) {
     try {
         await page.goto(origin + '?platform=vr');
         await page.locator('[data-platform="retro"][aria-disabled="false"]').waitFor();
-        await page.waitForFunction(() =>
-            /WebGL 2/i.test(
-                document.querySelector<HTMLElement>('[data-platform="vr"]')?.title || '',
-            ),
-        );
-        assert.equal(
-            await page.locator('[data-platform="vr"]').getAttribute('aria-disabled'),
-            'true',
-        );
+        assert.equal(await page.locator('[data-platform="vr"]').count(), 0);
         assert.equal(await page.locator('#game').count(), 0);
         await choose(page, 'retro');
         await page.locator('#game[data-graphics="retro"]').waitFor();
@@ -345,7 +338,8 @@ async function checkRejectedXr(browser: Browser) {
         await activate(page, 'pause');
         await assertPaused(page);
         await activate(page, 'vr-platforms');
-        await page.locator('[data-platform="vr"][aria-disabled="false"]').waitFor();
+        await page.locator('[data-platform="split"][aria-disabled="false"]').waitFor();
+        assert.equal(await page.locator('[data-platform="vr"]').count(), 0);
         assert.deepEqual(errors, []);
     } finally {
         await page.close();

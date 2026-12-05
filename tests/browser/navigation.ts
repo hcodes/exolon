@@ -28,6 +28,24 @@ export async function closeSettings(page: Page) {
     }
 }
 
+// VR has no home banner; its browser scenarios use the preserved direct URL.
+export async function choosePlatform(
+    page: Page,
+    platform: string,
+    input: 'keyboard' | 'click' | 'touch' = 'keyboard',
+) {
+    if (platform === 'vr') {
+        const address = new URL(page.url());
+        address.searchParams.set('platform', 'vr');
+        await page.goto(address.href, { waitUntil: 'domcontentloaded' });
+        return;
+    }
+    const banner = page.locator(`[data-platform="${platform}"][aria-disabled="false"]`);
+    if (input === 'click') await banner.click();
+    else if (input === 'touch') await banner.tap();
+    else await banner.press('Enter');
+}
+
 // Enter through the picker unless the URL already launches a platform directly.
 export async function enterGame(page: Page, expandSettings = true) {
     if (readLaunchPlatform(new URL(page.url()).search)) {

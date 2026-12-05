@@ -1,3 +1,4 @@
+import { choosePlatform } from './navigation.ts';
 import assert from 'node:assert/strict';
 import type { Browser, Page } from 'playwright';
 import { installVrSupport } from './vr-support.ts';
@@ -66,7 +67,7 @@ export async function checkPauseResume(browser: Browser, name: string) {
             );
             try {
                 await page.goto(`http://127.0.0.1:8091/${legacy ? '?legacy=1' : ''}`);
-                await page.locator(`[data-platform="${platform}"][aria-disabled="false"]`).tap();
+                await choosePlatform(page, platform, 'touch');
                 await page.locator('#new-game:not([disabled])').waitFor({ state: 'attached' });
                 const canvas = page.locator('#game');
                 if (platform === 'vr') await page.locator('#game[data-ready="true"]').waitFor();

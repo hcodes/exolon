@@ -533,3 +533,25 @@
     background: linear-gradient(115deg, #64d6d1, #f3d894);
     border-radius: 6px;
 }
+
+.platform-picker__comparison {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    border-left: 1px solid #eaf1f0;
+}
+
+.platform-picker__comparison-image {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 200%;
+    height: 100%;
+}
+
+.platform-picker__banner_split .platform-picker__mark {
+    background: linear-gradient(90deg, #f3d894 0 50%, #70c8c2 50% 100%);
+}

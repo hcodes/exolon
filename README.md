@@ -58,7 +58,7 @@ The following are compatibility targets. Browser versions follow [`.browserslist
 | Smart TV: LG webOS, Samsung Tizen, Android / Google TV, Hisense / VIDAA | Built-in TV browsers; Chromium 68 (LG webOS 5, 2020) is the Chromium compatibility floor         |
 | Meta Quest 3S (Quest OS), Exolon VR                                     | Meta Quest Browser with WebGL 2 and immersive WebXR over HTTPS                                   |
 
-Older browsers automatically receive the compatible ES5 build. The non-VR games retain touch and keyboard controls, with fallbacks when audio, storage, gamepads or native Fullscreen are unavailable. Exolon VR requires a modern browser; its banner remains disabled until WebGL 2 and immersive VR support are confirmed.
+Older browsers automatically receive the compatible ES5 build. The non-VR games retain touch and keyboard controls, with fallbacks when audio, storage, gamepads or native Fullscreen are unavailable. The home picker offers Split in its eighth banner. Exolon VR is hidden from the picker and remains available through `?platform=vr` in a modern browser after WebGL 2 and immersive VR support are confirmed.
 
 Run `npm run check:browser -- --webos-only` to check webOS 3 automatic fallback with missing native Symbols, visible rendering and startup of all seven non-VR platforms, with and without touch capabilities.
 

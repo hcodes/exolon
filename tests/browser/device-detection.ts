@@ -1,3 +1,4 @@
+import { choosePlatform } from './navigation.ts';
 import assert from 'node:assert/strict';
 import type { Browser } from 'playwright';
 import { MOBILE_USER_AGENT, LEGACY_MOBILE_USER_AGENT } from './devices.ts';
@@ -101,9 +102,7 @@ export async function checkDeviceDetection(browser: Browser, name: string) {
                     device.fullscreen,
                     `${name} ${device.label}: picker Fullscreen visibility`,
                 );
-                await page
-                    .locator(`[data-platform="${platform}"][aria-disabled="false"]`)
-                    .press('Enter');
+                await choosePlatform(page, platform);
                 await page.locator('#new-game:not([disabled])').waitFor({ state: 'attached' });
                 if (platform === 'vr') await page.locator('#game[data-ready="true"]').waitFor();
                 for (const [width, height] of [
