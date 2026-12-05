@@ -3,6 +3,8 @@ First public release.
 
 ## 05.12.2026
 
+- Record compression of the remaining 11 JPEG images and consolidate the favicon's shared yellow fill, saving 179,863 bytes (10.9%) across these assets. Preserve every decoded JPEG pixel and dimension, along with all favicon paths and effective fills.
+
 - Verify archived PNGs and native banners by dimensions and decoded RGBA hashes instead of encoded file bytes, retaining all 31 previous image samples and independent references captured from verified pre-compression Git sources. Keep exact byte checks for other original resources and preserve historical source hashes. Support optimized grayscale PNGs, including the one-bit Sharp banner; test that re-encoding passes while color, alpha and dimension mutations fail.
 
 - Record compression of 936 PNG files across runtime artwork and image archives, reducing their combined size from 473,189,837 to 365,277,717 bytes (22.8%) while retaining every image's dimensions. Keep historical byte hashes unchanged; the existing archival and native-banner byte-preservation checks report the recompressed files.
