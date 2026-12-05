@@ -20,6 +20,7 @@ interface GraphicsOptions {
     onChooseNative?: (mode: 'amiga' | 'atari-st') => void;
     onTimingMode?: (mode: string) => void;
     onLoadError?: (message: string) => void;
+    onLoadingChange?: (loading: boolean) => void;
     loadModes?: (modes: readonly string[]) => Promise<void> | void;
 }
 
@@ -38,6 +39,7 @@ export function createGraphicsController({
     onChooseNative,
     onChooseClassic,
     onLoadError,
+    onLoadingChange,
     loadModes,
 }: GraphicsOptions) {
     const selects = { left, right };
@@ -101,17 +103,21 @@ export function createGraphicsController({
         updateVisibility();
         if (!loading) {
             applyCurrent();
+            onLoadingChange?.(false);
             return;
         }
+        onLoadingChange?.(true);
         select.setAttribute('aria-busy', 'true');
         function completeSelection() {
             if (disposed || version !== revision) return;
             applyCurrent();
             select.removeAttribute('aria-busy');
+            onLoadingChange?.(false);
         }
         function failSelection(error: unknown) {
             if (disposed || version !== revision) return;
             select.removeAttribute('aria-busy');
+            onLoadingChange?.(false);
             if (readyWaiters.size) {
                 for (const waiter of readyWaiters) waiter.reject(error);
                 readyWaiters.clear();
@@ -141,6 +147,7 @@ export function createGraphicsController({
             const mode = select.value;
             revision++;
             select.removeAttribute('aria-busy');
+            onLoadingChange?.(false);
             select.value = renderer?.graphicsMode || currentMode;
             onChooseNative?.(mode);
             return;
@@ -179,6 +186,7 @@ export function createGraphicsController({
         destroy() {
             disposed = true;
             revision++;
+            onLoadingChange?.(false);
             resolveReady();
         },
     };

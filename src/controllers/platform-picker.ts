@@ -3,6 +3,7 @@ import { LAUNCH_CHOICES } from '../utils/game-launch.ts';
 import type { EventScope } from '../lib/events.ts';
 import { isTvBrowser, tvKey } from '../utils/tv.ts';
 import { createPs4MouseControl } from './ps4.ts';
+import { createLoadingSpinner } from './loading-spinner.ts';
 
 export function createPlatformPicker({
     document,
@@ -29,6 +30,7 @@ export function createPlatformPicker({
 }) {
     const element = document.getElementById('platform-picker')!;
     const status = document.getElementById('platform-status')!;
+    const loading = createLoadingSpinner(document.getElementById('platform-loading'));
     const links = [...element.querySelectorAll<HTMLAnchorElement>('[data-platform]')];
     const urls: string[] = [];
     const tv = isTvBrowser(window.navigator.userAgent);
@@ -140,6 +142,7 @@ export function createPlatformPicker({
             return !element.hidden;
         },
         setAvailable(available: readonly string[], ready = true) {
+            loading.setBusy(false);
             availableModes = available;
             updateAvailability();
             status.textContent = ready ? '' : 'Could not load the game. Reload to try again.';

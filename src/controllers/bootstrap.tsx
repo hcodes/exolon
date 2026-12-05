@@ -17,6 +17,7 @@ import { readGameIdentity, readLaunchPlatform } from '../utils/game-launch.ts';
 import { readLaunchOptions } from '../utils/settings.ts';
 import { preferences } from '../services/preferences.ts';
 import { createEventScope } from '../lib/events.ts';
+import { createLoadingSpinner } from './loading-spinner.ts';
 
 export interface MountOptions {
     onMount?: () => void | (() => void);
@@ -36,15 +37,25 @@ export function mountGame(options: MountOptions = {}) {
     let transition = 0;
     let pendingAudio: NativeSound | undefined;
     let pendingContext: AudioContext | undefined;
+    let pendingSpinner: ReturnType<typeof createLoadingSpinner> | undefined;
     let initialPlatform = readLaunchPlatform(window.location.search);
 
     function clearLaunchStatus() {
+        pendingSpinner?.destroy();
+        pendingSpinner = undefined;
         for (const id of ['platform-status', 'platform-launch-status']) {
             const status = document.getElementById(id);
             if (!status) continue;
             status.textContent = '';
             if (id === 'platform-launch-status') status.hidden = true;
         }
+    }
+    function showLaunchSpinner() {
+        const picker = document.getElementById('platform-picker');
+        pendingSpinner = createLoadingSpinner(
+            document.getElementById(picker && !picker.hidden ? 'platform-loading' : 'game-loading'),
+        );
+        pendingSpinner.setBusy(true);
     }
     function cancelPending(mode?: string) {
         transition++;
@@ -60,6 +71,7 @@ export function mountGame(options: MountOptions = {}) {
         }
     }
     function launchError(name: string, previousMode: string | undefined, message?: string) {
+        pendingSpinner?.setBusy(false);
         const select = document.getElementById('graphics-mode') as HTMLSelectElement | null;
         if (select && previousMode) select.value = previousMode;
         for (const id of ['platform-status', 'platform-launch-status']) {
@@ -108,6 +120,7 @@ export function mountGame(options: MountOptions = {}) {
     function showClassic(mode: string) {
         const previous = previousMode();
         cancelPending();
+        showLaunchSpinner();
         const revision = transition;
         const context = unlockAudioContext(window);
         pendingContext = context;
@@ -117,6 +130,7 @@ export function mountGame(options: MountOptions = {}) {
                 return;
             }
             pendingContext = undefined;
+            clearLaunchStatus();
             const url = new URL(window.location.href);
             url.searchParams.set('platform', mode);
             window.history.replaceState(null, '', url);
@@ -158,6 +172,7 @@ export function mountGame(options: MountOptions = {}) {
             );
             return;
         }
+        showLaunchSpinner();
         const revision = transition;
         const context = unlockAudioContext(window);
         pendingContext = context;
@@ -167,6 +182,7 @@ export function mountGame(options: MountOptions = {}) {
                 return;
             }
             pendingContext = undefined;
+            clearLaunchStatus();
             const url = new URL(window.location.href);
             url.searchParams.set('platform', 'vr');
             window.history.replaceState(null, '', url);
@@ -190,6 +206,7 @@ export function mountGame(options: MountOptions = {}) {
     function showNative(game: 'amiga' | 'atari-st') {
         const previous = previousMode();
         cancelPending();
+        showLaunchSpinner();
         const revision = transition;
         const audio = game === 'amiga' ? createAmigaSound(window) : createAtariStSound(window);
         pendingAudio = audio;
@@ -204,6 +221,7 @@ export function mountGame(options: MountOptions = {}) {
                 return;
             }
             pendingAudio = undefined;
+            clearLaunchStatus();
             const url = new URL(window.location.href);
             url.searchParams.set('platform', game);
             window.history.replaceState(null, '', url);

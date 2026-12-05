@@ -1,5 +1,7 @@
 // Original electronic sound design for the Remastered presentation. Deterministic
 // PCM keeps playback inexpensive and works through the existing Web Audio path.
+import { renderRemasteredTeleport } from './remastered-teleport.ts';
+
 const DURATIONS: Record<string, number> = {
     shot: 0.2,
     grenade: 0.66,
@@ -10,7 +12,6 @@ const DURATIONS: Record<string, number> = {
     turret: 0.32,
     mine: 0.88,
     death: 1,
-    teleport: 1.25,
     'refill-ammo': 0.48,
     'refill-grenades': 0.62,
     suit: 0.75,
@@ -23,6 +24,7 @@ export function renderRemasteredEffect(
 ): [Float32Array, Float32Array] | null {
     if (!Number.isFinite(sampleRate) || sampleRate < 8000 || sampleRate > 192000)
         throw new RangeError('Unsupported audio sample rate.');
+    if (name === 'teleport') return renderRemasteredTeleport(sampleRate);
     const duration = DURATIONS[name];
     if (!duration) return null;
     const length = Math.ceil((duration + 0.24) * sampleRate),
@@ -96,14 +98,6 @@ export function renderRemasteredEffect(
                 (lowNoise * (1.1 - 0.5 * u) + Math.sin(phase) * 0.24) *
                 Math.exp(-u * 3) *
                 Math.min(1, t / 0.018);
-        } else if (name === 'teleport') {
-            phase += (TAU * (220 + 1150 * Math.sin(Math.PI * u) ** 2)) / sampleRate;
-            const envelope = Math.sin(Math.PI * u) ** 1.6;
-            value =
-                (Math.sin(phase + Math.sin(phase * 0.501) * 1.3) * 0.38 +
-                    Math.sin(phase * 1.003 + 0.5) * 0.22 +
-                    lowNoise * 0.32) *
-                envelope;
         } else {
             const notes =
                 name === 'refill-ammo'

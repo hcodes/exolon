@@ -3,6 +3,14 @@ First public release.
 
 ## 05.12.2026
 
+- Decode optimized indexed PNGs in the offline graphics codec, including 1/2/4/8-bit palettes, packed scanlines and palette transparency. Restore complete social-preview builds from the compressed loading banner without rewriting source artwork or archival hashes; verify its pixels against the preserved independent RGBA hash.
+
+- Show a compact spinner while a platform's code, initial game resources or selected graphics are loading. Hide it on readiness, failure and cancellation; preserve the current game view, input, reduced motion and compatible builds without adding a loading cover or progress text.
+
+- Replace the Remastered teleport's swelling synth sound with the original Exolon AY tone/noise sequence and fading pulses. Retain all 74 driver frames, soften high-frequency edges and add only short stereo reflections; preserve single playback on departure, re-entry, pause and the original platform sound banks.
+
+- Align the game viewport frame with the actual contained canvas image instead of its letterboxed container. Preserve classic and native screen ratios, resize/orientation/Fullscreen behavior and game input; observe layout changes with a polling fallback for older browsers and dispose every observer, listener and scheduled update on unmount.
+
 - Restore the two preserved Remastered intro JPEGs byte-for-byte from their verified Git originals after recompression broke the archival-resource test. Keep both recompressed copies in a separate archive with provenance; retain all independent expected hashes.
 
 - Bake the native aspect ratios of all 35 Remastered object families into their shared atlas, correcting the 29 rectangular families previously stored as squares. Draw cropped frames with a single uniform scale, retaining repeating sections, palette variants, mirrored rails, original placements and collision geometry. Update portal-glass sampling for the new frames and keep title planets round throughout their black-hole flight. Verify all families and all 125 screens against the preserved preceding artwork.

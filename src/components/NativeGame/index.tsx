@@ -19,6 +19,8 @@ import { CheatSettings } from '../CheatSettings/index.tsx';
 import { Button } from '../Button/index.tsx';
 import { GamepadHint } from '../GamepadHint/index.tsx';
 import { FpsCounter } from '../FpsCounter/index.tsx';
+import { GameViewportFrame } from '../GameViewportFrame/index.tsx';
+import { LoadingSpinner } from '../LoadingSpinner/index.tsx';
 import './index.css';
 
 export function NativeGame({
@@ -59,6 +61,7 @@ export function NativeGame({
             <FullscreenButton />
             <HomeButton />
             <ScreenNavigation />
+            <LoadingSpinner id="game-loading" />
             <section
                 class="game-viewport"
                 aria-label={`${platform === 'amiga' ? 'Amiga' : 'Atari ST'} Exolon game`}
@@ -73,6 +76,7 @@ export function NativeGame({
                         data-game={platform}
                         aria-label="Game screen. Arrows: move, jump or crouch. Space: fire."
                     />
+                    <GameViewportFrame />
                     <Input
                         id={`${platform}-player-name`}
                         class="native-game__name-input"

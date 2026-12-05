@@ -2,6 +2,7 @@ import classNames from 'classnames';
 import { versionAssetUrl } from '../../services/asset-url.ts';
 import { LAUNCH_CHOICES } from '../../utils/game-launch.ts';
 import './index.css';
+import { LoadingSpinner } from '../LoadingSpinner/index.tsx';
 
 export function PlatformPicker() {
     return (
@@ -70,9 +71,8 @@ export function PlatformPicker() {
                     </a>
                 ))}
             </nav>
-            <p id="platform-status" class="platform-picker__status" role="status">
-                Loading platforms…
-            </p>
+            <LoadingSpinner id="platform-loading" />
+            <p id="platform-status" class="platform-picker__status" role="status" />
         </section>
     );
 }

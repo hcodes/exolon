@@ -134,11 +134,13 @@ export async function checkOptionalGraphicsLoading(
             await page.locator('#graphics-mode').selectOption('c64');
             await requested;
             assert.equal(await page.locator('#game').getAttribute('data-graphics'), 'remastered');
+            assert.equal(await page.locator('#game-loading').isVisible(), true);
             await page
                 .locator('#graphics-mode')
                 .selectOption(abandon === 'selection' ? 'retro' : 'amiga');
             await graphics(page, abandon === 'selection' ? 'retro' : 'amiga');
             await page.locator('#new-game:not([disabled])').waitFor({ state: 'attached' });
+            assert.equal(await page.locator('#game-loading').isVisible(), false);
             const matches = (request: Request) => new URL(request.url()).pathname === banks.c64;
             const completed =
                 abandon === 'failed-application'
@@ -147,6 +149,7 @@ export async function checkOptionalGraphicsLoading(
             release();
             await completed;
             await settle(page);
+            assert.equal(await page.locator('#game-loading').isVisible(), false);
             assert.equal(
                 await page.locator('#game').getAttribute('data-graphics'),
                 abandon === 'selection' ? 'retro' : 'amiga',

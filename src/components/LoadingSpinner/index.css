@@ -1,0 +1,30 @@
+.loading-spinner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 1200;
+    width: 28px;
+    height: 28px;
+    box-sizing: border-box;
+    margin: -14px 0 0 -14px;
+    border: 3px solid #505967;
+    border-top-color: #f0d484;
+    border-radius: 50%;
+    background: #0a1016;
+    box-shadow: 0 0 0 5px #0a1016cc;
+    pointer-events: none;
+    animation: loading-spinner-rotate 0.8s linear infinite;
+}
+.loading-spinner[hidden] {
+    display: none;
+}
+@keyframes loading-spinner-rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .loading-spinner {
+        animation: none;
+    }
+}

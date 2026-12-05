@@ -4,6 +4,60 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createAudio } from '../../src/view/audio.ts';
 import { createState, step } from '../../src/model/state.ts';
+import { renderRemasteredEffect } from '../../src/audio/remastered.ts';
+
+test('Remastered teleport retains the original stepped tone, fading pulses and brief release', () => {
+    for (const sampleRate of [8000, 44100, 48000]) {
+        const [left, right] = renderRemasteredEffect('teleport', sampleRate)!;
+        // Original C462: 74 frames at 50 Hz, including a low-tone interruption at 100 ms.
+        assert.ok(left.length >= 1.48 * sampleRate && left.length <= 1.54 * sampleRate);
+        const energy = (start: number, end: number) => {
+            const samples = left.slice(
+                Math.round(start * sampleRate),
+                Math.round(end * sampleRate),
+            );
+            return samples.reduce((sum, value) => sum + value * value, 0) / samples.length;
+        };
+        const frequency = (start: number, end: number) => {
+            let peak = 0,
+                strongest = 0;
+            // The original mixes noise with tone, so measure the dominant frequency.
+            for (let frequency = 80; frequency <= 1200; frequency += 20) {
+                let real = 0,
+                    imaginary = 0;
+                for (
+                    let i = Math.round(start * sampleRate);
+                    i < Math.round(end * sampleRate);
+                    i++
+                ) {
+                    const time = i / sampleRate,
+                        window =
+                            0.5 - 0.5 * Math.cos((2 * Math.PI * (time - start)) / (end - start)),
+                        phase = 2 * Math.PI * frequency * time;
+                    real += left[i] * window * Math.cos(phase);
+                    imaginary += left[i] * window * Math.sin(phase);
+                }
+                const power = real * real + imaginary * imaginary;
+                if (power > peak) {
+                    peak = power;
+                    strongest = frequency;
+                }
+            }
+            return strongest;
+        };
+        assert.ok(frequency(0.025, 0.055) > 850 && frequency(0.025, 0.055) < 1050);
+        assert.ok(frequency(0.103, 0.118) > 60 && frequency(0.103, 0.118) < 220);
+        assert.ok(energy(0.19, 0.198) > energy(0.21, 0.218) * 1.3);
+        assert.ok(energy(0.21, 0.218) > energy(0.23, 0.238) * 1.3);
+        assert.ok(energy(0.27, 0.278) > energy(0.25, 0.258) * 2, 'The next pulse rises again');
+        assert.ok(energy(0.02, 0.3) > energy(1, 1.4) * 30, 'Pulses fade instead of swelling');
+        assert.equal(left[0], 0);
+        assert.ok(
+            left.slice(-Math.floor(sampleRate * 0.01)).every((sample) => Math.abs(sample) < 0.0001),
+        );
+        assert.notDeepEqual(left, right);
+    }
+});
 
 // Only the Web Audio transport is replaced; both PCM synthesis paths stay real.
 function nativeTransport(started: PcmSource[], stopped: PcmSource[]) {

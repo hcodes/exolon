@@ -24,6 +24,7 @@ import { createVrXr } from './xr.ts';
 import { createVrRunScores } from './scores.ts';
 import { readVrPreviewAction } from './preview-actions.ts';
 import { isMobileBrowser } from '../../utils/mobile.ts';
+import { createLoadingSpinner } from '../loading-spinner.ts';
 
 export function createVrApplication({
     document,
@@ -42,6 +43,7 @@ export function createVrApplication({
         return value as T;
     }
     const canvas = element<HTMLCanvasElement>('game');
+    const loadingSpinner = createLoadingSpinner(document.getElementById('game-loading'));
     const gamepadHint = createGamepadHint({
         element: element('gamepad-hint'),
         button: element<HTMLButtonElement>('gamepad-hint-dismiss'),
@@ -637,6 +639,7 @@ export function createVrApplication({
     events.on(canvas, 'webglcontextrestored', handleContextRestored);
     return {
         async start() {
+            loadingSpinner.setBusy(true);
             try {
                 view = createVrView(canvas);
                 view.setScale(storage.scale);
@@ -685,11 +688,14 @@ export function createVrApplication({
                 view?.destroy();
                 view = undefined;
                 audio.destroy();
+            } finally {
+                loadingSpinner.setBusy(false);
             }
         },
         destroy() {
             if (disposed) return;
             disposed = true;
+            loadingSpinner.destroy();
             abort.abort();
             music.invalidate();
             clock.destroy();

@@ -8,6 +8,7 @@ import { GameViewport } from '../GameViewport/index.tsx';
 import { PlatformPicker } from '../PlatformPicker/index.tsx';
 import { Footer } from '../Footer/index.tsx';
 import { GamepadHint } from '../GamepadHint/index.tsx';
+import { LoadingSpinner } from '../LoadingSpinner/index.tsx';
 
 export function App({
     onMount,
@@ -61,6 +62,7 @@ export function App({
             <GameViewport />
             <Footer />
             <GamepadHint />
+            <LoadingSpinner id="game-loading" />
         </main>
     );
 }

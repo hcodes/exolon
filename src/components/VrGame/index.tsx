@@ -15,6 +15,7 @@ import { TouchControls } from '../TouchControls/index.tsx';
 import { CheatSettings } from '../CheatSettings/index.tsx';
 import { GamepadHint } from '../GamepadHint/index.tsx';
 import { FpsCounter } from '../FpsCounter/index.tsx';
+import { LoadingSpinner } from '../LoadingSpinner/index.tsx';
 import './index.css';
 
 export function VrGame({
@@ -40,6 +41,7 @@ export function VrGame({
             <FullscreenButton />
             <HomeButton />
             <ScreenNavigation vr />
+            <LoadingSpinner id="game-loading" />
             <h1 class="visually-hidden">Exolon VR · Remastered diorama</h1>
             <section class="vr-game__viewport" aria-label="Exolon VR three-dimensional diorama">
                 <canvas

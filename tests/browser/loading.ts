@@ -238,6 +238,7 @@ async function checkEngine(browser: Browser, name: string, engine: Engine, legac
         );
         await choose(page, engine);
         await waitForImport(held);
+        assert.equal(await page.locator('#platform-loading').isVisible(), true);
         assert.equal(
             await page.locator('#game').count(),
             0,
@@ -256,6 +257,7 @@ async function checkEngine(browser: Browser, name: string, engine: Engine, legac
             await page.waitForFunction(() => !navigator.userActivation.isActive);
         release();
         await ready(page, engine);
+        assert.equal(await page.locator('#game-loading').isVisible(), false);
         await page.waitForFunction(() =>
             window.__loadingAudio.loops.some(
                 ({ source, stopped }) =>
@@ -351,6 +353,7 @@ async function checkFailedImport(browser: Browser, legacy: boolean) {
                 .getElementById('platform-status')
                 ?.textContent?.includes('could not be loaded'),
         );
+        assert.equal(await page.locator('#platform-loading').isVisible(), false);
         assert.equal(await page.locator('#game, .game-footer').count(), 0);
         // AudioContext.close() settles asynchronously in Firefox.
         await page.waitForFunction(() => window.__loadingAudio.contexts[0].state === 'closed');
@@ -519,8 +522,69 @@ async function checkPickerFullscreen(browser: Browser, name: string, legacy: boo
             }
         }
 }
+export async function checkResourceSpinner(browser: Browser, name: string, legacy: boolean) {
+    for (const platform of ['remastered', 'amiga', 'atari-st']) {
+        const page = await browser.newPage();
+        await setup(page);
+        const errors: string[] = [];
+        page.on('pageerror', (error) => errors.push(error.message));
+        let release!: () => void;
+        const gate = new Promise<void>((resolve) => {
+            release = resolve;
+        });
+        const resource =
+            platform === 'remastered'
+                ? '**/assets/images/remastered/art/hero.png*'
+                : `**/games/${platform}/data/world.json*`;
+        await page.route(resource, async (route) => {
+            await gate;
+            await route.continue();
+        });
+        try {
+            const requested = page.waitForRequest((request) =>
+                new URL(request.url()).pathname.endsWith(
+                    platform === 'remastered'
+                        ? '/remastered/art/hero.png'
+                        : `/games/${platform}/data/world.json`,
+                ),
+            );
+            await page.goto(ORIGIN + `?platform=${platform}${legacy ? '&legacy=1' : ''}`, {
+                waitUntil: 'domcontentloaded',
+            });
+            await requested;
+            const spinner = page.locator('#game-loading');
+            await spinner.waitFor({ state: 'visible' });
+            assert.equal(await page.locator('#new-game').isDisabled(), true);
+            assert.equal(await spinner.textContent(), '', 'The indicator has no progress text');
+            assert.equal(await spinner.getAttribute('aria-label'), 'Loading');
+            assert.equal(
+                await spinner.evaluate((element) => getComputedStyle(element).pointerEvents),
+                'none',
+            );
+            if (name === 'Chromium' && !legacy && platform === 'remastered')
+                await page.screenshot({ path: '.cache/review/loading-spinner.png' });
+            await page.emulateMedia({ reducedMotion: 'reduce' });
+            assert.equal(
+                await spinner.evaluate((element) => getComputedStyle(element).animationName),
+                'none',
+            );
+            release();
+            await page.locator('#new-game:not([disabled])').waitFor({ state: 'attached' });
+            assert.equal(await spinner.isVisible(), false);
+            assert.deepEqual(errors, []);
+        } finally {
+            release();
+            await page.close();
+        }
+    }
+    console.log(
+        `PASS: ${name} ${legacy ? 'legacy' : 'modern'} resource spinners, readiness, reduced motion and input transparency.`,
+    );
+}
+
 export async function checkLoading(browser: Browser, name: string) {
     for (const legacy of [false, true]) {
+        await checkResourceSpinner(browser, name, legacy);
         await checkOptionalGraphicsLoading(browser, name, legacy);
         for (const engine of ['classic', 'amiga', 'atari-st'] as const)
             await checkEngine(browser, name, engine, legacy);

@@ -11,12 +11,18 @@ async function layout(page: Page) {
             ),
     );
     return page.evaluate(() => {
-        const canvas = document.getElementById('game')!;
+        const canvas = document.getElementById('game') as HTMLCanvasElement;
         const bounds = canvas.getBoundingClientRect();
         const controls = document.getElementById('touch')?.getBoundingClientRect();
         const viewport = canvas
             .closest('.game-viewport, .vr-game__viewport')!
             .getBoundingClientRect();
+        const frameElement =
+            canvas.parentElement!.querySelector('.game-viewport-frame') ??
+            canvas.closest('.game-viewport');
+        const frame = frameElement?.getBoundingClientRect();
+        const imageWidth = Math.min(bounds.width, (bounds.height * canvas.width) / canvas.height);
+        const imageHeight = (imageWidth * canvas.height) / canvas.width;
         return {
             height: innerHeight,
             width: innerWidth,
@@ -28,10 +34,39 @@ async function layout(page: Page) {
             canvasHeight: bounds.height,
             viewportTop: viewport.top,
             viewportBottom: viewport.bottom,
+            frame: frame
+                ? { left: frame.left, top: frame.top, right: frame.right, bottom: frame.bottom }
+                : null,
+            imageLeft: bounds.left + (bounds.width - imageWidth) / 2,
+            imageTop: bounds.top + (bounds.height - imageHeight) / 2,
+            imageWidth,
+            imageHeight,
+            frameCapturesPointer:
+                frameElement ===
+                document.elementFromPoint(
+                    bounds.left + bounds.width / 2,
+                    bounds.top + bounds.height / 2,
+                ),
             controlsTop: controls?.top ?? 0,
             controlsBottom: controls?.bottom ?? 0,
         };
     });
+}
+
+function checkFrame(bounds: Awaited<ReturnType<typeof layout>>, context: string) {
+    assert.ok(bounds.frame, `Missing game frame: ${context}`);
+    assert.equal(bounds.frameCapturesPointer, false, `Frame blocks game input: ${context}`);
+    const expected = {
+        left: bounds.imageLeft,
+        top: bounds.imageTop,
+        right: bounds.imageLeft + bounds.imageWidth,
+        bottom: bounds.imageTop + bounds.imageHeight,
+    };
+    for (const edge of ['left', 'top', 'right', 'bottom'] as const)
+        assert.ok(
+            Math.abs(bounds.frame[edge] - expected[edge]) <= 1,
+            `Frame ${edge} does not match the contained game image: ${context}`,
+        );
 }
 
 // Catch width-driven canvases overflowing short desktop windows, including after resize.
@@ -40,6 +75,13 @@ export async function checkGameLayout(browser: Browser, name: string) {
         for (const platform of ['retro', 'amiga', 'atari-st', 'vr']) {
             if (legacy && platform === 'vr') continue;
             const page = await browser.newPage({ viewport: { width: 1440, height: 800 } });
+            if (legacy)
+                await page.addInitScript(() => {
+                    Object.defineProperty(window, 'ResizeObserver', {
+                        configurable: true,
+                        value: undefined,
+                    });
+                });
             if (platform === 'vr') await installVrSupport(page);
             try {
                 await page.goto(`http://127.0.0.1:8091/${legacy ? '?legacy=1' : ''}`);
@@ -64,6 +106,7 @@ export async function checkGameLayout(browser: Browser, name: string) {
                         `Clipped game: ${context}`,
                     );
                     assert.ok(bounds.canvasHeight >= 200, `Collapsed game: ${context}`);
+                    if (platform !== 'vr') checkFrame(bounds, context);
                 }
             } finally {
                 await page.close();
@@ -78,12 +121,17 @@ export async function checkGameLayout(browser: Browser, name: string) {
             });
             if (platform === 'vr') await installVrSupport(mobile);
             try {
-                await mobile.addInitScript(() => {
+                await mobile.addInitScript((legacy) => {
                     Object.defineProperty(Element.prototype, 'requestFullscreen', {
                         configurable: true,
                         value: undefined,
                     });
-                });
+                    if (legacy)
+                        Object.defineProperty(window, 'ResizeObserver', {
+                            configurable: true,
+                            value: undefined,
+                        });
+                }, legacy);
                 await mobile.goto(`http://127.0.0.1:8091/${legacy ? '?legacy=1' : ''}`);
                 await mobile
                     .locator(`[data-platform="${platform}"][aria-disabled="false"]`)
@@ -97,6 +145,7 @@ export async function checkGameLayout(browser: Browser, name: string) {
                         `${name}: touch portrait keeps its existing VR preview height`,
                     );
                 } else {
+                    checkFrame(portrait, `${name} ${platform} legacy=${legacy} initial portrait`);
                     const ratio = platform === 'retro' ? 0.75 : 0.625;
                     assert.ok(
                         Math.abs(portrait.canvasHeight / portrait.canvasWidth - ratio) < 0.01,
@@ -117,6 +166,7 @@ export async function checkGameLayout(browser: Browser, name: string) {
                             if (legacy) await mobile.waitForTimeout(300);
                             const bounds = await layout(mobile);
                             const context = `${name} ${platform} legacy=${legacy} fullscreen=${fullscreen} ${width}×${height}: ${JSON.stringify(bounds)}`;
+                            checkFrame(bounds, context);
                             assert.ok(
                                 bounds.controlsTop - bounds.viewportBottom >= 16,
                                 `Portrait controls need space below the game: ${context}`,
@@ -140,6 +190,8 @@ export async function checkGameLayout(browser: Browser, name: string) {
                 }
                 await mobile.setViewportSize({ width: 844, height: 390 });
                 const landscape = await layout(mobile);
+                if (platform !== 'vr')
+                    checkFrame(landscape, `${name} ${platform} legacy=${legacy} landscape`);
                 await mobile.locator('#touch').evaluate((element: HTMLElement) => {
                     element.style.display = 'none';
                 });

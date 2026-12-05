@@ -1,5 +1,6 @@
 import { SettingsToggle } from '../SettingsToggle/index.tsx';
 import { FpsCounter } from '../FpsCounter/index.tsx';
+import { GameViewportFrame } from '../GameViewportFrame/index.tsx';
 import './index.css';
 export function GameViewport() {
     return (
@@ -13,6 +14,7 @@ export function GameViewport() {
                     tabIndex={0}
                     aria-label="Game screen. O and P: move, Q: jump, A: crouch, M: fire."
                 ></canvas>
+                <GameViewportFrame />
                 <FpsCounter />
                 <button
                     id="split-divider"

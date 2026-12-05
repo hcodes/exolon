@@ -1,0 +1,11 @@
+.game-viewport-frame {
+    position: absolute;
+    z-index: 2;
+    box-sizing: border-box;
+    border: 1px solid #242424;
+    border-radius: 9px 9px 0 0;
+    pointer-events: none;
+}
+.game-app_fullscreen .game-viewport-frame {
+    border-radius: 0;
+}

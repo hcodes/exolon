@@ -41,6 +41,7 @@ import { createHud } from './hud.tsx';
 import { createScoreView } from './score-view.tsx';
 import { createSoundControl } from './sound.ts';
 import { isMobileBrowser } from '../utils/mobile.ts';
+import { createLoadingSpinner } from './loading-spinner.ts';
 
 export function createApplication({
     document,
@@ -63,6 +64,7 @@ export function createApplication({
 }) {
     const byId = <K extends string>(id: K) => gameElement(document, id);
     const canvas = byId('game');
+    const loading = createLoadingSpinner(document.getElementById('game-loading'));
     const gamepadHint = createGamepadHint({
         element: byId('gamepad-hint'),
         button: byId('gamepad-hint-dismiss'),
@@ -227,6 +229,7 @@ export function createApplication({
     const graphicsControl = createGraphicsController({
         loadModes: (modes) => ensureGraphics?.(modes),
         onLoadError: notifications.show,
+        onLoadingChange: loading.setBusy,
         onChooseClassic,
         onChooseNative: chooseNativeGame,
         select: graphicsSelect,
@@ -480,6 +483,7 @@ export function createApplication({
         if (!preservePageShow) window.removeEventListener('pageshow', reloadCached);
         if (disposed) return;
         disposed = true;
+        loading.destroy();
         resourceRequest?.abort();
         interactions.destroy();
         notifications.destroy();
@@ -503,6 +507,7 @@ export function createApplication({
     window.addEventListener('pageshow', reloadCached);
 
     async function initialize() {
+        loading.setBusy(true);
         try {
             if (!canvas.getContext || !window.requestAnimationFrame)
                 throw new Error('The game requires Canvas and requestAnimationFrame support.');
@@ -560,6 +565,7 @@ export function createApplication({
             restart.disabled = false;
             byId('menu').disabled = false;
             session.showTitle();
+            loading.setBusy(false);
             platformPicker.setAvailable(renderer.graphicsModes);
             if (skipPlatformPicker) {
                 preferences.set('graphics', graphicsSelect.value);
@@ -569,6 +575,7 @@ export function createApplication({
             }
         } catch (error) {
             if (disposed) return;
+            loading.setBusy(false);
             resourceRequest?.abort();
             session.mode = 'error';
             platformPicker.open();

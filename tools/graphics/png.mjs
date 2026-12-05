@@ -1,4 +1,4 @@
-// Minimal lossless codec for the project's non-interlaced 8-bit RGB/RGBA assets.
+// Lossless codec for non-interlaced 8-bit RGB/RGBA and 1/2/4/8-bit indexed assets.
 import { inflateSync, deflateSync } from 'node:zlib';
 const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 function crc32(bytes) {
@@ -40,10 +40,12 @@ export function decodePng(bytes) {
         height = bytes.readUInt32BE(20),
         depth = bytes[24],
         color = bytes[25],
-        channels = color === 2 ? 3 : color === 6 ? 4 : 0;
-    if (depth !== 8 || !channels || bytes[28] !== 0)
-        throw Error('Only non-interlaced 8-bit RGB/RGBA PNG is supported');
+        indexed = color === 3,
+        channels = color === 2 ? 3 : color === 6 ? 4 : indexed ? 1 : 0;
+    if (!(indexed ? [1, 2, 4, 8].includes(depth) : depth === 8) || !channels || bytes[28] !== 0)
+        throw Error('Only non-interlaced 8-bit RGB/RGBA or indexed PNG is supported');
     const data = [];
+    let palette, transparency;
     for (let offset = 8; offset < bytes.length;) {
         const length = bytes.readUInt32BE(offset),
             name = bytes.toString('ascii', offset + 4, offset + 8),
@@ -54,10 +56,18 @@ export function decodePng(bytes) {
         )
             throw Error('PNG checksum mismatch');
         if (name === 'IDAT') data.push(payload);
+        else if (name === 'PLTE') palette = payload;
+        else if (name === 'tRNS') transparency = payload;
         offset += length + 12;
     }
+    if (indexed) {
+        if (!palette?.length || palette.length % 3 || palette.length > 3 * (1 << depth))
+            throw Error('Invalid PNG palette');
+        if (transparency && transparency.length > palette.length / 3)
+            throw Error('Invalid PNG palette transparency');
+    }
     const raw = inflateSync(Buffer.concat(data)),
-        stride = width * channels,
+        stride = Math.ceil((width * channels * depth) / 8),
         rgb = Buffer.alloc(stride * height),
         rgba = new Uint8Array(width * height * 4);
     const paeth = (a, b, c) => {
@@ -81,6 +91,19 @@ export function decodePng(bytes) {
         }
     }
     for (let i = 0; i < width * height; i++) {
+        if (indexed) {
+            // Samples are packed most-significant first; padding ends at each scanline.
+            const bit = (i % width) * depth,
+                index =
+                    (rgb[Math.floor(i / width) * stride + (bit >> 3)] >> (8 - depth - (bit & 7))) &
+                    ((1 << depth) - 1);
+            if (index >= palette.length / 3) throw Error('Undefined PNG palette index');
+            rgba[i * 4] = palette[index * 3];
+            rgba[i * 4 + 1] = palette[index * 3 + 1];
+            rgba[i * 4 + 2] = palette[index * 3 + 2];
+            rgba[i * 4 + 3] = transparency?.[index] ?? 255;
+            continue;
+        }
         rgba[i * 4] = rgb[i * channels];
         rgba[i * 4 + 1] = rgb[i * channels + 1];
         rgba[i * 4 + 2] = rgb[i * channels + 2];

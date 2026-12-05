@@ -1,5 +1,6 @@
 import { createNotifications } from '../../../controllers/notifications.ts';
 import { createGamepadHint } from '../../../controllers/gamepad-hint.ts';
+import { createLoadingSpinner } from '../../../controllers/loading-spinner.ts';
 import { versionAssetUrl } from '../../../services/asset-url.ts';
 import { createCheatSettingsControl } from '../../../controllers/cheat-settings.ts';
 import type { Cheats } from '../../../types/game.ts';
@@ -80,6 +81,7 @@ export function createNativeApplication({
 }) {
     const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
     const canvas = element<HTMLCanvasElement>('game');
+    const loadingSpinner = createLoadingSpinner(document.getElementById('game-loading'));
     const gamepadHint = createGamepadHint({
         element: element('gamepad-hint'),
         button: element<HTMLButtonElement>('gamepad-hint-dismiss'),
@@ -529,6 +531,7 @@ export function createNativeApplication({
     async function start() {
         if (disposed || loading) return;
         loading = true;
+        loadingSpinner.setBusy(true);
         resourceRequest =
             typeof window.AbortController === 'function' ? new window.AbortController() : undefined;
         startButton.disabled = true;
@@ -597,6 +600,7 @@ export function createNativeApplication({
             }
         } finally {
             loading = false;
+            loadingSpinner.setBusy(false);
         }
     }
     return {
@@ -604,6 +608,7 @@ export function createNativeApplication({
         destroy() {
             if (disposed) return;
             disposed = true;
+            loadingSpinner.destroy();
             resourceRequest?.abort();
             if (frameId !== undefined) window.cancelAnimationFrame(frameId);
             clock.destroy();

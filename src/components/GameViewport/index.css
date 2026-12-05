@@ -1,6 +1,6 @@
 .game-viewport {
     position: relative;
-    border: 1px solid #242424;
+    border: 1px solid transparent;
     border-radius: 9px 9px 0 0;
     overflow: hidden;
     background: #000;

@@ -14,6 +14,7 @@ import { checkRocketTrail } from './rocket-trail.ts';
 import { checkRocketTurn } from './rocket-turn.ts';
 import { checkRocketCommand } from './rocket-command.ts';
 import { checkRemasteredRocketAudio } from './remastered-rocket-audio.ts';
+import { checkRemasteredTeleportAudio } from './remastered-teleport-audio.ts';
 import { checkNativePacing } from './native-pacing.ts';
 import { checkControlMenu } from './control-menu.ts';
 import { checkOriginalCheats, checkZxGameOver } from './original-cheats.ts';
@@ -1535,6 +1536,7 @@ async function checkGamepad(session: Browser, name: string) {
 }
 async function checkEffects(session: Browser, name: string) {
     await checkRemasteredRocketAudio(session, name);
+    await checkRemasteredTeleportAudio(session, name);
     const touch = name === 'WebKit';
     const page = await session.newPage({
         viewport: { width: 1100, height: 1000 },
@@ -5230,10 +5232,16 @@ if (process.argv.includes('--audio-only')) {
     assert.deepEqual(errors, []);
     process.exit(0);
 }
-if (process.argv.includes('--effects-only') || process.argv.includes('--rocket-audio-only')) {
+if (
+    process.argv.includes('--effects-only') ||
+    process.argv.includes('--rocket-audio-only') ||
+    process.argv.includes('--teleport-audio-only')
+) {
     const check = process.argv.includes('--rocket-audio-only')
         ? checkRemasteredRocketAudio
-        : checkEffects;
+        : process.argv.includes('--teleport-audio-only')
+          ? checkRemasteredTeleportAudio
+          : checkEffects;
     try {
         if (!process.argv.includes('--webkit-only')) await check(browser, 'Chromium');
     } finally {
