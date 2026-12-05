@@ -1,3 +1,5 @@
+import { metrikaParams } from '../services/analytics.ts';
+
 interface FullscreenBinding {
     owner: object;
     fallback: boolean;
@@ -84,6 +86,7 @@ export function createFullscreenControl(
     }
     async function toggle() {
         if (busy || disposed) return;
+        metrikaParams('Fullscreen', fallback || ownsNative() ? 'exit' : 'enter');
         busy = true;
         try {
             if (fallback || ownsNative()) {

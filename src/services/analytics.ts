@@ -12,6 +12,19 @@ export function reportJsError(message: string, stack: string): void {
     }
 }
 
+/** Record user actions as visit parameters without adding page views or goals. */
+export function metrikaParams(
+    action: 'Settings' | 'Fullscreen' | 'Home' | 'Platform',
+    value: string,
+): void {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    try {
+        params(METRIKA_COUNTER_ID, { Action: { [action]: value } });
+    } catch {
+        // Optional analytics must not interrupt input, audio unlock or native Fullscreen.
+    }
+}
+
 /** One page view per document; platform changes keep the same visit. */
 export function startAnalytics(): void {
     if (started || typeof window === 'undefined' || typeof document === 'undefined') return;

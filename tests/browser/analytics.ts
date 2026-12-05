@@ -4,7 +4,9 @@ import type { Browser, Page } from 'playwright';
 
 async function activate(page: Page, selector: string) {
     await prepareControl(page.locator(selector));
-    await page.locator(selector).focus();
+    const control = page.locator(`${selector}:not([disabled])`);
+    await control.waitFor();
+    await control.focus();
     await page.keyboard.press('Enter');
 }
 
@@ -47,21 +49,63 @@ export async function checkAnalytics(browser: Browser, name: string) {
             assert.equal(hit.pathname, '/watch/114447683');
             assert.equal(hit.searchParams.get('page-url'), url);
             assert.match(hit.searchParams.get('browser-info') || '', /pv:1/);
+            await expectReport(page, () => activate(page, '#fullscreen'), {
+                Action: { Fullscreen: 'enter' },
+            });
+            await expectReport(page, () => activate(page, '#fullscreen'), {
+                Action: { Fullscreen: 'exit' },
+            });
             await page.locator('[data-platform="amiga"][aria-disabled="false"]').waitFor();
-            await activate(page, '[data-platform="amiga"]');
+            await expectReport(page, () => activate(page, '[data-platform="amiga"]'), {
+                Action: { Platform: 'amiga' },
+            });
             await page
                 .locator('main[data-game="amiga"] #new-game:not([disabled])')
                 .waitFor({ state: 'attached' });
-            await activate(page, '#platforms');
+            await expectReport(page, () => activate(page, '#settings-toggle'), {
+                Action: { Settings: 'open' },
+            });
+            await page.locator('#settings-close').press('Enter');
+            await expectReport(page, () => page.locator('#home').press('Enter'), {
+                Action: { Home: 'open' },
+            });
+            await expectReport(page, () => page.locator('#home').press('Enter'), {
+                Action: { Home: 'close' },
+            });
+            await expectReport(page, () => activate(page, '#platforms'), {
+                Action: { Home: 'open' },
+            });
             await page.locator('[data-platform="retro"][aria-disabled="false"]').waitFor();
-            await activate(page, '[data-platform="retro"]');
+            await expectReport(page, () => activate(page, '[data-platform="retro"]'), {
+                Action: { Platform: 'zx-spectrum' },
+            });
             await page.locator('#new-game').waitFor({ state: 'attached' });
-            await activate(page, '#new-game');
+            await expectReport(page, () => activate(page, '#settings-toggle'), {
+                Action: { Settings: 'open' },
+            });
+            const reportsBeforeClose = requests.length;
+            await page.locator('#show-fps').check();
+            await page.locator('#settings-close').press('Enter');
+            await page.locator('#game').press('Enter');
             await page.waitForFunction(() => document.getElementById('title-screen')?.hidden);
             assert.equal(
                 requests.length,
+                reportsBeforeClose,
+                'Changing settings, closing Settings and starting a game send no interaction params',
+            );
+            assert.equal(
+                requests.filter((address) =>
+                    /(?:^|:)pv:1(?:$|:)/.test(
+                        new URL(address).searchParams.get('browser-info') || '',
+                    ),
+                ).length,
                 1,
                 'Platform switches and game start must not duplicate the page view',
+            );
+            assert.equal(
+                requests.filter((address) => new URL(address).searchParams.has('site-info')).length,
+                9,
+                'Each activation reports exactly once',
             );
             assert.deepEqual(errors, []);
             await checkErrorReports(page, legacy);
@@ -87,9 +131,15 @@ export async function checkAnalytics(browser: Browser, name: string) {
         try {
             await blocked.goto('http://127.0.0.1:8091/' + (legacy ? '?legacy=1' : ''));
             await blocked.locator('[data-platform="retro"][aria-disabled="false"]').waitFor();
+            await activate(blocked, '#fullscreen');
+            await activate(blocked, '#fullscreen');
             await activate(blocked, '[data-platform="retro"]');
             await blocked.locator('#new-game:not([disabled])').waitFor({ state: 'attached' });
-            await activate(blocked, '#new-game');
+            await activate(blocked, '#settings-toggle');
+            await blocked.locator('#settings-close').press('Enter');
+            await blocked.locator('#home').press('Enter');
+            await blocked.locator('#home').press('Enter');
+            await blocked.locator('#game').press('Enter');
             await blocked.waitForFunction(() => document.getElementById('title-screen')?.hidden);
             await blocked.evaluate(() =>
                 window.dispatchEvent(new ErrorEvent('error', { message: 'Blocked report' })),

@@ -4,6 +4,7 @@ import type { createGamepadInput } from '../input/gamepad.ts';
 import { createModalControl } from './modal.ts';
 import { tvKey } from '../utils/tv.ts';
 import { gameElement } from '../utils/dom.ts';
+import { metrikaParams } from '../services/analytics.ts';
 
 type MenuPad = ReturnType<ReturnType<typeof createGamepadInput>['poll']>;
 interface GameMenusOptions {
@@ -100,6 +101,9 @@ export function createGameMenusControl({
     for (const menu of menus) {
         const { button, panel } = menu;
         function togglePanel() {
+            const opening = current !== menu;
+            if (panel.id === 'home-panel') metrikaParams('Home', opening ? 'open' : 'close');
+            else if (opening) metrikaParams('Settings', 'open');
             if (current === menu) close();
             else open(menu);
         }

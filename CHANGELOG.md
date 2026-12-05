@@ -1,5 +1,7 @@
 ## 05.12.2026
 
+- Send Metrika visit parameters through `metrikaParams()` with the `Action → name → value` hierarchy for opening Settings, toggling Fullscreen, clicking Home and choosing a platform on the home picker. Share reporting across classic, native and VR controls, preserve one page view per document and tolerate blocked analytics transports.
+
 - Replace the home picker’s VR banner with Split and a ZX Spectrum/Remastered comparison preview. Preserve the eight-banner layout, modern/legacy input and title audio, and keep VR code and guarded direct URL entry available.
 
 - Add direct launch links for all platforms and modes to the README list.

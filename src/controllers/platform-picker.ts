@@ -4,6 +4,7 @@ import type { EventScope } from '../lib/events.ts';
 import { isTvBrowser, tvKey } from '../utils/tv.ts';
 import { createPs4MouseControl } from './ps4.ts';
 import { createLoadingSpinner } from './loading-spinner.ts';
+import { metrikaParams } from '../services/analytics.ts';
 
 export function createPlatformPicker({
     document,
@@ -64,6 +65,7 @@ export function createPlatformPicker({
     function choose(index: number) {
         const mode = LAUNCH_CHOICES[index].mode;
         if (element.hidden || !modes.includes(mode)) return;
+        metrikaParams('Platform', LAUNCH_CHOICES[index].query);
         if (mode === 'amiga') onChooseAmiga?.();
         else if (mode === 'atari-st') onChooseAtariSt?.();
         else if (mode === 'vr') onChooseVr?.();
