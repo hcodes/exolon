@@ -1,6 +1,3 @@
-## v1.0.0
-First public release.
-
 ## 05.12.2026
 
 - Replace the home picker’s VR banner with Split and a ZX Spectrum/Remastered comparison preview. Preserve the eight-banner layout, modern/legacy input and title audio, and keep VR code and guarded direct URL entry available.
