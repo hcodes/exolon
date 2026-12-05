@@ -1,0 +1,16 @@
+.controls-help {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    white-space: normal;
+}
+.controls-help__text {
+    margin: 0;
+    color: #9bb9c6;
+    font-size: inherit;
+    line-height: 1.6;
+}
+.controls-help__text + .controls-help__text {
+    margin-top: 8px;
+}

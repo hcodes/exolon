@@ -72,17 +72,12 @@
     width: 90px;
     accent-color: #a4f5db;
 }
-.vr-game__status,
-.vr-game__help {
+.vr-game__status {
     flex-basis: 100%;
     margin: 2px 0;
     color: #9bb9c6;
     font-size: 12px;
     line-height: 1.5;
-}
-.vr-game__help {
-    color: #748d9e;
-    font-size: 11px;
 }
 .vr-game__name-entry {
     position: absolute;
@@ -133,8 +128,7 @@
         padding: 16px 24px;
         font-size: 20px;
     }
-    .vr-game__status,
-    .vr-game__help {
+    .vr-game__status {
         font-size: 10px;
     }
 }

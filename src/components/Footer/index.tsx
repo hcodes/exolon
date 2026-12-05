@@ -9,7 +9,6 @@ import { SettingsPanel } from '../SettingsPanel/index.tsx';
 import { HomePanel } from '../HomePanel/index.tsx';
 import { Button } from '../Button/index.tsx';
 import './index.css';
-import { TvHelp } from '../TvHelp/index.tsx';
 import { TitleMenu } from '../TitleMenu/index.tsx';
 import { Toolbar } from '../Toolbar/index.tsx';
 import { TouchControls } from '../TouchControls/index.tsx';
@@ -91,7 +90,6 @@ export function Footer() {
             </div>
             <div class="bonus" id="bonus-screen" hidden />
             <Notifications />
-            <TvHelp />
             <TouchControls />
         </footer>
     );

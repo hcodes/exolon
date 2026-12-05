@@ -17,7 +17,6 @@ import { Toolbar } from '../Toolbar/index.tsx';
 import { TouchControls } from '../TouchControls/index.tsx';
 import { CheatSettings } from '../CheatSettings/index.tsx';
 import { Button } from '../Button/index.tsx';
-import { TvHelp } from '../TvHelp/index.tsx';
 import { GamepadHint } from '../GamepadHint/index.tsx';
 import { FpsCounter } from '../FpsCounter/index.tsx';
 import './index.css';
@@ -116,7 +115,6 @@ export function NativeGame({
                     </SettingsPanel>
                 </div>
                 <Notifications />
-                <TvHelp />
                 <TouchControls />
             </footer>
             <GamepadHint />

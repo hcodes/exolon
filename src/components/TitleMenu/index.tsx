@@ -29,11 +29,6 @@ export function TitleMenu() {
                 </Button>
             </div>
             <p class="title-menu__music-status" id="music-status" hidden></p>
-            <p class="title-menu__controls">
-                O / P — move · Q — jump · A — crouch · M — fire
-                <br />
-                Tap to shoot. Hold to launch a rocket.
-            </p>
         </div>
     );
 }

@@ -26,8 +26,7 @@
     margin: -1px;
     border: 0;
 }
-.title-menu_scores .title-menu__music-status,
-.title-menu_scores .title-menu__controls {
+.title-menu_scores .title-menu__music-status {
     display: none;
 }
 .title-menu__action[hidden] {
@@ -78,12 +77,6 @@
     min-height: 14px;
     margin: 14px 0 24px;
 }
-.title-menu__controls {
-    font-size: 10px;
-    line-height: 1.9;
-    color: #91a5af;
-    margin: 0;
-}
 @media (max-width: 650px) {
     .title-menu__heading {
         font-size: 47px;
@@ -109,9 +102,6 @@
     .title-menu__music-status {
         font-size: 8px;
         margin: 9px 0 0;
-    }
-    .title-menu__controls {
-        display: none;
     }
 }
 
@@ -172,17 +162,6 @@
     font-size: 9px;
     overflow-wrap: anywhere;
 }
-.game-footer .title-menu__controls {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    margin: -1px;
-    padding: 0;
-    border: 0;
-}
 
 .title-menu__music-status:empty {
     display: none;
@@ -204,14 +183,6 @@
 }
 .game-app_legacy .title-menu__actions > * {
     margin: 3px;
-}
-.game-app_legacy .title-menu__controls {
-    position: absolute;
-    clip: rect(0, 0, 0, 0);
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    white-space: nowrap;
 }
 .home-panel .title-menu,
 .home-panel .title-menu__actions {

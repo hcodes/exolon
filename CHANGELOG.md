@@ -3,6 +3,10 @@ First public release.
 
 ## 05.12.2026
 
+- Restore the five native platform banner PNGs byte-for-byte from their verified historical versions after recompression changed their encoding. Preserve the independent PNG/RGBA hashes and repair static social-preview generation without weakening tests or changing the artwork.
+
+- Move keyboard, TV remote and VR controller reference text into a shared Controls group in Settings. Remove the former Home/footer copies while preserving the original Controls/Define Keys entry, accessible game descriptions and live touch controls.
+
 - Convert optional Remastered Moon and solar-system color artwork to JPEG with separate lossless PNG alpha masks, reducing their combined download from 3,780,700 to 1,350,306 bytes. Compose each transparent surface once after both files decode; preserve optional loading, original dimensions, rings, halos and procedural fallbacks. Keep all gameplay sprite atlases in PNG and archive the exact preceding files.
 
 - Add double-chevron screen-selection buttons for ten-screen jumps beside the single-chevron one-screen buttons in classic, native and VR applications. Preserve each platform's boundary behavior and keep all four controls clear of Home and Fullscreen on narrow displays.

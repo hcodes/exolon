@@ -149,8 +149,32 @@ export async function checkSettingsPanel(browser: Browser, name: string) {
                     false,
                     'A saved expanded footer must not reopen a modal',
                 );
+                const controlHelp = panel.locator('.controls-help');
+                assert.equal(await controlHelp.count(), 1, 'Settings owns one control reference');
+                assert.equal(
+                    await controlHelp.isVisible(),
+                    false,
+                    'Control hints stay hidden with Settings',
+                );
+                assert.equal(
+                    await page
+                        .locator(
+                            '#home-panel .title-menu__controls, .game-footer > .tv-help, .game-footer > .vr-game__help',
+                        )
+                        .count(),
+                    0,
+                    'No control-reference text remains in Home or below the game',
+                );
                 const bounds = await page.locator('#game').boundingBox();
                 await openSettings(page);
+                assert.equal(await controlHelp.isVisible(), true);
+                assert.match((await controlHelp.textContent()) || '', /Keyboard:.*Space/);
+                assert.match((await controlHelp.textContent()) || '', /Pause.*Escape/);
+                assert.equal(await controlHelp.locator('.tv-help').count(), 1);
+                assert.equal(
+                    ((await controlHelp.textContent()) || '').includes('Quest 3S'),
+                    platform === 'vr',
+                );
                 const settingsBounds = await panel.locator('.modal-card').boundingBox();
                 assert.ok(
                     settingsBounds && settingsBounds.height <= 900 * 0.95 + 1,
@@ -464,6 +488,13 @@ export async function checkSettingsPanel(browser: Browser, name: string) {
                 await page.locator('#settings-close').click();
                 await page.setViewportSize({ width: 568, height: 240 });
                 await openSettings(page);
+                assert.equal(
+                    await panel
+                        .locator('.modal-card__content')
+                        .evaluate((element) => element.scrollWidth <= element.clientWidth + 1),
+                    true,
+                    'Control reference wraps inside Settings in landscape, including legacy',
+                );
                 await checkModalScroll(page, 'settings-panel', 'settings-dismiss');
                 await cheats.locator('[data-cheat="retryLevel"]').focus();
                 assert.equal(await cheats.locator('[data-cheat]').count(), 6);

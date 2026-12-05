@@ -95,7 +95,7 @@ export function VrGame({
                         </Button>
                     </Toolbar>
                 </HomePanel>
-                <SettingsPanel>
+                <SettingsPanel vr>
                     <SettingsGroup label="VR view">
                         <div class="vr-game__view-controls">
                             <Button id="vr-recenter" variant="secondary" disabled>
@@ -126,11 +126,6 @@ export function VrGame({
                 </Button>
                 <p id="vr-status" class="vr-game__status" role="status">
                     Preparing the Remastered diorama…
-                </p>
-                <p class="vr-game__help">
-                    Quest 3S · Enter VR to leave the browser window · Left stick: move, jump /
-                    crouch · Right controller: trigger — rocket, B — bullets, A — start / resume /
-                    jump · Left Y: pause / resume
                 </p>
                 <TouchControls />
             </footer>
