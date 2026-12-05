@@ -1,0 +1,71 @@
+{
+  "created": "2026-11-26",
+  "generator": "built-in image_gen",
+  "purpose": "Reference-derived Remastered presentation only; not a gameplay golden or recovered original platform resource.",
+  "prompts": "originals/images/remastered/reference-art/prompts.md",
+  "files": [
+    {
+      "path": "originals/images/remastered/reference-art/screen-001.png",
+      "sha256": "3154dc0dab1ef9800ba638d138b5dd45e357b8dcf8557c2d0bff24ba07405151",
+      "bytes": 2396867,
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "originals/images/remastered/reference-art/screen-002.png",
+      "sha256": "d9b159d40c3e6f5d3ba399f494ee6ea7f723727f3ae46ca0f6744ae6c7881f96",
+      "bytes": 2093328,
+      "width": 1441,
+      "height": 1091
+    },
+    {
+      "path": "originals/images/remastered/reference-art/screen-003.png",
+      "sha256": "bf0a2f3ff6ecb240dc7741e43e5ed926f906e637b4739cc470fc24d026f7e3c8",
+      "bytes": 1857315,
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "originals/images/remastered/reference-art/screen-006.png",
+      "sha256": "91ccd18c9203a1f3a5c5c65085f2802f00b6a90a6cedd35976188cc57d2e4b12",
+      "bytes": 2107077,
+      "width": 1441,
+      "height": 1091
+    },
+    {
+      "path": "originals/images/remastered/reference-art/generated-scenery.png",
+      "sha256": "1e39e2f53ea4abed46163b3ad2c2ac23d75a38e8d3b95ef2b8c905b238b43cce",
+      "bytes": 3027419,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "originals/images/remastered/reference-art/generated-machinery.png",
+      "sha256": "0c30e29b52fc32aeaed666d204964569f205e5971561a755add5427f0efc4ef6",
+      "bytes": 2194572,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "src/assets/images/remastered/art/scenery.png",
+      "sha256": "38f3d1518dbaa56c7f8d2e6aa0262139f0566148ee4d0fe77b73020b3920fde8",
+      "bytes": 1819521,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "src/assets/images/remastered/art/machinery.png",
+      "sha256": "429ab29fd8270a6794b515c8cd58190b40c5b67dce61a78ab83d0c550b109c23",
+      "bytes": 2175422,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "src/assets/images/remastered/art/hero.png",
+      "sha256": "b9ceb980571716bb078b19b9e22fba9a40e9a1858fe8e244643e352fc965dce7",
+      "bytes": 2215614,
+      "width": 1536,
+      "height": 1024
+    }
+  ]
+}

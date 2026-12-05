@@ -1,0 +1,63 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "transparentBackground": true,
+  "date": "2026-11-28",
+  "images": [
+    {
+      "name": "amber-storm-planet",
+      "screen": 29,
+      "frame": {
+        "x": 174,
+        "y": 10,
+        "w": 60,
+        "h": 60
+      },
+      "prompt": "Use case: stylized-concept. Asset type: high-resolution painted planetary cutout for Exolon Remastered. One centered complete celestial body on a transparent background, no space scene or stars. Square canvas, clean small transparent margin; complete subject occupies about85 percent of canvas. Realistic detailed painted space art, upper-left reflected lighting, darker lower-right, broad distinct surface features readable at small game size. Moderate saturation and luminance, no blown-out glare. Thin antialiased atmospheric rim only, no broad glow. No text, labels, watermarks, UI, terrain, spacecraft or extra objects. Preserve actual transparency outside the silhouette. Subject: an amber and honey-orange gas planet with a single huge dark cinnamon oval cyclone and a few broad cream cloud streams curving around it. Smooth atmospheric surface, not rock or lava. Distinct broad storm spiral visible at55pixels, restrained warm colors, no rings or moons."
+    },
+    {
+      "name": "silver-impact-moon",
+      "screen": 30,
+      "frame": {
+        "x": 83,
+        "y": 19,
+        "w": 26,
+        "h": 26
+      },
+      "prompt": "Use case: stylized-concept. Asset type: high-resolution painted planetary cutout for Exolon Remastered. One centered complete celestial body on a transparent background, no space scene or stars. Square canvas, clean small transparent margin; complete subject occupies about85 percent of canvas. Realistic detailed painted space art, upper-left reflected lighting, darker lower-right, broad distinct surface features readable at small game size. Moderate saturation and luminance, no blown-out glare. Thin antialiased atmospheric rim only, no broad glow. No text, labels, watermarks, UI, terrain, spacecraft or extra objects. Preserve actual transparency outside the silhouette. Subject: a silver-grey rocky moon dominated by one very large round impact basin with a bright raised rim and dark center, plus a few smaller broad craters. It will be only24pixels across in the game, so use a simple bold large-scale pattern and clear circular silhouette, not dense tiny noise. Reflected white light, shaded charcoal lower-right, no rings or glowing cracks."
+    },
+    {
+      "name": "rose-cloud-planet",
+      "screen": 31,
+      "frame": {
+        "x": 86,
+        "y": 10,
+        "w": 58,
+        "h": 58
+      },
+      "prompt": "Use case: stylized-concept. Asset type: high-resolution painted planetary cutout for Exolon Remastered. One centered complete celestial body on a transparent background, no space scene or stars. Square canvas, clean small transparent margin; complete subject occupies about85 percent of canvas. Realistic detailed painted space art, upper-left reflected lighting, darker lower-right, broad distinct surface features readable at small game size. Moderate saturation and luminance, no blown-out glare. Thin antialiased atmospheric rim only, no broad glow. No text, labels, watermarks, UI, terrain, spacecraft or extra objects. Preserve actual transparency outside the silhouette. Subject: a rose-pink and muted coral cloudy planet with broad soft mauve belts, a few curling pearl-pink cloud swirls and a very thin lavender atmosphere. The entire surface is atmospheric with no visible land or ice. Gentle dark plum shading, broad readable cloud structure, no rings or moons."
+    },
+    {
+      "name": "cyan-rift-planet",
+      "screen": 32,
+      "frame": {
+        "x": 160,
+        "y": 10,
+        "w": 60,
+        "h": 60
+      },
+      "prompt": "Use case: stylized-concept. Asset type: high-resolution painted planetary cutout for Exolon Remastered. One centered complete celestial body on a transparent background, no space scene or stars. Square canvas, clean small transparent margin; complete subject occupies about85 percent of canvas. Realistic detailed painted space art, upper-left reflected lighting, darker lower-right, broad distinct surface features readable at small game size. Moderate saturation and luminance, no blown-out glare. Thin antialiased atmospheric rim only, no broad glow. No text, labels, watermarks, UI, terrain, spacecraft or extra objects. Preserve actual transparency outside the silhouette. Subject: a dark charcoal-blue rocky planet split by two giant irregular tectonic canyons glowing cold cyan-blue from within. Broad dark crust plates and crisp pale blue rift edges, much of the surface remains visible dark stone. Not orange lava, not a star, no explosions or detached fragments. Restrained blue fissure light and a very thin cool limb."
+    },
+    {
+      "name": "olive-vertical-rings",
+      "screen": 33,
+      "frame": {
+        "x": 80,
+        "y": 6,
+        "w": 70,
+        "h": 78
+      },
+      "prompt": "Use case: stylized-concept. Asset type: high-resolution painted planetary cutout for Exolon Remastered. One centered complete celestial body on a transparent background, no space scene or stars. Square canvas, clean small transparent margin; complete subject occupies about85 percent of canvas. Realistic detailed painted space art, upper-left reflected lighting, darker lower-right, broad distinct surface features readable at small game size. Moderate saturation and luminance, no blown-out glare. Thin antialiased atmospheric rim only, no broad glow. No text, labels, watermarks, UI, terrain, spacecraft or extra objects. Preserve actual transparency outside the silhouette. Subject: an olive-green and muted bronze cloud planet inside two thin pale-gold icy rings viewed almost vertically, tilted about75degrees from horizontal. Complete tall ring ellipse visible above and below the sphere, correctly passing behind and in front, with a narrow dark gap between the two ring bands. Overall ring-system height about1.8times body diameter; body remains moderate. Broad olive cloud bands, subdued golden rings, no neon halo, no horizontal ring system. Fit the whole tall ellipse without cropping."
+    }
+  ],
+  "note": "User requested mixed phenomena during generation; silver moon, rose world and cyan-rift planet remain unassigned studies."
+}

@@ -10,16 +10,19 @@ import { supportsVrGame } from '../services/game-loader.ts';
 import { createPickerShip } from './picker-ship.ts';
 import { createPickerStars } from './picker-stars.ts';
 import { createPickerTitle } from './picker-title.ts';
+import type { LaunchPlatform } from '../utils/game-launch.ts';
 
 export function createLanding({
     document,
     window,
     preferred,
+    launchMode,
     onChoose,
 }: {
     document: Document;
     window: Window & typeof globalThis;
     preferred: string;
+    launchMode?: LaunchPlatform;
     onChoose: (mode: string) => void;
 }) {
     const shell = document.querySelector<HTMLElement>('.game-app')!;
@@ -35,16 +38,21 @@ export function createLanding({
     const destroyStars = createPickerStars({ document, window, animated });
     const destroyTitle = createPickerTitle({ document, window, animated });
     shell.classList.toggle('game-app_tv', tv);
+    let launchPending = Boolean(launchMode);
+    function choosePlatform(mode: string) {
+        launchPending = false;
+        onChoose(mode);
+    }
     const picker = createPlatformPicker({
         document,
         window,
         events,
         shell,
         preferred,
-        onChoose,
-        onChooseAmiga: () => onChoose('amiga'),
-        onChooseAtariSt: () => onChoose('atari-st'),
-        onChooseVr: () => onChoose('vr'),
+        onChoose: choosePlatform,
+        onChooseAmiga: () => choosePlatform('amiga'),
+        onChooseAtariSt: () => choosePlatform('atari-st'),
+        onChooseVr: () => choosePlatform('vr'),
     });
     picker.setAvailable(PLATFORM_CHOICES.map(({ mode }) => mode));
     const fullscreen = createFullscreenControl(
@@ -76,6 +84,10 @@ export function createLanding({
         });
         if (disposed || revision !== supportRevision) return;
         picker.setVrSupported(supported);
+        if (launchPending && launchMode === 'vr') {
+            launchPending = false;
+            if (supported) choosePlatform('vr');
+        }
     }
     function handleVrDeviceChange() {
         void updateVrSupport();
@@ -95,6 +107,7 @@ export function createLanding({
         if (!disposed) frame = window.requestAnimationFrame(poll);
     }
     function handlePageHide() {
+        launchPending = false;
         supportRevision++;
         if (frame !== undefined) window.cancelAnimationFrame(frame);
         frame = undefined;
@@ -107,6 +120,12 @@ export function createLanding({
     }
     events.on(window, 'pageshow', handlePageShow);
     frame = window.requestAnimationFrame(poll);
+    function launchInitialPlatform() {
+        if (!disposed && launchPending && launchMode && launchMode !== 'vr')
+            choosePlatform(launchMode);
+    }
+    // Let the landing effect finish before a cached engine can replace it.
+    void Promise.resolve().then(launchInitialPlatform);
     function destroy() {
         disposed = true;
         supportRevision++;

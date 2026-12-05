@@ -1,0 +1,13 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "transparentBackground": true,
+  "date": "2026-11-28",
+  "screen": 34,
+  "frame": {
+    "x": 88,
+    "y": 18,
+    "w": 120,
+    "h": 38
+  },
+  "prompt": "Use case: stylized-concept. Asset type: a finished painted asteroid-cloud cutout for Exolon Remastered background screen34. Generate a single isolated broad horizontal cloud of irregular rocky asteroids on a genuinely transparent background. Full cluster centered with a clear transparent margin, landscape composition approximately2:1 width to height. About20 to30 irregular stones at different depths: three larger craggy cratered rocks, several medium chunks and many smaller distant fragments, loosely arranged in a shallow curved cloud with generous dark transparent gaps. Largest rocks should be no more than18percent of cluster width; place visible medium rocks near both ends so the full extent stays readable after reduction to120x58 game pixels. Restrained cool slate-grey and muted rusty brown surfaces, soft reflected light from upper left, detailed stone facets and craters. Medium contrast: visible dimensional rocks but no brilliant white points. Only very faint sparse dust, never an opaque fog sheet. No planets, comet nuclei, glowing tails, meteor streaks, explosions, colored energy, motion blur, star field, spaceships, terrain, text, labels, UI or watermark. Keep every asteroid entirely in frame with real alpha transparency between and outside rocks. This is distant decorative space scenery, not a foreground wall or dangerous projectile pattern."
+}

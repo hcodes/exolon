@@ -46,13 +46,7 @@ export function PlatformPicker() {
                         )}
                         data-platform={mode}
                         draggable={false}
-                        href={
-                            mode === 'vr'
-                                ? undefined
-                                : mode === 'amiga' || mode === 'atari-st'
-                                  ? `?game=${mode}`
-                                  : `?graphics=${query}`
-                        }
+                        href={mode === 'vr' ? undefined : `?platform=${query}`}
                         aria-disabled="true"
                         role={mode === 'vr' ? 'link' : undefined}
                         tabIndex={mode === 'vr' ? -1 : undefined}

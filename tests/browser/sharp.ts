@@ -20,7 +20,7 @@ export async function checkSharp(
         try {
             await openGame(
                 page,
-                `http://127.0.0.1:8091/?graphics=sharp-mz800&level=41${legacy ? '&legacy=1' : ''}`,
+                `http://127.0.0.1:8091/?platform=sharp-mz800&level=41${legacy ? '&legacy=1' : ''}`,
             );
             assert.equal(await page.locator('#graphics-mode').inputValue(), 'sharp-mz800');
             await page.waitForFunction(() => {
@@ -250,9 +250,8 @@ export async function checkSharp(
         await missing.route('**/assets/graphics/sharp-mz800/graphics.json*', (route) =>
             route.abort(),
         );
-        await missing.goto('http://127.0.0.1:8091/?graphics=sharp-mz800&level=41');
+        await missing.goto('http://127.0.0.1:8091/?platform=sharp-mz800&level=41');
         await missing.locator('#new-game:not([disabled])').waitFor({ state: 'attached' });
-        await missing.locator('[data-platform="retro"]').press('Enter');
         assert.equal(await missing.locator('#graphics-mode').inputValue(), 'retro');
         assert.equal(
             await missing.locator('#graphics-mode option[value="sharp-mz800"]').isDisabled(),

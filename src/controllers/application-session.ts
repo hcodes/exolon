@@ -10,6 +10,7 @@ import type { createCheatSession } from './cheat-session.ts';
 import type { createScoreAttract } from '../model/high-scores.ts';
 import type { createHud } from './hud.tsx';
 import type { createControlMenuController } from './control-menu.ts';
+import { createArrivalSequence } from '../model/arrival.ts';
 import { createState, restartState } from '../model/state.ts';
 import { SCREEN_COUNT } from '../constants/game.ts';
 import { gameElement } from '../utils/dom.ts';
@@ -68,6 +69,7 @@ export function createApplicationSession(options: ApplicationSessionOptions) {
         title = byId('title-screen'),
         nameForm = byId('name-entry'),
         nameInput = byId('player-name');
+    const arrival = createArrivalSequence();
     let state: GameState;
     let running = false;
     let mode: ApplicationMode = 'title';
@@ -129,6 +131,13 @@ export function createApplicationSession(options: ApplicationSessionOptions) {
             state = restartState(state, { initialScreen, selectedScreen: cheats.selectedScreen });
             getRenderer().destroy();
             getRenderer().addEvents([], state);
+            const renderer = getRenderer();
+            arrival.start(
+                state.screenIndex,
+                renderer.graphicsMode === 'remastered' ||
+                    (renderer.graphicsMode === 'split' &&
+                        Object.values(renderer.splitModes).includes('remastered')),
+            );
             updateHud();
         }
         input.reset();
@@ -160,6 +169,7 @@ export function createApplicationSession(options: ApplicationSessionOptions) {
     }
 
     function showTitle() {
+        arrival.cancel();
         if (cheats.options.levelSelection && !cheats.options.retryLevel && state)
             cheats.selectedScreen = state.screenIndex;
         onTitle();
@@ -198,10 +208,12 @@ export function createApplicationSession(options: ApplicationSessionOptions) {
     }
 
     return {
+        arrival,
         get state() {
             return state;
         },
         set state(next: GameState) {
+            if (state && next.screenIndex !== state.screenIndex) arrival.cancel();
             state = next;
         },
         get running() {

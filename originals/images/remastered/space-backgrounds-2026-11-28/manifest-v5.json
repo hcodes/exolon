@@ -1,0 +1,114 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "atlas": {
+    "file": "src/assets/images/remastered/art/space.jpg",
+    "width": 1536,
+    "height": 3168,
+    "columns": 2,
+    "panelWidth": 768,
+    "panelHeight": 528,
+    "bytes": 240664,
+    "sha256": "7f1b9ce57935e2afe7b7a38c5025bfcf8cd1b8da28264319b107eb2593b757dc"
+  },
+  "sources": [
+    {
+      "file": "moon.png",
+      "screen": 1,
+      "column": 0,
+      "row": 0,
+      "fit": "stretch",
+      "offsetY": 0,
+      "sha256": "cde41b53c2a3e0418c9c3e21a312448bbda120694c70b444dcd901d867ebd024"
+    },
+    {
+      "file": "gas-giant.png",
+      "screen": 26,
+      "column": 1,
+      "row": 0,
+      "fit": "stretch",
+      "offsetY": 0,
+      "sha256": "3e461f3bfe48c38b20a7e5ff8f84bb769b023643bd604c2da83d97da5fad1c19"
+    },
+    {
+      "file": "rings.png",
+      "screen": 51,
+      "column": 0,
+      "row": 1,
+      "fit": "stretch",
+      "offsetY": 0,
+      "sha256": "04c7223857c2dbc968698ff187e02faa163e05bb87f3350c69dd3f0f2c52198f"
+    },
+    {
+      "file": "ocean.png",
+      "screen": 76,
+      "column": 1,
+      "row": 1,
+      "fit": "stretch",
+      "offsetY": 0,
+      "sha256": "010b70a66287b934fa230f99518ee98df2975f97ae335557d2e3a7ae4529301e"
+    },
+    {
+      "file": "twins.png",
+      "screen": 101,
+      "column": 0,
+      "row": 2,
+      "fit": "stretch",
+      "offsetY": 0,
+      "sha256": "a48788f7bb36f1b35395e3cc4916a9a2316410a5bcc934157258e68373b6d6b4"
+    },
+    {
+      "file": "black-hole-small.png",
+      "screen": 2,
+      "column": 1,
+      "row": 2,
+      "fit": "stretch",
+      "offsetY": 0,
+      "sha256": "5fdebe2744e91acd58454a7f0a916a0e4511a1dca5151a4d44187467354adcf6"
+    },
+    {
+      "file": "milky-way.png",
+      "screen": 3,
+      "column": 0,
+      "row": 3,
+      "fit": "stretch",
+      "offsetY": 0,
+      "sha256": "98167408c819d292da663eaa380d87dff0476455a7b9642af987b5977080766e"
+    },
+    {
+      "file": "andromeda.png",
+      "screen": 4,
+      "column": 1,
+      "row": 3,
+      "fit": "stretch",
+      "offsetY": 0,
+      "sha256": "0c97f098e06561a5c80490b059c799bca3f6ac5c8d23a87a511e026b628d1139"
+    },
+    {
+      "file": "comet-positioned.png",
+      "screen": 5,
+      "column": 0,
+      "row": 4,
+      "fit": "cover",
+      "offsetY": 0,
+      "sha256": "aa5e93eafd9c7b4c2dac7e676f4ff548b7f95110ff8de00ddd957a2258555a58"
+    },
+    {
+      "file": "horsehead.png",
+      "screen": 6,
+      "column": 1,
+      "row": 4,
+      "fit": "cover",
+      "offsetY": 0,
+      "sha256": "d8ababda54c14743b3872cb568424c9cc32e0250fdf6dac766b5918fc5ee1c06"
+    },
+    {
+      "file": "eclipse-positioned.png",
+      "screen": 7,
+      "column": 0,
+      "row": 5,
+      "fit": "cover",
+      "offsetY": -24,
+      "sha256": "7bb4824c19aa4ca6d828533f5dd08d8c090a8c5afdf63b5f61df806d14f6fb33"
+    }
+  ]
+}

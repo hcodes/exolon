@@ -1,0 +1,36 @@
+PASS: Chromium portal lights: 70 painted-frame placements, slow fades, pause and reset.
+PASS: Chromium unified objects: 35 textured families, 125 original layouts, 27271 ink cells and 61778 actor-mask samples.
+PASS: Chromium Remastered operations: 25 pump-mask, source-bound, lamp-cycle and beam-fade frames, 53 original mine placements.
+PASS: Chromium generated operations sprites: 13 source-bound projectile and deterministic FX frames.
+PASS: Chromium generated airborne enemies, source phases, palette, reset and foreground: {"samples":288,"resets":72,"projectileSamples":8,"rendererSamples":12,"occlusionSamples":12}.
+PASS: Chromium block 53: 23 shared-frame placements, 92 scale/cache samples, clear openings, continuous beams and silver plates.
+PASS: Chromium Remastered starts with one artwork style in direct/legacy launches and mode/Split switches; missing atlases report errors and stale results stay cancelled.
+Chromium: 192 ship nozzle attachments matched the saved artwork and procedural hull
+PASS: Chromium small sphere source comparison: 6 ZX and 12 Remastered column/panel samples.
+PASS: Chromium Remastered source layout: 125 screens, 1245 shared-sprite objects, 27371 owned cells, 10 opaque overlap/opening samples.
+PASS: Chromium reference artwork: 278941 changed pixels, 125 screens, 44 cached frames, clear openings, grounded rig and lazy versioned loading.
+PASS: Chromium reference artwork legacy, missing/malformed errors, newer selection and disposal.
+PASS: Firefox portal lights: 70 painted-frame placements, slow fades, pause and reset.
+PASS: Firefox unified objects: 35 textured families, 125 original layouts, 27271 ink cells and 61778 actor-mask samples.
+PASS: Firefox Remastered operations: 25 pump-mask, source-bound, lamp-cycle and beam-fade frames, 53 original mine placements.
+PASS: Firefox generated operations sprites: 13 source-bound projectile and deterministic FX frames.
+PASS: Firefox generated airborne enemies, source phases, palette, reset and foreground: {"samples":288,"resets":72,"projectileSamples":8,"rendererSamples":12,"occlusionSamples":12}.
+PASS: Firefox block 53: 23 shared-frame placements, 92 scale/cache samples, clear openings, continuous beams and silver plates.
+PASS: Firefox Remastered starts with one artwork style in direct/legacy launches and mode/Split switches; missing atlases report errors and stale results stay cancelled.
+Firefox: 192 ship nozzle attachments matched the saved artwork and procedural hull
+PASS: Firefox small sphere source comparison: 6 ZX and 12 Remastered column/panel samples.
+PASS: Firefox Remastered source layout: 125 screens, 1245 shared-sprite objects, 27371 owned cells, 10 opaque overlap/opening samples.
+PASS: Firefox reference artwork: 278686 changed pixels, 125 screens, 44 cached frames, clear openings, grounded rig and lazy versioned loading.
+PASS: Firefox reference artwork legacy, missing/malformed errors, newer selection and disposal.
+PASS: WebKit portal lights: 70 painted-frame placements, slow fades, pause and reset.
+PASS: WebKit unified objects: 35 textured families, 125 original layouts, 27271 ink cells and 61778 actor-mask samples.
+PASS: WebKit Remastered operations: 25 pump-mask, source-bound, lamp-cycle and beam-fade frames, 53 original mine placements.
+PASS: WebKit generated operations sprites: 13 source-bound projectile and deterministic FX frames.
+PASS: WebKit generated airborne enemies, source phases, palette, reset and foreground: {"samples":288,"resets":72,"projectileSamples":8,"rendererSamples":12,"occlusionSamples":12}.
+PASS: WebKit block 53: 23 shared-frame placements, 92 scale/cache samples, clear openings, continuous beams and silver plates.
+PASS: WebKit Remastered starts with one artwork style in direct/legacy launches and mode/Split switches; missing atlases report errors and stale results stay cancelled.
+WebKit: 192 ship nozzle attachments matched the saved artwork and procedural hull
+PASS: WebKit small sphere source comparison: 6 ZX and 12 Remastered column/panel samples.
+PASS: WebKit Remastered source layout: 125 screens, 1245 shared-sprite objects, 27371 owned cells, 10 opaque overlap/opening samples.
+PASS: WebKit reference artwork: 306515 changed pixels, 125 screens, 44 cached frames, clear openings, grounded rig and lazy versioned loading.
+PASS: WebKit reference artwork legacy, missing/malformed errors, newer selection and disposal.

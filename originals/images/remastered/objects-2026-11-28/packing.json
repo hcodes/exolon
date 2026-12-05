@@ -1,0 +1,881 @@
+{
+  "created": "2026-11-28",
+  "width": 1536,
+  "height": 1536,
+  "cells": [
+    {
+      "name": "beamFoot",
+      "index": 0,
+      "width": 1536,
+      "height": 1024,
+      "sha256": "48197c700efe42ecf6536bf28ea8938aa4e42b0e1be8df9dfbf871e3e9ef9f3a",
+      "source": {
+        "x": 14,
+        "y": 225,
+        "w": 1509,
+        "h": 640
+      },
+      "target": {
+        "x": 10.666666666666666,
+        "y": 16,
+        "w": 234.66666666666666,
+        "h": 224
+      },
+      "native": {
+        "w": 24,
+        "h": 16
+      }
+    },
+    {
+      "name": "beamEmitter",
+      "index": 1,
+      "width": 1620,
+      "height": 971,
+      "sha256": "6e8d68701d161a8581270cbef9d906429aa5078afac3891589abb1c14f1b0ac5",
+      "source": {
+        "x": 24,
+        "y": 6,
+        "w": 1572,
+        "h": 958
+      },
+      "target": {
+        "x": 6.4,
+        "y": 0,
+        "w": 243.2,
+        "h": 245.33333333333334
+      },
+      "native": {
+        "w": 40,
+        "h": 24
+      }
+    },
+    {
+      "name": "ship",
+      "index": 2,
+      "width": 1470,
+      "height": 1070,
+      "sha256": "2e67d9736e68f3c54a741a45da95bf7b1ff947353572ffc495071d459b60a4ed",
+      "source": {
+        "x": 8,
+        "y": 5,
+        "w": 1455,
+        "h": 1058
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 252
+      },
+      "native": {
+        "w": 88,
+        "h": 64
+      }
+    },
+    {
+      "name": "planet",
+      "index": 3,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "2bb4e0509f12c185441dac321cbad23e6f4ceafe8ccab357eddb71652cdf9781",
+      "source": {
+        "x": 4,
+        "y": 5,
+        "w": 1244,
+        "h": 1246
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "native": {
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "name": "crystalBed",
+      "index": 4,
+      "width": 1448,
+      "height": 1086,
+      "sha256": "a20fca860b9922ef61249743edc2055d8dc20cb6b2a4f244b77daec38885fd49",
+      "source": {
+        "x": 0,
+        "y": 12,
+        "w": 1448,
+        "h": 1057
+      },
+      "target": {
+        "x": 0,
+        "y": 10.666666666666666,
+        "w": 256,
+        "h": 234.66666666666666
+      },
+      "native": {
+        "w": 32,
+        "h": 24
+      }
+    },
+    {
+      "name": "gantry",
+      "index": 5,
+      "width": 1317,
+      "height": 1194,
+      "sha256": "9ae0a42a202e7b003a7ef8b1e5117e9fb6d94d59f21266fb951e8ea00adff243",
+      "source": {
+        "x": 11,
+        "y": 54,
+        "w": 1295,
+        "h": 1112
+      },
+      "target": {
+        "x": 0,
+        "y": 19.2,
+        "w": 256,
+        "h": 236.8
+      },
+      "native": {
+        "w": 88,
+        "h": 80
+      }
+    },
+    {
+      "name": "yellowRock",
+      "index": 6,
+      "width": 992,
+      "height": 1586,
+      "sha256": "8acfe96bde7d6d1502b5b8264af99cf8b4983177dd5e1440979f590444525fd4",
+      "source": {
+        "x": 4,
+        "y": 4,
+        "w": 985,
+        "h": 1578
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "native": {
+        "w": 40,
+        "h": 64
+      }
+    },
+    {
+      "name": "radar",
+      "index": 7,
+      "width": 992,
+      "height": 1586,
+      "sha256": "2f9494410c307c62d9ec30cb3cfb7ebb6b90797bb8b1641153a7847d42691ab9",
+      "source": {
+        "x": 106,
+        "y": 3,
+        "w": 771,
+        "h": 1579
+      },
+      "target": {
+        "x": 19.2,
+        "y": 0,
+        "w": 217.6,
+        "h": 256
+      },
+      "native": {
+        "w": 40,
+        "h": 64
+      }
+    },
+    {
+      "name": "standingRocket",
+      "index": 8,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "3b04be0555c47dac44bb29c0d48d0444ccd472bc4ba0eb381bedaf205a8774e1",
+      "source": {
+        "x": 179,
+        "y": 73,
+        "w": 774,
+        "h": 1400
+      },
+      "target": {
+        "x": 48,
+        "y": 26.666666666666668,
+        "w": 208,
+        "h": 229.33333333333334
+      },
+      "native": {
+        "w": 32,
+        "h": 48
+      }
+    },
+    {
+      "name": "portal",
+      "index": 9,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "5aa555cfb6c4ffcbcfe070eb5b6ae8a5a0fe8d7877150e1f650bd2128107c9f0",
+      "source": {
+        "x": 21,
+        "y": 14,
+        "w": 984,
+        "h": 1507
+      },
+      "target": {
+        "x": 8,
+        "y": 5.333333333333333,
+        "w": 240,
+        "h": 250.66666666666666
+      },
+      "native": {
+        "w": 32,
+        "h": 48
+      }
+    },
+    {
+      "name": "supply",
+      "index": 10,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "6f5aabe4d64fd94bd97c5555e5832ccbefaed3098b33221ae6e0922a3a60e72e",
+      "source": {
+        "x": 129,
+        "y": 25,
+        "w": 996,
+        "h": 1205
+      },
+      "target": {
+        "x": 16,
+        "y": 16,
+        "w": 224,
+        "h": 240
+      },
+      "native": {
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "name": "spherePod",
+      "index": 11,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "37d7461397ecd0a56da581f02b6f3e65e0c282825cd9070f3c06b65d1dc46857",
+      "source": {
+        "x": 7,
+        "y": 6,
+        "w": 1010,
+        "h": 1524
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "native": {
+        "w": 32,
+        "h": 48
+      }
+    },
+    {
+      "name": "grillePlatform",
+      "index": 12,
+      "width": 2172,
+      "height": 724,
+      "sha256": "eac44a3a7edd4524652d5eb3183c727e9c655e33f06fb5b265ef9a15befa0f00",
+      "source": {
+        "x": 10,
+        "y": 113,
+        "w": 2152,
+        "h": 498
+      },
+      "target": {
+        "x": 0,
+        "y": 16,
+        "w": 256,
+        "h": 240
+      },
+      "native": {
+        "w": 64,
+        "h": 16
+      }
+    },
+    {
+      "name": "rockColumn",
+      "index": 13,
+      "width": 971,
+      "height": 1619,
+      "sha256": "0f0e63dae0831d0683ce710c5a2e5b8b3fc0f48f37402ec9306f718e3be4fd1d",
+      "source": {
+        "x": 20,
+        "y": 23,
+        "w": 938,
+        "h": 1589
+      },
+      "target": {
+        "x": 10.666666666666666,
+        "y": 6.4,
+        "w": 245.33333333333334,
+        "h": 249.6
+      },
+      "native": {
+        "w": 24,
+        "h": 40
+      }
+    },
+    {
+      "name": "gantryColumn",
+      "index": 14,
+      "width": 948,
+      "height": 1659,
+      "sha256": "22ff0778590909a320e939d2667740b6cab9f1523a5b9bbba194cd212e06095e",
+      "source": {
+        "x": 24,
+        "y": 5,
+        "w": 896,
+        "h": 1647
+      },
+      "target": {
+        "x": 8,
+        "y": 0,
+        "w": 240,
+        "h": 256
+      },
+      "native": {
+        "w": 32,
+        "h": 56
+      }
+    },
+    {
+      "name": "doubleLauncher",
+      "index": 15,
+      "width": 1448,
+      "height": 1086,
+      "sha256": "1c5c70f4880a90b8ca2e3b9d111c1cfd1aab595cb17823d8a268dd18758a075b",
+      "source": {
+        "x": 35,
+        "y": 7,
+        "w": 1376,
+        "h": 1053
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "native": {
+        "w": 32,
+        "h": 24
+      }
+    },
+    {
+      "name": "thrusterPod",
+      "index": 16,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "5384a4ef422733f64701e41c61fa831ca9a138e9e6d81962805b45bd7d9444b0",
+      "source": {
+        "x": 35,
+        "y": 64,
+        "w": 1185,
+        "h": 1092
+      },
+      "target": {
+        "x": 0,
+        "y": 10.666666666666666,
+        "w": 256,
+        "h": 234.66666666666666
+      },
+      "native": {
+        "w": 24,
+        "h": 24
+      }
+    },
+    {
+      "name": "suitChamber",
+      "index": 17,
+      "width": 1060,
+      "height": 1484,
+      "sha256": "43f23a29d77ce7d9c0f94c6ca16726d3610f1b2619b8f54aaf02652590e6dddb",
+      "source": {
+        "x": 88,
+        "y": 0,
+        "w": 885,
+        "h": 1481
+      },
+      "target": {
+        "x": 25.6,
+        "y": 0,
+        "w": 204.8,
+        "h": 256
+      },
+      "native": {
+        "w": 40,
+        "h": 56
+      }
+    },
+    {
+      "name": "beaconHead",
+      "index": 18,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "394c0335519c8a0a9375659496eee5adc22ae4feb9ed52654c545b9d74993ee0",
+      "source": {
+        "x": 105,
+        "y": 5,
+        "w": 1047,
+        "h": 1227
+      },
+      "target": {
+        "x": 16,
+        "y": 0,
+        "w": 224,
+        "h": 256
+      },
+      "native": {
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "name": "beaconBase",
+      "index": 19,
+      "width": 1122,
+      "height": 1402,
+      "sha256": "5b9dda5aafe313b707b1e70cebf78b44f461d5bcfc3948d651be15f6c9acfa19",
+      "source": {
+        "x": 38,
+        "y": 6,
+        "w": 1046,
+        "h": 1392
+      },
+      "target": {
+        "x": 8,
+        "y": 6.4,
+        "w": 248,
+        "h": 249.6
+      },
+      "native": {
+        "w": 32,
+        "h": 40
+      }
+    },
+    {
+      "name": "yellowEdging",
+      "index": 20,
+      "width": 2172,
+      "height": 724,
+      "sha256": "19c0f9c4d3f657e40615227555106806bfbc7020e99bfad444013365e4fc9976",
+      "source": {
+        "x": 44,
+        "y": 178,
+        "w": 2084,
+        "h": 366
+      },
+      "target": {
+        "x": 0,
+        "y": 32,
+        "w": 248,
+        "h": 224
+      },
+      "native": {
+        "w": 32,
+        "h": 8
+      }
+    },
+    {
+      "name": "yellowColumn",
+      "index": 21,
+      "width": 724,
+      "height": 2172,
+      "sha256": "3a56adc9acd903fd021aa7a0b33315ebd0bd1043de5ce11ecc867f9014badcdc",
+      "source": {
+        "x": 98,
+        "y": 54,
+        "w": 528,
+        "h": 2081
+      },
+      "target": {
+        "x": 0,
+        "y": 8,
+        "w": 224,
+        "h": 248
+      },
+      "native": {
+        "w": 8,
+        "h": 32
+      }
+    },
+    {
+      "name": "oreHopper",
+      "index": 22,
+      "width": 1122,
+      "height": 1402,
+      "sha256": "ea12aa4ddf3ddce5468f279635441a65cef5a60c9d70433ac993c779f29db36c",
+      "source": {
+        "x": 5,
+        "y": 6,
+        "w": 1111,
+        "h": 1384
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "native": {
+        "w": 32,
+        "h": 40
+      }
+    },
+    {
+      "name": "crystalHill",
+      "index": 23,
+      "width": 1774,
+      "height": 887,
+      "sha256": "b8d29721a99000bbc5d24fd92a3f4d5d93fe142769c24bb1dc091ca2f58c42a4",
+      "source": {
+        "x": 7,
+        "y": 20,
+        "w": 1760,
+        "h": 848
+      },
+      "target": {
+        "x": 0,
+        "y": 10.666666666666666,
+        "w": 256,
+        "h": 245.33333333333334
+      },
+      "native": {
+        "w": 48,
+        "h": 24
+      }
+    },
+    {
+      "name": "stageGate",
+      "index": 24,
+      "width": 916,
+      "height": 1717,
+      "sha256": "17e6229c0d623083c1f799dd8725defddbb3ba2d374321c45e840b0d4426142b",
+      "source": {
+        "x": 6,
+        "y": 11,
+        "w": 904,
+        "h": 1700
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "native": {
+        "w": 64,
+        "h": 120
+      }
+    },
+    {
+      "name": "indicatorBracket",
+      "index": 25,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "5371034f6fc1c4dc5ff0930cb0d9005150b596758fbbcab39241d53c8718d34f",
+      "source": {
+        "x": 41,
+        "y": 19,
+        "w": 1136,
+        "h": 1207
+      },
+      "target": {
+        "x": 10.666666666666666,
+        "y": 10.666666666666666,
+        "w": 234.66666666666666,
+        "h": 245.33333333333334
+      },
+      "native": {
+        "w": 24,
+        "h": 24
+      }
+    },
+    {
+      "name": "upperTurret",
+      "index": 26,
+      "width": 2172,
+      "height": 724,
+      "sha256": "808b901c89422aa3a19424e68ec0b04873ef86cdbd9ee3a5e8cde25d8af91381",
+      "source": {
+        "x": 545,
+        "y": 32,
+        "w": 1473,
+        "h": 668
+      },
+      "target": {
+        "x": 53.333333333333336,
+        "y": 0,
+        "w": 192,
+        "h": 256
+      },
+      "native": {
+        "w": 48,
+        "h": 16
+      }
+    },
+    {
+      "name": "lowerLauncher",
+      "index": 27,
+      "width": 2172,
+      "height": 724,
+      "sha256": "dd2a2227da8b737cfab76b3636101de3dad88ead2db40e713deda10778ed9123",
+      "source": {
+        "x": 27,
+        "y": 15,
+        "w": 2142,
+        "h": 679
+      },
+      "target": {
+        "x": 5.333333333333333,
+        "y": 16,
+        "w": 250.66666666666666,
+        "h": 240
+      },
+      "native": {
+        "w": 48,
+        "h": 16
+      }
+    },
+    {
+      "name": "mushroom",
+      "index": 28,
+      "width": 1086,
+      "height": 1448,
+      "sha256": "6a3de3428bf04d944ecdd635e9461cbc16996d1a8c038c3e1da6cd49aabcdfff",
+      "source": {
+        "x": 5,
+        "y": 4,
+        "w": 1076,
+        "h": 1439
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "native": {
+        "w": 24,
+        "h": 32
+      }
+    },
+    {
+      "name": "barrel",
+      "index": 29,
+      "width": 1086,
+      "height": 1448,
+      "sha256": "cabcca1a7c9e2577b0843bec98ccb257ecf4c104abb24da7308c1e4df439611a",
+      "source": {
+        "x": 31,
+        "y": 25,
+        "w": 1025,
+        "h": 1405
+      },
+      "target": {
+        "x": 10.666666666666666,
+        "y": 8,
+        "w": 234.66666666666666,
+        "h": 248
+      },
+      "native": {
+        "w": 24,
+        "h": 32
+      }
+    },
+    {
+      "name": "diagonalRail",
+      "index": 30,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "5ba01ffa9dd13d60669db88acbd0394104c865760b09a8ea3bbc744ca632c75c",
+      "source": {
+        "x": 10,
+        "y": 11,
+        "w": 1234,
+        "h": 1233
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "native": {
+        "w": 24,
+        "h": 24
+      }
+    },
+    {
+      "name": "voltageTerminals",
+      "index": 31,
+      "width": 1448,
+      "height": 1086,
+      "sha256": "8f9770b6ca95bf1f22ed58e6eff813f61e1d43158d7b00b781b9cbbe1e35c30a",
+      "source": {
+        "x": 2,
+        "y": 9,
+        "w": 1440,
+        "h": 1050
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "native": {
+        "w": 64,
+        "h": 48
+      }
+    },
+    {
+      "name": "circuitPlatform",
+      "index": 32,
+      "width": 2172,
+      "height": 724,
+      "sha256": "e9c956dbd126e00385ff7a00a0a961d86be1d7882c0a2872790ed5936cf9f0d3",
+      "source": {
+        "x": 13,
+        "y": 99,
+        "w": 2149,
+        "h": 528
+      },
+      "target": {
+        "x": 0,
+        "y": 16,
+        "w": 256,
+        "h": 240
+      },
+      "native": {
+        "w": 64,
+        "h": 16
+      }
+    },
+    {
+      "name": "openColumn",
+      "index": 33,
+      "width": 971,
+      "height": 1620,
+      "sha256": "973dd7bcef11fad2e713fb54a1c93fe681f11336c81b30233f7fb6ce5419b8ad",
+      "source": {
+        "x": 33,
+        "y": 25,
+        "w": 905,
+        "h": 1580
+      },
+      "target": {
+        "x": 10.666666666666666,
+        "y": 6.4,
+        "w": 234.66666666666666,
+        "h": 249.6
+      },
+      "native": {
+        "w": 24,
+        "h": 40
+      }
+    },
+    {
+      "name": "turret",
+      "index": 34,
+      "width": 1374,
+      "height": 1145,
+      "sha256": "f4205c70e410dda6b71afd1a461ed7cc4f73ab6ba9b44fcf478beb9a434f12d0",
+      "source": {
+        "x": 429,
+        "y": 31,
+        "w": 919,
+        "h": 1082
+      },
+      "target": {
+        "x": 85.33333333333333,
+        "y": 19.2,
+        "w": 165.33333333333334,
+        "h": 236.8
+      },
+      "native": {
+        "w": 48,
+        "h": 40
+      }
+    }
+  ],
+  "sha256": "65e16fe5e6d0827e2f64c06f94e1ab1fed01c99bdf785d1a6cd545ae4f71cf37",
+  "holes": [
+    {
+      "name": "gantry",
+      "x": 0.5,
+      "y": 0.6,
+      "alpha": 0
+    },
+    {
+      "name": "portal",
+      "x": 0.5,
+      "y": 0.5,
+      "alpha": 0
+    },
+    {
+      "name": "spherePod",
+      "x": 0.5,
+      "y": 0.3333333333333333,
+      "alpha": 0
+    },
+    {
+      "name": "stageGate",
+      "x": 0.5,
+      "y": 0.4,
+      "alpha": 0
+    },
+    {
+      "name": "diagonalRail",
+      "x": 0.15,
+      "y": 0.15,
+      "alpha": 0
+    },
+    {
+      "name": "diagonalRail",
+      "x": 0.85,
+      "y": 0.85,
+      "alpha": 0
+    },
+    {
+      "name": "voltageTerminals",
+      "x": 0.5,
+      "y": 0.5,
+      "alpha": 0
+    },
+    {
+      "name": "openColumn",
+      "x": 0.5,
+      "y": 0.25,
+      "alpha": 0
+    },
+    {
+      "name": "openColumn",
+      "x": 0.5,
+      "y": 0.8,
+      "alpha": 0
+    },
+    {
+      "name": "openColumn",
+      "x": 0.2916666666666667,
+      "y": 0.3875,
+      "alpha": 0
+    },
+    {
+      "name": "openColumn",
+      "x": 0.7083333333333334,
+      "y": 0.7375,
+      "alpha": 0
+    }
+  ]
+}

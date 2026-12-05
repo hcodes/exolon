@@ -1,0 +1,47 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "atlas": {
+    "file": "src/assets/images/remastered/art/space.jpg",
+    "width": 768,
+    "height": 3696,
+    "bytes": 173440,
+    "sha256": "f54c70b370a4566108b788955f013455f34e40d7ee7f549a2dfc0548f8a80284"
+  },
+  "sources": [
+    {
+      "file": "moon.png",
+      "screen": 1,
+      "sha256": "cde41b53c2a3e0418c9c3e21a312448bbda120694c70b444dcd901d867ebd024"
+    },
+    {
+      "file": "gas-giant.png",
+      "screen": 26,
+      "sha256": "3e461f3bfe48c38b20a7e5ff8f84bb769b023643bd604c2da83d97da5fad1c19"
+    },
+    {
+      "file": "rings.png",
+      "screen": 51,
+      "sha256": "04c7223857c2dbc968698ff187e02faa163e05bb87f3350c69dd3f0f2c52198f"
+    },
+    {
+      "file": "ocean.png",
+      "screen": 76,
+      "sha256": "010b70a66287b934fa230f99518ee98df2975f97ae335557d2e3a7ae4529301e"
+    },
+    {
+      "file": "twins.png",
+      "screen": 101,
+      "sha256": "a48788f7bb36f1b35395e3cc4916a9a2316410a5bcc934157258e68373b6d6b4"
+    },
+    {
+      "file": "black-hole-small.png",
+      "screen": 2,
+      "sha256": "5fdebe2744e91acd58454a7f0a916a0e4511a1dca5151a4d44187467354adcf6"
+    },
+    {
+      "file": "milky-way.png",
+      "screen": 3,
+      "sha256": "98167408c819d292da663eaa380d87dff0476455a7b9642af987b5977080766e"
+    }
+  ]
+}

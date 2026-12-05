@@ -134,6 +134,7 @@ export async function checkRemasteredCache(browser: Browser, name: string) {
                             time,
                             cached ? cache : undefined,
                         );
+                        sprites.drawSpheres(context, state, time);
                         return context.getImageData(0, 0, canvas.width, canvas.height).data;
                     };
                 }

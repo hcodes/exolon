@@ -1,0 +1,8 @@
+{
+  "tool": "built-in image_gen",
+  "origin": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-7d8ee85e-9508-4d81-97d4-536e45d15fbc.png",
+  "prompt": "Correct ONLY Exolon enemy family20. The FIRST pixel silhouette is authoritative. The SECOND turquoise design is WRONG because it is an oval barrel/pod. Replace that elongated oval with a clearly ROUND SPHERICAL MAIN BODY at the RIGHT/centre and two prominent thin curved whisker-like antennae sweeping toward upper-left and lower-left, following the original upper/lower projections. The round body must read as a circle, not an ellipse or a horizontal cylinder. On its LEFT side keep a short compact connector with 2-3 slim collar rings and a small left projection, not a long tube. Exactly two curved antenna/whiskers, elegant and readable at tiny game size, one above and one below; no floating square plates or solid top/bottom skids. This is a round whiskered alien defensive drone in the Exolon universe. Saturated turquoise/cyan enamel/ceramic, dark blue-black recessed mechanics, restrained small highlights, rich shaded volume, painted2.5D sci-fi game art. Keep whole object approximately square overall silhouette (16x16 logical source bounds), main sphere stays circular, antennae must not make it massively wide. Front/side orthographic sprite elevation, no perspective. One complete connected object on genuine transparent alpha with enough margin; no stars, backdrop, glow-cloud, ground, text or watermark. Do not repeat the reference's capsule, bolt-on oval plates or chrome/steel finish.",
+  "selected": "collar-color-master.png",
+  "replaces": "collar-rejected-oval.png",
+  "reason": "User clarified original family20 has a round body and whisker-like antennae."
+}

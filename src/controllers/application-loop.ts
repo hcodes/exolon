@@ -1,7 +1,7 @@
 import { createClock } from '../lib/clock.ts';
 import { step } from '../model/state.ts';
 import { normalizePlayerName } from '../model/high-scores.ts';
-import { SCREEN_COUNT, SIMULATION_INTERVAL } from '../constants/game.ts';
+import { SCREEN_COUNT, SIMULATION_INTERVAL, getSimulationInterval } from '../constants/game.ts';
 import { isTvBrowser } from '../utils/tv.ts';
 import { isPs4Browser } from '../utils/ps4.ts';
 import type { createInput } from '../input/index.ts';
@@ -54,9 +54,24 @@ export function createApplicationLoop(options: ApplicationLoopOptions) {
     } = options;
     let frameId: number | undefined;
     let disposed = false;
+    function timingMode() {
+        const renderer = getRenderer()!;
+        return renderer.graphicsMode === 'split' ? renderer.splitModes.left : renderer.graphicsMode;
+    }
     function tick() {
         const session = getSession();
         if (!session.running) return;
+        const renderer = getRenderer()!;
+        const hasArrival =
+            renderer.graphicsMode === 'remastered' ||
+            (renderer.graphicsMode === 'split' &&
+                Object.values(renderer.splitModes).includes('remastered'));
+        if (!hasArrival || session.state.screenIndex !== 0) session.arrival.cancel();
+        if (session.arrival.advance(getSimulationInterval(timingMode()))) {
+            // Discard taps during teleportation while retaining held controls.
+            input.sample();
+            return;
+        }
         const commands = input.sample();
         if (consumeBonusFire()) commands.fire = true;
         const result = step(session.state, commands);
@@ -112,6 +127,11 @@ export function createApplicationLoop(options: ApplicationLoopOptions) {
                       Math.floor((now - previousRender + 1e-7) / renderInterval) * renderInterval;
             if (!getTitleNavigation().frame(now, renderer))
                 renderer.render(session.state, now, clock.fraction, {
+                    arrival:
+                        session.arrival.elapsed === null
+                            ? null
+                            : session.arrival.elapsed +
+                              clock.fraction * getSimulationInterval(timingMode()),
                     paused: session.mode === 'paused',
                     nameEntry: !nameForm.hidden,
                     playerName: nameForm.hidden ? null : normalizePlayerName(nameInput.value, ''),

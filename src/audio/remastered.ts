@@ -2,7 +2,8 @@
 // PCM keeps playback inexpensive and works through the existing Web Audio path.
 const DURATIONS: Record<string, number> = {
     shot: 0.2,
-    grenade: 0.38,
+    grenade: 0.66,
+    'rocket-impact': 0.78,
     rocket: 0.72,
     explosion: 1.05,
     'enemy-destroyed': 0.4,
@@ -31,6 +32,8 @@ export function renderRemasteredEffect(
         5381,
     );
     let lowNoise = 0,
+        jetNoise = 0,
+        rumble = 0,
         phase = 0;
     const noiseRate = 1 - Math.exp((-TAU * (name === 'shot' ? 3600 : 1700)) / sampleRate);
     for (let i = 0; i < Math.ceil(duration * sampleRate); i++) {
@@ -61,7 +64,33 @@ export function renderRemasteredEffect(
                 Math.sin(phase) * 0.48 * Math.exp(-u * 6) +
                 noise * 0.12 * Math.exp(-t * 40);
             if (death) value += Math.sin(TAU * (380 * t - 125 * t * t)) * Math.exp(-u * 3) * 0.28;
-        } else if (name === 'rocket' || name === 'grenade') {
+        } else if (name === 'grenade' || name === 'rocket-impact') {
+            const arrival = name === 'rocket-impact';
+            // Moving noise bands give the jet an airy rush rather than a pitched synth tone.
+            const cutoff = arrival
+                ? 800 + 5800 * Math.min(1, t / 0.055)
+                : 1100 + 4200 * Math.exp(-t * 6);
+            jetNoise += (1 - Math.exp((-TAU * cutoff) / sampleRate)) * (noise - jetNoise);
+            rumble += (1 - Math.exp((-TAU * 105) / sampleRate)) * (noise - rumble);
+            const rush = jetNoise - rumble;
+            if (arrival) {
+                const age = Math.max(0, t - 0.055),
+                    impact = Math.min(1, age / 0.002);
+                phase += (TAU * (40 + 62 * Math.exp(-age * 28))) / sampleRate;
+                value =
+                    rush * Math.sin(Math.PI * Math.min(1, t / 0.07)) ** 2 * 0.8 +
+                    impact *
+                        (Math.tanh(lowNoise * 2.8) * Math.exp(-age * 14) * 0.55 +
+                            rumble * Math.exp(-age * 8) * 2.2 +
+                            Math.sin(phase) * Math.exp(-age * 20) * 0.23 +
+                            noise * Math.exp(-age * 160) * 0.28);
+            } else {
+                const engine = Math.min(1, t / 0.012) * Math.exp(-t * 6);
+                value =
+                    (rush * 0.95 + rumble * 2.8) * engine * (0.9 + 0.1 * Math.sin(TAU * 37 * t)) +
+                    (noise * 0.25 + lowNoise * 0.6) * Math.exp(-t * 100);
+            }
+        } else if (name === 'rocket') {
             phase += (TAU * (55 + 130 * Math.exp(-u * 7))) / sampleRate;
             value =
                 (lowNoise * (1.1 - 0.5 * u) + Math.sin(phase) * 0.24) *

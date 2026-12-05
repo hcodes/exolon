@@ -44,7 +44,7 @@ export async function checkIntro(
             try {
                 await openGame(
                     page,
-                    `http://127.0.0.1:8091/?graphics=${mode}&level=41${legacy ? '&legacy=1' : ''}`,
+                    `http://127.0.0.1:8091/?platform=${mode}&level=41${legacy ? '&legacy=1' : ''}`,
                 );
                 assert.equal(await page.locator('#game').getAttribute('data-intro'), null);
                 assert.equal(await page.locator('#game').getAttribute('data-menu'), 'title');
@@ -93,7 +93,7 @@ export async function checkIntro(
             } else await route.fulfill({ status: 404, body: '' });
         });
         try {
-            await openGame(page, 'http://127.0.0.1:8091/?graphics=remastered');
+            await openGame(page, 'http://127.0.0.1:8091/?platform=remastered');
             assert.equal(await page.locator('#game').getAttribute('data-intro'), null);
             assert.equal(await page.locator('#game').getAttribute('width'), '1024');
             await page.locator('#game').focus();

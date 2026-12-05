@@ -1,0 +1,3 @@
+PASS: Chromium snapshot automatic ES5 fallback without modern APIs, old keyboard/touch FIRE, five layouts, all modes, Split and hidden iOS Fullscreen.
+PASS: Firefox snapshot automatic ES5 fallback without modern APIs, old keyboard/touch FIRE, five layouts, all modes, Split and hidden iOS Fullscreen.
+PASS: WebKit snapshot automatic ES5 fallback without modern APIs, old keyboard/touch FIRE, five layouts, all modes, Split and hidden iOS Fullscreen.

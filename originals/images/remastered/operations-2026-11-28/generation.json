@@ -1,0 +1,177 @@
+{
+  "created": "2026-11-28",
+  "tool": "built-in image_gen",
+  "referenceRole": "First input: original silhouette. Second input: existing colored Exolon fixtures, style only.",
+  "records": [
+    {
+      "name": "sphere",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One small RED plasma sphere, exactly round, solid glowing red core with subtle internal red/orange turbulence, tiny warm highlight, no ring, no eye, no spikes, no magenta/pink. Original generator projectile is a plain red8x8ball. Transparent aura subtle, no backdrop.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-6d691781-a8a8-480c-9193-05ac3e765152.png",
+      "file": "sphere-master.png"
+    },
+    {
+      "name": "playerRocket",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One compact RIGHT-facing player explosive projectile: sharp pointed nose at RIGHT, short white ceramic body and cross-shaped tail fins at LEFT, dark ribbed coupling, tiny muted yellow markings. Original logical8x8short chunky silhouette, NOT a long modern missile, no cockpit, no flame (drawn separately). Offwhiteceramic body with charcoal details, avoid polished steel.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-93ce631f-8e3e-414d-936a-ec36542ae0c2.png",
+      "file": "playerRocket-master.png"
+    },
+    {
+      "name": "blaster",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One horizontal amber blaster pulse streak, white-hot thin broken core with three bright sections suggested by original0xBDbitmap, delicate warmorange trail, ends roundsoft, no gun or projectilecasing. Extremely slender8:1 silhouette; NOT a large explosion.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-c0a2a101-9a31-4ad5-8454-da06d484cdeb.png",
+      "file": "blaster-master.png"
+    },
+    {
+      "name": "enemyShot",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One tiny hostile energy bullet: compact warm-white square/rounded-square hot core, faint amber halo, no tail, no sphereplanet or weaponbody. Logical2x2point, readable small.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-7768ea28-8b50-4e12-a148-091052357b3c.png",
+      "file": "enemyShot-rejected-device.png",
+      "selected": false,
+      "reason": "Rejected mechanical frame: hostile shot is pure energy. Final generation is recorded in generation-revision.json."
+    },
+    {
+      "name": "barrel",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One LEFT-facing telescoping cannon barrel only. Original16x8 stepped rectangular yellow muzzle with a slim ribbed horizontal shaft extending RIGHT into receiver. Gold/yellow enamel muzzle, charcoal sliding rails, small ceramic coupling, subtle scuffing. No turret body, base, scenery, giantflare or floatingparts.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-13b6ea1d-4892-44b2-a584-5baf6d731b67.png",
+      "file": "barrel-master.png"
+    },
+    {
+      "name": "exhaust",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One downward exhaust jet, white-hot broad flat root at TOP CENTRE and long tapering flame reaching DOWN. Top must read as a burner outlet cut flush, not a floating separatefireball. Warm orange/yellow plasma with hot whitecore, semitransparent edges, naturally irregular folded wisps. Logical8x16 silhouette. No nozzle hardware, scenery or smokeplume.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-843faae4-bd1f-4369-aede-b58ca41fd330.png",
+      "file": "exhaust-master.png"
+    },
+    {
+      "name": "mineFire",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One LOW WIDE ground flame,16:8 width-to-height ratio: a line of small yellow-orange tongues along floor, whitehot low root, irregular short embers. Not tall candle/flamethrower; no hardware or groundplane.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-9d7cecbe-18bb-4a04-917a-5e9f38daf297.png",
+      "file": "mineFire-master.png"
+    },
+    {
+      "name": "arc",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One horizontal jagged HIGH VOLTAGE electrical arc, magenta/violet with white core, irregular branching across32:16 rectangle, clear two terminals left/right at same centreheight, no poles/hardware, no UI ring or fan. Preserve source zigzag character, fine alpha glow.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-67c1049d-5978-4877-b872-be545d17b09b.png",
+      "file": "arc-master.png"
+    },
+    {
+      "name": "beam",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One vertical CYAN energy beam segment: straight bright white/cyan core centred, soft cyan luminous edges, subtle narrow internal energy striations. Aspect8x16, core centeredroughlymiddlehalfwidth, repeatable top-to-bottom, no caps or hardware, no star/background.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-eae70398-e2fb-4e9b-807f-23a9f18e6968.png",
+      "file": "beam-master.png"
+    },
+    {
+      "name": "pump",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One GREEN retracting industrial piston assembly in Exolon. Exact original24x32 silhouette: FLAT WIDE horizontal cap at TOP, narrow vertical stem descending fromcentre, flared triangular/bell-like mechanical BASE atBOTTOM. Dark ribbed central shaft, green enamel cap/base, subdued charcoal/small yellow details. Not an astronaut, no robotlimbs, no genericdrillpress pedestal. Frontorthographic24:32.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-c1d7a7e0-4252-463f-aca5-e8a3abd64dd3.png",
+      "file": "pump-master.png"
+    },
+    {
+      "name": "lamp",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One small upward-facing floor fixture/indicator light, dark olive/green low rectangular socket with rounded yellow emissive lens, source8x8tile's BOTTOM TAB shape. Compact4:2 bodyaspect. No longpost, no huge floatingglassorb, no outside lightcloud. Bodycoloredgreen, warmyellowlight, tiny technicaldetails.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-2bb81ae4-b810-4819-88fa-c2347185f270.png",
+      "file": "lamp-master.png"
+    },
+    {
+      "name": "blastIgnite",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One compact energetic spark ignition FLASH, small8x8spark-cluster family from Exolon source: a few bright yellow/white hot sparks with orangeedges, irregular discrete flecks, transparent centre/background. NOT a literal pixelblock, no round fireball or large smokecloud.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-1a5b01da-517c-4ac2-a0fb-023a9e02656f.png",
+      "file": "blastIgnite-master.png"
+    },
+    {
+      "name": "blastBloom",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One bright EXPLODING SPARK CLOUD from original Exolon16x16dissolve: separated orange/red/yellow fragments and short whitehot streaks expanding out, irregular broken silhouette with visible transparent spaces. No solidball, no UI circle/ring, no crescent moon, no ship fragments shapedlikeenemy. High-quality handpainted2DgameVFX.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-b6fc05b9-8bb9-4328-acfd-1e44fe18f268.png",
+      "file": "blastBloom-master.png"
+    },
+    {
+      "name": "blastRing",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One late dissipating Exolon EXPLOSION SPARK SHOWER: widely separated fading orange/gold embers and smoky shortstreaks, irregular cloud, abundant transparent spaces, no solidcenter, no closed geometricring, no planet/ship. This is the final spread/dissolve phase of an energetic blast.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-b028f25c-8b09-42c9-a0f1-235ad3e27fb2.png",
+      "file": "blastRing-master.png"
+    },
+    {
+      "name": "teleport",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One vertical TELEPORT energy shimmer texture: many thin separated cyan/teal lightstreaks and fine sparks flowing through20:32rect, bright midsection but genuinelytransparent gaps, faint edged glow. No portal hardware or circulargate, no character, no backdrop. Exolon sci-fitransport effect.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-f45fa62a-40dc-4a5b-b66c-1be018dc3b9c.png",
+      "file": "teleport-master.png"
+    },
+    {
+      "name": "pickup",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One compact acquisition/upgrade ENERGY SPARKLE, cyan-white small starlets and curved faint wavelets around an open centre, gold microflecks, overall24x24 area. No itemicon or text, no largeUIbadge, no thickring or materialbody.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-6827a53e-89b5-4071-a964-1415e15093f7.png",
+      "file": "pickup-master.png"
+    },
+    {
+      "name": "smoke",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One small soft gray-charcoal rocket smoke PUFF, irregular wispy edges, denser rounded centre, fullytransparent background, controlled midgrayvalue(not blackopaque disk), no flame/hardware, top-down/front2Dsprite. High-quality gameVFX, no groundshadow.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-bc017b13-f860-46ed-97a0-519f9a3ed369.png",
+      "file": "smoke-master.png"
+    },
+    {
+      "name": "shard",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One jagged small fractured colored armor SHARD texture, charcoal core with bright green enamel face, chipped edge and few warm metalglints. Single solidfragment, roughly4:8portrait, no floatingextra debris, originalsource is flying half-tilefragment, not weapon/character.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-3f2ba016-8865-4924-9ec5-d812e5617fd7.png",
+      "file": "shard-master.png"
+    },
+    {
+      "name": "muzzle",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One short weapon muzzle FLASH burst, hot white/yellow centre with amber/orange flickering prongs radiating mostlyRIGHT, compact12:8silhouette, transparentglow, no gunbody/smokeplane. Recognizable instant shortshotflare, not explosion/fireball.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-126c3f4c-edf3-4b06-b782-e21286277b04.png",
+      "file": "muzzle-master.png"
+    },
+    {
+      "name": "impact",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One small energy IMPACT spark burst, few shortgold/white streaks flying outward frompoint, tiny orangeglints, irregular8x8shape, openblackareasareTRANSPARENT, no body, no planet, no UI ring.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-67d56194-4ed8-4bf4-a361-0469dcabd7f7.png",
+      "file": "impact-master.png"
+    },
+    {
+      "name": "mine",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One LOW FLAT ground MINE device, original16:8silhouette. Gold/olive rectangular beveledmetal case with low domedtriggerplate and small central redstatuslens, dark narrow seams, two subtle sidefeet, sourceplatformfixture, not a tallbomb or grenade. Frontorthographic, compact16:8 widthratio, no flames/ground.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-05a98b59-b4b1-40a2-93f5-eb06d41a1f87.png",
+      "file": "mine-master.png"
+    },
+    {
+      "name": "lampCeiling",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One tiny downward-facing CEILING indicator fixture, dark olive-green low horizontal socket above a small warmyellow bulb/lens pointingDOWN. Original top-tab silhouette,4:2wide-shortbody. No longstem or floorbase; no background/lightcloud.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-41e81f68-c413-4e3a-b986-765424191b25.png",
+      "file": "lampCeiling-master.png"
+    },
+    {
+      "name": "lampPanel",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One narrow VERTICAL illuminated statuspanel, roughly4:6tall rectangle, dark olive-green verythinbeveledrim, warmyellow rectangular emissive centre; originalnarrow solidstrip glyph, NOT a roundbulb or post. No text/symbols/hardwareoutside.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-3fd94e3c-7262-4395-9074-2fa9944f26c6.png",
+      "file": "lampPanel-master.png"
+    },
+    {
+      "name": "lampWide",
+      "tool": "built-in image_gen",
+      "prompt": "Create one final HIGH-RESOLUTION Exolon remastered game sprite/effect. First image is a tiny original silhouette guide, not literal pixel blocks: infer its purpose and redraw a faithful approximate smooth shape. Second image is style reference only: saturated colored enamel/ceramic, dark recessed structures and deliberate controlled highlights in the Exolon1987alienbase universe. NO all-silver steel look, no cute/cartoon reinterpretation, no real-world unrelateddevice. Front-facing orthographic2.5D paintedgameasset, no perspective; clear readable silhouette before details, to downsample later. ONE complete object on true transparent alpha; no text, labels, grid, backdrop, shadowplane or stars. For luminous effects retain softtransparent edges, neverblackfill. IMPORTANTspecificobject: One wider VERTICAL illuminated statuspanel, roughly6:6square, dark olive-green thinrim and warmyellow emissiveface, modernretroExolon indicator. NOT a lightbulb or post; no text/icons/cables/background.",
+      "source": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-539cef28-1fee-466b-baf4-22830d56dcf2.png",
+      "file": "lampWide-master.png"
+    }
+  ]
+}

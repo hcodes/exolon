@@ -100,7 +100,7 @@ export async function checkVrSupport(browser: Browser, name: string) {
         page.on('pageerror', (error) => errors.push(error.message));
         try {
             await page.goto(
-                'http://127.0.0.1:8091/?game=vr' + (support === 'legacy' ? '&legacy=1' : ''),
+                'http://127.0.0.1:8091/?platform=vr' + (support === 'legacy' ? '&legacy=1' : ''),
             );
             await settled(page);
             const card = page.locator('[data-platform="vr"]');
@@ -175,7 +175,7 @@ export async function checkVrSupport(browser: Browser, name: string) {
         route.fulfill({ status: 204, body: '' }),
     );
     try {
-        await page.goto('http://127.0.0.1:8091/?game=vr&level=41&test=keep#scene');
+        await page.goto('http://127.0.0.1:8091/?level=41&test=keep#scene');
         await page.waitForFunction(() => window.__vrCapability.resolvers.length === 1);
         const card = page.locator('[data-platform="vr"]');
         assert.equal(await card.getAttribute('aria-disabled'), 'true');
@@ -204,7 +204,7 @@ export async function checkVrSupport(browser: Browser, name: string) {
         assert.equal(await card.evaluate((element) => getComputedStyle(element).filter), 'none');
         assert.equal(await card.getAttribute('tabindex'), '0');
         const address = new URL((await card.getAttribute('href'))!, page.url());
-        assert.equal(address.searchParams.get('game'), 'vr');
+        assert.equal(address.searchParams.get('platform'), 'vr');
         assert.equal(address.searchParams.get('level'), '41');
         assert.equal(address.searchParams.get('test'), 'keep');
         assert.equal(address.hash, '#scene');

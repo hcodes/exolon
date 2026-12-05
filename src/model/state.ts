@@ -561,7 +561,7 @@ function grenadeStep(state: GameState, events: GameEvent[]) {
         }
     }
     if (impact) emit(events, 'hit', g.x, g.y, { weapon: 'rocket' });
-    emit(events, 'explosion', g.x, g.y);
+    emit(events, 'explosion', g.x, g.y, { weapon: 'rocket' });
     state.grenade = null;
 }
 

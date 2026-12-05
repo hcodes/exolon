@@ -1,0 +1,101 @@
+[
+  {
+    "cell": 0,
+    "block": 26,
+    "screen": 6,
+    "instance": 10,
+    "x": 144,
+    "y": 136,
+    "w": 32,
+    "h": 24,
+    "score": 12
+  },
+  {
+    "cell": 1,
+    "block": 31,
+    "screen": 8,
+    "instance": 7,
+    "x": 160,
+    "y": 88,
+    "w": 32,
+    "h": 32,
+    "score": 14
+  },
+  {
+    "cell": 2,
+    "block": 32,
+    "screen": 8,
+    "instance": 6,
+    "x": 160,
+    "y": 120,
+    "w": 32,
+    "h": 40,
+    "score": 12
+  },
+  {
+    "cell": 3,
+    "block": 40,
+    "screen": 22,
+    "instance": 3,
+    "x": 64,
+    "y": 104,
+    "w": 32,
+    "h": 40,
+    "score": 20
+  },
+  {
+    "cell": 4,
+    "block": 44,
+    "screen": 23,
+    "instance": 1,
+    "x": 208,
+    "y": 120,
+    "w": 48,
+    "h": 16,
+    "score": 10
+  },
+  {
+    "cell": 5,
+    "block": 45,
+    "screen": 23,
+    "instance": 2,
+    "x": 200,
+    "y": 136,
+    "w": 48,
+    "h": 16,
+    "score": 10
+  },
+  {
+    "cell": 6,
+    "block": 29,
+    "screen": 9,
+    "instance": 4,
+    "x": 176,
+    "y": 88,
+    "w": 40,
+    "h": 56,
+    "score": 23
+  },
+  {
+    "cell": 7,
+    "block": 34,
+    "screen": 5,
+    "instance": 2,
+    "x": 144,
+    "y": 144,
+    "w": 8,
+    "h": 32,
+    "score": 4
+  },
+  {
+    "cell": 8,
+    "block": 54,
+    "screen": 66,
+    "instance": 0,
+    "x": 0,
+    "y": 160,
+    "w": 256,
+    "h": 16,
+    "score": 64
+  }
+]

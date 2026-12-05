@@ -1,0 +1,32 @@
+{
+  "tool": "image_gen.imagegen",
+  "transparentBackground": true,
+  "records": [
+    {
+      "name": "armor",
+      "prompt": "Use case: precise-object-edit. Recompose this GREEN/GOLD Exolon armored astronaut UPPER BODY with its two-barrel weapon using the SECOND image only as a strict layout diagram. Keep the first image's exact character identity, materials, palette, backpack, black visor and human anatomy. The second image is NOT final art: green block means body extent; thin gold bars mean two barrel centerlines; do NOT copy blocky shapes. Critical geometric repair: the current torso is too tall relative to the two barrels and the barrels are too close vertically. Output canvas aspect208:220. Head/backpack top near y0; complete human pelvis/crotch bottom at y182 out of220 (83% of canvas height). NO body or legs below that y182 line. Upper barrel muzzle center at (208,132), LOWER barrel muzzle center at (208,192). The lower barrel MUST extend BELOW the pelvis/crotch, around y192, with a rear vertical weapon receiver joining both barrels. Preserve EXACT60 units vertical separation between muzzle centerlines, 27.27% of the canvas height. Both muzzles end at the same rightmost x208. Arms and hands hold a compact vertical receiver, forearms naturally posed; the lower gun tube may run across the transparent space below the hips. CLEAR transparent open space between the two front barrel tubes. Keep tube thickness about12outof220 each, not a wide solid double block. Body occupies x8..135 broadly; barrel front halves x140..208. Tight full-canvas layout with transparency in unused bottom strip and outside silhouette. Full-quality detailed painted futuristic Exolon sprite in saturated emerald green and gold, no silver recolor, no glow or background, no text, true alpha. Upper body only, no legs or feet. This exact layout must remain legible after downsampling to20.8x22gamepixels.",
+      "path": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-9d27e4b4-d5a7-4192-b5dc-1f87f07acd6a.png",
+      "references": [
+        "armor-initial.png",
+        "layout-guide.png"
+      ],
+      "file": "armor-master.png",
+      "paintOffsetGameY": 1.5,
+      "rawMuzzleBands": [
+        [
+          661,
+          749
+        ],
+        [
+          974,
+          1063
+        ]
+      ],
+      "rawSize": [
+        1219,
+        1290
+      ],
+      "sha256": "1322695056df5b5f15b915b93b33f113de6e94c507f693a7a4e4e0fc96788172"
+    }
+  ]
+}

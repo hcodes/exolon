@@ -1,0 +1,94 @@
+{
+  "created": "2026-11-28",
+  "width": 1536,
+  "height": 2048,
+  "previousSha256": "b9ceb980571716bb078b19b9e22fba9a40e9a1858fe8e244643e352fc965dce7",
+  "sha256": "c018a9d74c795c1fcb725d5dad0216f3a4c1fd0ba0f04da72846671182b267b3",
+  "regions": [
+    {
+      "name": "armor",
+      "sha256": "1322695056df5b5f15b915b93b33f113de6e94c507f693a7a4e4e0fc96788172",
+      "source": {
+        "x": 0,
+        "y": 0,
+        "w": 1219,
+        "h": 1290
+      },
+      "target": {
+        "x": 547,
+        "y": 28,
+        "w": 456,
+        "h": 454
+      },
+      "paintOffsetY": 30.954545454545453
+    },
+    {
+      "name": "death",
+      "sha256": "86cf4e14467817ef3f1bf566e6e47a39236ad7dc858ab784aa0f3598087027e2",
+      "source": {
+        "x": 1,
+        "y": 1,
+        "w": 1229,
+        "h": 1258
+      },
+      "target": {
+        "x": 34,
+        "y": 1563,
+        "w": 443,
+        "h": 455
+      },
+      "paintOffsetY": 0
+    },
+    {
+      "name": "thigh",
+      "sha256": "fa699e7cc2b5c3b912e5f3b5032325bd6b232861368eda843935fc560b1745d4",
+      "source": {
+        "x": 11,
+        "y": 3,
+        "w": 905,
+        "h": 1660
+      },
+      "target": {
+        "x": 154,
+        "y": 1072,
+        "w": 182,
+        "h": 327
+      },
+      "paintOffsetY": 0
+    },
+    {
+      "name": "shin",
+      "sha256": "5b59920b32b4275d390e1f6444616ea750dfc032b6201d24e00c5e8b5617080f",
+      "source": {
+        "x": 4,
+        "y": 2,
+        "w": 766,
+        "h": 1994
+      },
+      "target": {
+        "x": 679,
+        "y": 1075,
+        "w": 164,
+        "h": 416
+      },
+      "paintOffsetY": 0
+    },
+    {
+      "name": "boot",
+      "sha256": "6c388df40d15477f24ee06f6d9016e89df589558b7cb77ff008e9cf906155a96",
+      "source": {
+        "x": 0,
+        "y": 0,
+        "w": 1514,
+        "h": 1038
+      },
+      "target": {
+        "x": 1133,
+        "y": 1234,
+        "w": 299,
+        "h": 205
+      },
+      "paintOffsetY": 0
+    }
+  ]
+}

@@ -1,0 +1,761 @@
+{
+  "created": "2026-11-28",
+  "description": "Original source, exact saved master crops and actual drawOperation output at nominal gameplay sizes. Source samples for modern-only feedback are explicitly illustrative.",
+  "atlas": {
+    "path": "../../../../src/assets/images/remastered/art/operations.png",
+    "sha256": "b108253a55f5156ff38c0fe35392b01f1dd1fef11b67aae0576bdd2e2081a391"
+  },
+  "records": [
+    {
+      "name": "sphere",
+      "label": "Generator sphere",
+      "category": "projectiles",
+      "source": "Shifted 7: fixed red 8×8 sphere",
+      "sourceInk": 66,
+      "illustrative": false,
+      "nominalSize": {
+        "width": 8,
+        "height": 8
+      },
+      "displaySize": {
+        "width": 8,
+        "height": 8
+      },
+      "master": "sphere-master.png",
+      "crop": {
+        "x": 352,
+        "y": 347,
+        "w": 526,
+        "h": 531
+      },
+      "original": "source/sphere.png",
+      "comparison": "sphere-comparison.png"
+    },
+    {
+      "name": "playerRocket",
+      "label": "Player rocket",
+      "category": "projectiles",
+      "source": "Shifted 0/1: one body in opposite directions",
+      "sourceInk": 71,
+      "illustrative": false,
+      "nominalSize": {
+        "width": 8,
+        "height": 8
+      },
+      "displaySize": {
+        "width": 8,
+        "height": 8
+      },
+      "master": "playerRocket-master.png",
+      "crop": {
+        "x": 311,
+        "y": 101,
+        "w": 1105,
+        "h": 688
+      },
+      "original": "source/playerRocket.png",
+      "comparison": "playerRocket-comparison.png"
+    },
+    {
+      "name": "blaster",
+      "label": "Blaster shot",
+      "category": "projectiles",
+      "source": "Original 0xbd 8×1 bitmap",
+      "sourceInk": 70,
+      "illustrative": false,
+      "nominalSize": {
+        "width": 8,
+        "height": 1
+      },
+      "displaySize": {
+        "width": 8,
+        "height": 1
+      },
+      "master": "blaster-master.png",
+      "crop": {
+        "x": 103,
+        "y": 296,
+        "w": 1944,
+        "h": 132
+      },
+      "original": "source/blaster.png",
+      "comparison": "blaster-comparison.png"
+    },
+    {
+      "name": "enemyShot",
+      "label": "Enemy shot",
+      "category": "projectiles",
+      "source": "Original 2×2 square",
+      "sourceInk": 71,
+      "illustrative": false,
+      "nominalSize": {
+        "width": 2,
+        "height": 2
+      },
+      "displaySize": {
+        "width": 6,
+        "height": 6
+      },
+      "master": "enemyShot-master.png",
+      "crop": {
+        "x": 589,
+        "y": 339,
+        "w": 357,
+        "h": 347
+      },
+      "original": "../shot-visibility-2026-11-28/source-native.png",
+      "comparison": "enemyShot-comparison.png"
+    },
+    {
+      "name": "barrel",
+      "label": "Telescoping turret barrel",
+      "category": "mechanisms",
+      "source": "One housing; eight source recoil positions",
+      "sourceInk": 70,
+      "illustrative": false,
+      "nominalSize": {
+        "width": 16,
+        "height": 8
+      },
+      "displaySize": {
+        "width": 16,
+        "height": 8
+      },
+      "master": "barrel-master.png",
+      "crop": {
+        "x": 40,
+        "y": 143,
+        "w": 2092,
+        "h": 419
+      },
+      "original": "../barrel-profile-2026-11-28/source-guide.png",
+      "comparison": "barrel-comparison.png"
+    },
+    {
+      "name": "exhaust",
+      "label": "Shared downward exhaust",
+      "category": "mechanisms",
+      "source": "Three 8×16 torch masks",
+      "sourceInk": 67,
+      "illustrative": false,
+      "nominalSize": {
+        "width": 8,
+        "height": 16
+      },
+      "displaySize": {
+        "width": 8,
+        "height": 16
+      },
+      "master": "exhaust-master.png",
+      "crop": {
+        "x": 47,
+        "y": 0,
+        "w": 791,
+        "h": 1513
+      },
+      "original": "source/exhaust.png",
+      "comparison": "exhaust-comparison.png"
+    },
+    {
+      "name": "mineFire",
+      "label": "Spent mine fire",
+      "category": "mechanisms",
+      "source": "Two 16×8 spent-mine masks",
+      "sourceInk": 70,
+      "illustrative": false,
+      "nominalSize": {
+        "width": 16,
+        "height": 8
+      },
+      "displaySize": {
+        "width": 16,
+        "height": 8
+      },
+      "master": "mineFire-master.png",
+      "crop": {
+        "x": 50,
+        "y": 271,
+        "w": 1668,
+        "h": 356
+      },
+      "original": "source/mineFire.png",
+      "comparison": "mineFire-comparison.png"
+    },
+    {
+      "name": "arc",
+      "label": "High-voltage arc",
+      "category": "mechanisms",
+      "source": "Source pairs 28/29, 29/30, 30/31, 31/32",
+      "sourceInk": 67,
+      "illustrative": false,
+      "nominalSize": {
+        "width": 32,
+        "height": 16
+      },
+      "displaySize": {
+        "width": 32,
+        "height": 16
+      },
+      "master": "arc-master.png",
+      "crop": {
+        "x": 9,
+        "y": 92,
+        "w": 1755,
+        "h": 681
+      },
+      "original": "source/arc.png",
+      "comparison": "arc-comparison.png"
+    },
+    {
+      "name": "beam",
+      "label": "Vertical energy beam",
+      "category": "mechanisms",
+      "source": "Repeated 8×8 tile; centered 4px stripe",
+      "sourceInk": 69,
+      "illustrative": false,
+      "nominalSize": {
+        "width": 8,
+        "height": 16
+      },
+      "displaySize": {
+        "width": 8,
+        "height": 16
+      },
+      "master": "beam-master.png",
+      "crop": {
+        "x": 276,
+        "y": 0,
+        "w": 336,
+        "h": 1774
+      },
+      "original": "source/beam.png",
+      "comparison": "beam-comparison.png"
+    },
+    {
+      "name": "pump",
+      "label": "Retracting pump",
+      "category": "mechanisms",
+      "source": "Player bank 24: one moving 24×32 fixture",
+      "sourceInk": 68,
+      "illustrative": false,
+      "nominalSize": {
+        "width": 24,
+        "height": 32
+      },
+      "displaySize": {
+        "width": 24,
+        "height": 32
+      },
+      "master": "pump-master.png",
+      "crop": {
+        "x": 68,
+        "y": 14,
+        "w": 951,
+        "h": 1406
+      },
+      "original": "source/pump.png",
+      "comparison": "pump-comparison.png"
+    },
+    {
+      "name": "lamp",
+      "label": "Floor indicator tab",
+      "category": "mechanisms",
+      "source": "Fixed source glyph 74; animated ink",
+      "sourceInk": 70,
+      "illustrative": false,
+      "nominalSize": {
+        "width": 8,
+        "height": 8
+      },
+      "displaySize": {
+        "width": 8,
+        "height": 8
+      },
+      "color": 70,
+      "master": "lamp-master.png",
+      "crop": {
+        "x": 283,
+        "y": 219,
+        "w": 1208,
+        "h": 569
+      },
+      "original": "source/lamp.png",
+      "comparison": "lamp-comparison.png"
+    },
+    {
+      "name": "blastIgnite",
+      "label": "Blast ignition",
+      "category": "effects",
+      "source": "Shared original particle family; ignition interpretation",
+      "sourceInk": 70,
+      "illustrative": false,
+      "nominalSize": {
+        "width": 8,
+        "height": 8
+      },
+      "displaySize": {
+        "width": 8,
+        "height": 8
+      },
+      "master": "blastIgnite-master.png",
+      "crop": {
+        "x": 175,
+        "y": 203,
+        "w": 802,
+        "h": 770
+      },
+      "original": "source/blastIgnite.png",
+      "comparison": "blastIgnite-comparison.png"
+    },
+    {
+      "name": "blastBloom",
+      "label": "Blast bloom",
+      "category": "effects",
+      "source": "Shared original particle family; middle interpretation",
+      "sourceInk": 70,
+      "illustrative": false,
+      "nominalSize": {
+        "width": 16,
+        "height": 16
+      },
+      "displaySize": {
+        "width": 16,
+        "height": 16
+      },
+      "master": "blastBloom-master.png",
+      "crop": {
+        "x": 21,
+        "y": 37,
+        "w": 1204,
+        "h": 1137
+      },
+      "original": "source/blastBloom.png",
+      "comparison": "blastBloom-comparison.png"
+    },
+    {
+      "name": "blastRing",
+      "label": "Late blast fragments",
+      "category": "effects",
+      "source": "Shared original particle family; late interpretation",
+      "sourceInk": 70,
+      "illustrative": false,
+      "nominalSize": {
+        "width": 16,
+        "height": 16
+      },
+      "displaySize": {
+        "width": 16,
+        "height": 16
+      },
+      "master": "blastRing-master.png",
+      "crop": {
+        "x": 58,
+        "y": 46,
+        "w": 1116,
+        "h": 1104
+      },
+      "original": "source/blastRing.png",
+      "comparison": "blastRing-comparison.png"
+    },
+    {
+      "name": "teleport",
+      "label": "Teleport shimmer",
+      "category": "effects",
+      "source": "Illustrative shared particles; no dedicated source bitmap",
+      "sourceInk": 71,
+      "illustrative": true,
+      "nominalSize": {
+        "width": 20,
+        "height": 32
+      },
+      "displaySize": {
+        "width": 20,
+        "height": 32
+      },
+      "master": "teleport-master.png",
+      "crop": {
+        "x": 247,
+        "y": 46,
+        "w": 500,
+        "h": 1471
+      },
+      "original": "source/teleport.png",
+      "comparison": "teleport-comparison.png"
+    },
+    {
+      "name": "pickup",
+      "label": "Pickup feedback",
+      "category": "effects",
+      "source": "Illustrative shared particles; no dedicated source bitmap",
+      "sourceInk": 71,
+      "illustrative": true,
+      "nominalSize": {
+        "width": 24,
+        "height": 24
+      },
+      "displaySize": {
+        "width": 24,
+        "height": 24
+      },
+      "master": "pickup-master.png",
+      "crop": {
+        "x": 169,
+        "y": 131,
+        "w": 876,
+        "h": 854
+      },
+      "original": "source/pickup.png",
+      "comparison": "pickup-comparison.png"
+    },
+    {
+      "name": "smoke",
+      "label": "Rocket smoke puff",
+      "category": "effects",
+      "source": "Illustrative shared particles; no dedicated source bitmap",
+      "sourceInk": 71,
+      "illustrative": true,
+      "nominalSize": {
+        "width": 8,
+        "height": 8
+      },
+      "displaySize": {
+        "width": 8,
+        "height": 8
+      },
+      "master": "smoke-master.png",
+      "crop": {
+        "x": 160,
+        "y": 121,
+        "w": 921,
+        "h": 909
+      },
+      "original": "source/smoke.png",
+      "comparison": "smoke-comparison.png"
+    },
+    {
+      "name": "shard",
+      "label": "Falling debris material",
+      "category": "effects",
+      "source": "Source debris reuses shifted 2; runtime clips original half-cells",
+      "sourceInk": 70,
+      "illustrative": false,
+      "nominalSize": {
+        "width": 4,
+        "height": 8
+      },
+      "displaySize": {
+        "width": 4,
+        "height": 8
+      },
+      "master": "shard-master.png",
+      "crop": {
+        "x": 30,
+        "y": 178,
+        "w": 833,
+        "h": 1271
+      },
+      "original": "source/shard.png",
+      "comparison": "shard-comparison.png"
+    },
+    {
+      "name": "muzzle",
+      "label": "Muzzle flash",
+      "category": "effects",
+      "source": "Illustrative shared particles; no dedicated source bitmap",
+      "sourceInk": 70,
+      "illustrative": true,
+      "nominalSize": {
+        "width": 12,
+        "height": 8
+      },
+      "displaySize": {
+        "width": 12,
+        "height": 8
+      },
+      "master": "muzzle-master.png",
+      "crop": {
+        "x": 225,
+        "y": 115,
+        "w": 1083,
+        "h": 703
+      },
+      "original": "source/muzzle.png",
+      "comparison": "muzzle-comparison.png"
+    },
+    {
+      "name": "impact",
+      "label": "Impact spark",
+      "category": "effects",
+      "source": "Illustrative shared particles; no dedicated source bitmap",
+      "sourceInk": 70,
+      "illustrative": true,
+      "nominalSize": {
+        "width": 8,
+        "height": 8
+      },
+      "displaySize": {
+        "width": 8,
+        "height": 8
+      },
+      "master": "impact-master.png",
+      "crop": {
+        "x": 271,
+        "y": 232,
+        "w": 636,
+        "h": 647
+      },
+      "original": "source/impact.png",
+      "comparison": "impact-comparison.png"
+    },
+    {
+      "name": "mine",
+      "label": "Armed floor mine",
+      "category": "mechanisms",
+      "source": "Source block 12: two neighboring mine glyphs",
+      "sourceInk": 70,
+      "illustrative": false,
+      "nominalSize": {
+        "width": 16,
+        "height": 8
+      },
+      "displaySize": {
+        "width": 16,
+        "height": 8
+      },
+      "master": "mine-master.png",
+      "crop": {
+        "x": 78,
+        "y": 180,
+        "w": 1617,
+        "h": 541
+      },
+      "original": "source/mine.png",
+      "comparison": "mine-comparison.png"
+    },
+    {
+      "name": "lampCeiling",
+      "label": "Ceiling indicator tab",
+      "category": "mechanisms",
+      "source": "Fixed source glyph 89; animated ink",
+      "sourceInk": 70,
+      "illustrative": false,
+      "nominalSize": {
+        "width": 8,
+        "height": 8
+      },
+      "displaySize": {
+        "width": 8,
+        "height": 8
+      },
+      "color": 70,
+      "master": "lampCeiling-master.png",
+      "crop": {
+        "x": 223,
+        "y": 153,
+        "w": 1329,
+        "h": 547
+      },
+      "original": "source/lampCeiling.png",
+      "comparison": "lampCeiling-comparison.png"
+    },
+    {
+      "name": "lampPanel",
+      "label": "Narrow indicator panel",
+      "category": "mechanisms",
+      "source": "Fixed source glyph 214; animated ink",
+      "sourceInk": 70,
+      "illustrative": false,
+      "nominalSize": {
+        "width": 8,
+        "height": 8
+      },
+      "displaySize": {
+        "width": 8,
+        "height": 8
+      },
+      "color": 70,
+      "master": "lampPanel-master.png",
+      "crop": {
+        "x": 207,
+        "y": 145,
+        "w": 611,
+        "h": 1246
+      },
+      "original": "source/lampPanel.png",
+      "comparison": "lampPanel-comparison.png"
+    },
+    {
+      "name": "lampWide",
+      "label": "Wide indicator panel",
+      "category": "mechanisms",
+      "source": "Fixed source glyph 383; animated ink",
+      "sourceInk": 70,
+      "illustrative": false,
+      "nominalSize": {
+        "width": 8,
+        "height": 8
+      },
+      "displaySize": {
+        "width": 8,
+        "height": 8
+      },
+      "color": 70,
+      "master": "lampWide-master.png",
+      "crop": {
+        "x": 74,
+        "y": 73,
+        "w": 1107,
+        "h": 1107
+      },
+      "original": "source/lampWide.png",
+      "comparison": "lampWide-comparison.png"
+    }
+  ],
+  "sequences": {
+    "small": {
+      "bank": "shifted",
+      "frames": [
+        3,
+        4,
+        5,
+        3,
+        5,
+        4,
+        5,
+        5,
+        5,
+        6
+      ]
+    },
+    "large": {
+      "bank": "small",
+      "frames": [
+        5,
+        5,
+        6,
+        6,
+        7,
+        7,
+        8,
+        8,
+        9,
+        9,
+        0
+      ]
+    }
+  },
+  "captures": [
+    {
+      "file": "sphere-comparison.png",
+      "sha256": "de58fd5f975f11d1999952853b0c137b9e66b3699d99203d94829a2cecbc4587"
+    },
+    {
+      "file": "playerRocket-comparison.png",
+      "sha256": "911bce635f2be9630e5b82f6e75aec609bb9be7bdc2b68e4dd7c587450f03071"
+    },
+    {
+      "file": "blaster-comparison.png",
+      "sha256": "b776775553d68b0c4f427a2d30e29390c95993bd9d2e99d2c7a3a29bbc1f1c5a"
+    },
+    {
+      "file": "enemyShot-comparison.png",
+      "sha256": "c42ec698ca7ddb3c14d2ab1e99c065446ee2d2e53f9fe48ff9a6442cfb81daaa"
+    },
+    {
+      "file": "barrel-comparison.png",
+      "sha256": "8331553828530a5a9ae4fca2138b986cd3f7003f410f15d5bb083f857db5d49a"
+    },
+    {
+      "file": "exhaust-comparison.png",
+      "sha256": "df50a86fb7b0a1cab1a5bbce3247db5c247dca06feea3dd5d0cc852c886b773d"
+    },
+    {
+      "file": "mineFire-comparison.png",
+      "sha256": "1bc2c99f1e37c6857d9eebfd8a7288580d31325388bb6a3537bf91763dbb7e92"
+    },
+    {
+      "file": "arc-comparison.png",
+      "sha256": "bdbd5b6c79094cf335720e7f45c776e117976c7a3cef07384af9f74a37533e0f"
+    },
+    {
+      "file": "beam-comparison.png",
+      "sha256": "d5f73e6e5282f5f4d91d9abaec1a6b355e7b2658ec0df4d02059bf86d5cfcdbb"
+    },
+    {
+      "file": "pump-comparison.png",
+      "sha256": "4272aeb2490ea1925664d850f3bff9297e6a7875e3959f2e20243720ac8be1eb"
+    },
+    {
+      "file": "lamp-comparison.png",
+      "sha256": "f2816d8cb12100896f53be925097a786dd7519caec22b76ff1a9a1f1366dd6d0"
+    },
+    {
+      "file": "blastIgnite-comparison.png",
+      "sha256": "4b6cdb1decb68f6aeb3d1c169fb10292325c603bba627d0e4572e0b36eff4ba9"
+    },
+    {
+      "file": "blastBloom-comparison.png",
+      "sha256": "ce2f5d5b1ba93fbf13ed16adfd4ef833e188b268663f615925282124f569d3ec"
+    },
+    {
+      "file": "blastRing-comparison.png",
+      "sha256": "c8777ec063507aa86868d1c24cf70322bb040d578a0f3197700f08eec71e8aec"
+    },
+    {
+      "file": "teleport-comparison.png",
+      "sha256": "17b540baa7af0d872f8d3dbfee6461326f505ce5f7032e0006831d5d79bf9e6a"
+    },
+    {
+      "file": "pickup-comparison.png",
+      "sha256": "def61733eff8d9e22b99e765fd7331b350319b6f4ad946619e41b996433a3bcf"
+    },
+    {
+      "file": "smoke-comparison.png",
+      "sha256": "3bd0163af65ed5c5ebe6b6c14fe6a4a7d5201bbafcb38b412c28bbf60d1cbbb3"
+    },
+    {
+      "file": "shard-comparison.png",
+      "sha256": "19663cacd7ef866a1913d650382d6f07a4b53847b8e7ecdf80cf2632949b79a2"
+    },
+    {
+      "file": "muzzle-comparison.png",
+      "sha256": "cae302ed3c8cd1e91f4f0b8bd7ea394bfc11471a50332db9498a8f49d863372b"
+    },
+    {
+      "file": "impact-comparison.png",
+      "sha256": "b60d287c8473ae38fe2c42c7aa4cfb06dac3d8edcddbfa69a4cbdf6794f93ed0"
+    },
+    {
+      "file": "mine-comparison.png",
+      "sha256": "d9f8509058ad00872100c1803142c4e0cfccecc32a1dfb5ed65392d6f3dfe831"
+    },
+    {
+      "file": "lampCeiling-comparison.png",
+      "sha256": "e442bf891eb78dbb0be5843ef9edcb6cd475a6acb0dc72f1946311160216c924"
+    },
+    {
+      "file": "lampPanel-comparison.png",
+      "sha256": "653c669029715e3c619621281a672c704da98de36f4f276574e2ccbc5d2e1734"
+    },
+    {
+      "file": "lampWide-comparison.png",
+      "sha256": "69a070973056d233fa611f2504fa6f28591868fb7d73a8b16a1f88c58e3ec826"
+    },
+    {
+      "file": "overview-projectiles.png",
+      "sha256": "5ee39a50c1f94ddc1f0d8b42602571f2e05bfbcd4f268fd00cfb584702428b8a"
+    },
+    {
+      "file": "overview-mechanisms.png",
+      "sha256": "39c182a52e031d6b219438b58e9e1cffdc2ab4319f65c10cc227c5ec64d7fa03"
+    },
+    {
+      "file": "overview-effects.png",
+      "sha256": "2fc03fa9faa38d9ac08f33e10a906429cd06c34ce09354ccd0e2798b84ec9a27"
+    },
+    {
+      "file": "overview-phases.png",
+      "sha256": "c06b2a84c4b5b7b39f6eff9247db443cf5e339c9f56d92315dea5000d9681062"
+    }
+  ]
+}

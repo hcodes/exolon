@@ -1,0 +1,13 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "transparentBackground": true,
+  "date": "2026-11-28",
+  "screen": 35,
+  "frame": {
+    "x": 150,
+    "y": 6,
+    "w": 102,
+    "h": 50
+  },
+  "prompt": "Use case: stylized-concept. Asset type: one finished painted cosmic catastrophe cutout for Exolon Remastered screen35. Depict a POWERFUL COLLISION OF TWO PLANETS, not two separate worlds merely floating together. Genuine transparent background, full combined subject isolated with a small clear margin, wide landscape composition about2:1 width/height. A cold blue-grey rocky planet from the left physically collides obliquely with a slightly smaller copper-brown planet from the right. Both spherical bodies must remain recognizable, but their touching sides are crushed, torn and cracked open. At the contact seam: a compact intense white-gold core, molten orange fissures spreading into both crusts, a violent fan of glowing rock ejecta, several detached irregular dark fragments, and a thin broad amber shock front curving around the impact. Visible chunks of damaged crust, dark shadowed hemispheres and fine warm debris give scale. Powerful dramatic energy, crisp large readable features when reduced to102x50 game pixels, but keep the central white region small so it does not turn into a featureless white blob. The complete planets, ejecta and shockwave fit entirely in frame. Dominant blue/copper stone with localized warm amber/orange incandescence, no giant lens flare, no opaque rectangle, no star field, no third planet, no spacecraft, terrain, UI, text, watermark or labels. Preserve true transparency between and outside fragments. This is distant background art; no screen-filling flash or foreground wall."
+}

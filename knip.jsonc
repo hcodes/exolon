@@ -11,6 +11,11 @@
         "tools/build/html.mjs",
         // Documented offline command-line probes, outside package.json scripts.
         "tools/recovery/timing/{c64,cpc,sharp}.mjs",
+        "tools/graphics/space-backgrounds.mjs",
+        "tools/graphics/enemies.mjs",
+        "tools/graphics/operations.mjs",
+        "tools/graphics/objects.mjs",
+        "tools/graphics/hero-armor.mjs",
         "rolldown.config.mjs",
     ],
     "project": ["{src,tests,tools}/**/*.{ts,tsx,js,mjs}", "*.mjs"],

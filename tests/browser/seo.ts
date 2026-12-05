@@ -47,7 +47,7 @@ export async function checkSeo(browser: Browser, name: string) {
             const page = await context.newPage();
             const errors: string[] = [];
             page.on('pageerror', (error) => errors.push(error.message));
-            await page.goto(origin + '?graphics=zx-spectrum&level=8' + (legacy ? '&legacy=1' : ''));
+            await page.goto(origin + '?level=8' + (legacy ? '&legacy=1' : ''));
             await page.locator('[data-platform="retro"][aria-disabled="false"]').waitFor();
             assert.equal(await page.locator('#app[data-prerendered]').count(), 0);
             assert.equal(await page.locator('#platform-picker').count(), 1);
@@ -62,7 +62,7 @@ export async function checkSeo(browser: Browser, name: string) {
             await page.locator('#new-game:not([disabled])').waitFor({ state: 'attached' });
             assert.equal(await page.locator('#game').count(), 1);
             assert.equal(await page.locator('#settings-panel').count(), 1);
-            await page.locator('#title-screen').waitFor({ state: 'visible' });
+            await page.locator('#game[data-menu="title"]').waitFor({ state: 'visible' });
             assert.equal(await page.locator('#platform-picker').isVisible(), false);
             assert.deepEqual(errors, []);
         } finally {

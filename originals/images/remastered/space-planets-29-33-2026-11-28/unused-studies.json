@@ -1,0 +1,17 @@
+[
+  {
+    "file": "silver-impact-moon.png",
+    "assigned": false,
+    "sha256": "2aaa0ededb46e092ce3f4b4360cd36ff65117cfc8d9e9cd5f732b5c20dba9ee5"
+  },
+  {
+    "file": "rose-cloud-planet.png",
+    "assigned": false,
+    "sha256": "61f04efc952ff29e261927b290f187d6bc09679e6b99f53e971795a3e5c93d0d"
+  },
+  {
+    "file": "cyan-rift-planet.png",
+    "assigned": false,
+    "sha256": "ec0077eac67710d0daee424f129815b583d4d84ce6c69bc8d53f5691080f08c1"
+  }
+]

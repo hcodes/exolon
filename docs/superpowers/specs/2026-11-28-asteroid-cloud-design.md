@@ -1,0 +1,7 @@
+# Remastered screen 34 asteroid cloud
+
+The user requested an asteroid cloud after the mixed29–33 backgrounds. Add it to the next unpainted screen34, retaining the requested mixed cosmic direction and geometry-first composition. The saved upper sky has a clear window x88..208,y8..66 between the left chamber and right fixtures. Compose a restrained wide field of irregular rocks at different depths inside a tighter120×38 frame at x88,y18, centred in that clear window; no bright comet tails, opaque dust sheet or foreground game objects. Keep the lower playfield dark and retain existing paused-clock dust and sky crossfades.
+
+Use one transparent painted master and the existing alpha-bound uniform packing. Fill the sixth/last unused cell of the fourth JPEG page, without changing dimensions1536×1584, request count or loader contracts. Append global index36→screen34, fourth-page slot5 (x768,y1056). Preserve first three JPEGs byte-for-byte and earlier five fourth-page cells pixel-for-pixel. Archive the old fourth page and exact prompt; write a new37-source manifest without changing historical reports. No model/map/physics, dependency, runtime archive input, commit or deployment.
+
+Verify exact new cell and unassigned35 boundary, pure map geometry, readable cloud size/brightness and actual contribution at both scales, unchanged earlier pixels and prior page hashes. Run npm test/build, three-browser space scenario and legacy checks. Browser runs do not establish physical-device testing.

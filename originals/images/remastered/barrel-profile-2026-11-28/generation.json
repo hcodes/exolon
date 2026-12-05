@@ -1,0 +1,19 @@
+{
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-28",
+  "transparentBackground": true,
+  "prompt": "Use case: precise-object-edit. Redraw ONLY the separate moving barrel for the Exolon turret, using the FIRST image as the CORRECT original silhouette and the SECOND image as material/style reference only. The older second drawing is too thick and has a WRONG huge gold sleeve halfway along the shaft: remove that sleeve entirely. One LEFT-facing compact rectangular GOLD muzzle at the far left, connected to a LONG VERY THIN ribbed horizontal shaft extending right into the gun receiver. No gun body or base. In the original nominal16x8 space, muzzle body occupies x0..5/y2..5 (only3pixels thick), small upper tab nearx1..3/y0..1, main shaft x5..15/y3..4 (only1pixel thick) with tiny 1pixel lower ribs near y4..5. These are proportional layout instructions, not literal pixel blocks. Main shaft must be slender and visibly much thinner than the muzzle, with no bulges, no second muzzle and no large gold collar in its middle. One tiny unobtrusive dark coupling at the far right, no colored power box. Smooth high-resolution painted Exolon-style game sprite: saturated yellow/gold enamel muzzle and rib tips, dark recessed metal shaft, small controlled ivory highlights, subtle wear. Preserve the first image's broad low silhouette, about16 units wide and6 units occupied height including the upper tab; keep narrow empty regions genuinely transparent. Front-facing orthographic side-on view, clean readable edges, no perspective, no glow, no background, no text or extra parts, true transparent alpha. Create high-quality artwork to downsample later.",
+  "generatedPath": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-50be7199-0102-4def-8d41-5dbcdb832b05.png",
+  "references": [
+    "source-guide.png",
+    "previous-master.png"
+  ],
+  "source": "Two successive 8-byte column glyphs, first turret frame. The previous guide incorrectly used row-interleaved bytes.",
+  "target": {
+    "x": 0,
+    "y": 8,
+    "w": 128,
+    "h": 80
+  },
+  "sha256": "08817a5ff1ebd82257107ce490b9d6497c29a1bfa270627c3d3bd1d30822ee4f"
+}

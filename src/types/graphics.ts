@@ -4,6 +4,19 @@ export type Bytes = number[] | Uint8Array;
 export type Rgba = Uint8ClampedArray<ArrayBufferLike>;
 export type Point = { x: number; y: number };
 export type Rectangle = Point & { w: number; h: number };
+export interface RemasteredArtwork {
+    objects: HTMLImageElement;
+    hero: HTMLImageElement;
+    enemies: HTMLImageElement;
+    operations: HTMLImageElement;
+    title?: HTMLImageElement;
+    space?: HTMLImageElement;
+    spaceExtra?: HTMLImageElement;
+    spacePlanets?: HTMLImageElement;
+    spacePhenomena?: HTMLImageElement;
+    solarSystem?: HTMLImageElement;
+    moon?: HTMLImageElement;
+}
 export interface GraphicTile extends Point {
     bitmap: Bytes;
     color?: number;
@@ -80,6 +93,7 @@ export interface Graphics extends BaseGraphics {
     sharp?: SharpGraphics;
 }
 export interface RenderOptions {
+    arrival?: number | null;
     paused?: boolean;
     nameEntry?: boolean;
     playerName?: string | null;
@@ -151,6 +165,7 @@ export interface HeroFrame extends Point {
 }
 export interface SpriteEffect extends Point {
     type: string;
+    direction?: number;
     tick: number;
     seed: number;
     life: number;

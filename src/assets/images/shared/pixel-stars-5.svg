@@ -1,3 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="96" viewBox="0 0 640 96" shape-rendering="crispEdges">
-    <path fill="#91b4ca" d="M46 49h2v2h-2zM128 8h2v2h-2zM207 58h2v2h-2z"/>
-</svg>
+<svg height="96" shape-rendering="crispEdges" viewBox="0 0 640 96" width="640" xmlns="http://www.w3.org/2000/svg"><path d="m46 49h2v2h-2zm82-41h2v2h-2zm79 50h2v2h-2z" fill="#91b4ca"/></svg>

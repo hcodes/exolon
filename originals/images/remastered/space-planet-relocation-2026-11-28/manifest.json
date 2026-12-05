@@ -1,0 +1,748 @@
+{
+  "tool": "Saved ImageGen masters; offline Canvas alpha-contain packing",
+  "previousManifest": {
+    "file": "../space-phenomena-36-39-2026-11-28/manifest.json",
+    "sha256": "8dd88bb604d0b043e06d7df447a35e3fee47ecaecaef420e1808985250ffd472"
+  },
+  "previousPage": {
+    "file": "previous-space-planets.jpg",
+    "sha256": "b8e5208d1ff580a43510de3082a2130a9356a88520002c843d5b6368f548a4be"
+  },
+  "pages": [
+    {
+      "file": "src/assets/images/remastered/art/space.jpg",
+      "width": 1536,
+      "height": 3168,
+      "columns": 2,
+      "panelWidth": 768,
+      "panelHeight": 528,
+      "bytes": 249938,
+      "sha256": "e7e3ab62d4845208a14543d9eb444521961df6f5bf7ad68e5a0e4151e363e845"
+    },
+    {
+      "file": "src/assets/images/remastered/art/space-extra.jpg",
+      "width": 1536,
+      "height": 2640,
+      "columns": 2,
+      "panelWidth": 768,
+      "panelHeight": 528,
+      "bytes": 101572,
+      "sha256": "52d8bfa60f2eda10b7b044ae354e80d7fa0bbd35d906e393de09e616e204a792"
+    },
+    {
+      "file": "src/assets/images/remastered/art/space-planets.jpg",
+      "width": 1536,
+      "height": 2640,
+      "columns": 2,
+      "panelWidth": 768,
+      "panelHeight": 528,
+      "bytes": 135229,
+      "sha256": "bb0079c0b53abbb71833b1912bdf6131b45374e1d46480c70a49d0ea9558d491"
+    },
+    {
+      "file": "src/assets/images/remastered/art/space-phenomena.jpg",
+      "width": 1536,
+      "height": 3168,
+      "columns": 2,
+      "panelWidth": 768,
+      "panelHeight": 528,
+      "bytes": 116181,
+      "sha256": "6d3f213cac0e2e6c8fae13bd554ef2e60bf9b8704f405556e33e536a675b263a"
+    }
+  ],
+  "sources": [
+    {
+      "file": "../space-backgrounds-2026-11-28/moon.png",
+      "screen": 1,
+      "page": 0,
+      "column": 0,
+      "row": 0,
+      "fit": "stretch",
+      "alignY": "top",
+      "offsetY": 0,
+      "sha256": "cde41b53c2a3e0418c9c3e21a312448bbda120694c70b444dcd901d867ebd024"
+    },
+    {
+      "file": "../space-backgrounds-2026-11-28/gas-giant.png",
+      "screen": 10,
+      "page": 0,
+      "column": 1,
+      "row": 0,
+      "fit": "stretch",
+      "alignY": "top",
+      "offsetY": 0,
+      "sha256": "3e461f3bfe48c38b20a7e5ff8f84bb769b023643bd604c2da83d97da5fad1c19"
+    },
+    {
+      "file": "../space-backgrounds-2026-11-28/rings.png",
+      "screen": 51,
+      "page": 0,
+      "column": 0,
+      "row": 1,
+      "fit": "stretch",
+      "alignY": "top",
+      "offsetY": 0,
+      "sha256": "04c7223857c2dbc968698ff187e02faa163e05bb87f3350c69dd3f0f2c52198f"
+    },
+    {
+      "file": "../space-backgrounds-2026-11-28/ocean.png",
+      "screen": 9,
+      "page": 0,
+      "column": 1,
+      "row": 1,
+      "fit": "stretch",
+      "alignY": "top",
+      "offsetY": 0,
+      "sha256": "010b70a66287b934fa230f99518ee98df2975f97ae335557d2e3a7ae4529301e"
+    },
+    {
+      "file": "../space-backgrounds-2026-11-28/twins.png",
+      "screen": 101,
+      "page": 0,
+      "column": 0,
+      "row": 2,
+      "fit": "stretch",
+      "alignY": "top",
+      "offsetY": 0,
+      "sha256": "a48788f7bb36f1b35395e3cc4916a9a2316410a5bcc934157258e68373b6d6b4"
+    },
+    {
+      "file": "../space-backgrounds-2026-11-28/black-hole-small.png",
+      "screen": 2,
+      "page": 0,
+      "column": 1,
+      "row": 2,
+      "fit": "stretch",
+      "alignY": "top",
+      "offsetY": 0,
+      "sha256": "5fdebe2744e91acd58454a7f0a916a0e4511a1dca5151a4d44187467354adcf6"
+    },
+    {
+      "file": "../space-backgrounds-2026-11-28/milky-way.png",
+      "screen": 3,
+      "page": 0,
+      "column": 0,
+      "row": 3,
+      "fit": "stretch",
+      "alignY": "top",
+      "offsetY": 0,
+      "sha256": "98167408c819d292da663eaa380d87dff0476455a7b9642af987b5977080766e"
+    },
+    {
+      "file": "../space-backgrounds-2026-11-28/andromeda.png",
+      "screen": 4,
+      "page": 0,
+      "column": 1,
+      "row": 3,
+      "fit": "stretch",
+      "alignY": "top",
+      "offsetY": 0,
+      "sha256": "0c97f098e06561a5c80490b059c799bca3f6ac5c8d23a87a511e026b628d1139"
+    },
+    {
+      "file": "../space-backgrounds-2026-11-28/comet-positioned.png",
+      "screen": 12,
+      "page": 0,
+      "column": 0,
+      "row": 4,
+      "fit": "cover",
+      "alignY": "top",
+      "offsetY": 0,
+      "sha256": "aa5e93eafd9c7b4c2dac7e676f4ff548b7f95110ff8de00ddd957a2258555a58"
+    },
+    {
+      "file": "../space-backgrounds-2026-11-28/horsehead.png",
+      "screen": 6,
+      "page": 0,
+      "column": 1,
+      "row": 4,
+      "fit": "cover",
+      "alignY": "top",
+      "offsetY": 0,
+      "sha256": "d8ababda54c14743b3872cb568424c9cc32e0250fdf6dac766b5918fc5ee1c06"
+    },
+    {
+      "file": "../space-backgrounds-2026-11-28/eclipse-positioned.png",
+      "screen": 7,
+      "page": 0,
+      "column": 0,
+      "row": 5,
+      "fit": "cover",
+      "alignY": "top",
+      "offsetY": -24,
+      "sha256": "7bb4824c19aa4ca6d828533f5dd08d8c090a8c5afdf63b5f61df806d14f6fb33"
+    },
+    {
+      "file": "../space-expansion-2026-11-28/globular-cluster.png",
+      "screen": 5,
+      "page": 0,
+      "column": 1,
+      "row": 5,
+      "fit": "contain",
+      "alignY": "top",
+      "offsetY": 0,
+      "sha256": "f0c00ee664a913f040f945ac3596567289dd1959375fb933cf508feb72efa648"
+    },
+    {
+      "file": "../space-expansion-2026-11-28/supernova-remnant.png",
+      "screen": 8,
+      "page": 1,
+      "column": 0,
+      "row": 0,
+      "fit": "contain",
+      "alignY": "top",
+      "offsetY": 0,
+      "sha256": "de144f73b18bee5a105ef83e77208e54968f5ae875ce0c484b7c3e2e902bdf88"
+    },
+    {
+      "file": "../space-expansion-2026-11-28/binary-stars.png",
+      "screen": 11,
+      "page": 1,
+      "column": 1,
+      "row": 0,
+      "fit": "contain",
+      "alignY": "top",
+      "offsetY": 0,
+      "sha256": "1596a86e8e13d83d7de8a4f09d93591497f8267993801b5220ac34a3ca0294f1"
+    },
+    {
+      "file": "../space-expansion-2026-11-28/pulsar-brighter.png",
+      "screen": 26,
+      "page": 1,
+      "column": 0,
+      "row": 1,
+      "fit": "contain",
+      "alignY": "center",
+      "offsetY": 0,
+      "sha256": "25b699317f4f8777b0f247029a241c7e98a9bac59957c0e96b3546797300dbc0"
+    },
+    {
+      "file": "../space-expansion-2026-11-28/ice-moon.png",
+      "screen": 76,
+      "page": 1,
+      "column": 1,
+      "row": 1,
+      "fit": "contain",
+      "alignY": "top",
+      "offsetY": 0,
+      "sha256": "7d37e843751ab917060a649fd444f5f305892baee71e4d8c2aa7a6df87f3f39f"
+    },
+    {
+      "file": "../space-screens-13-17-2026-11-28/interacting-galaxies.png",
+      "screen": 13,
+      "page": 1,
+      "column": 0,
+      "row": 2,
+      "fit": "contain",
+      "alignY": "top",
+      "offsetY": 0,
+      "sha256": "103b9f8121a7791b6b67dcabff8b7052a36f462d1f8442c30657a401d767bce9"
+    },
+    {
+      "file": "../space-screens-13-17-2026-11-28/ring-nebula-positioned.png",
+      "screen": 14,
+      "page": 1,
+      "column": 1,
+      "row": 2,
+      "fit": "contain",
+      "alignY": "top",
+      "offsetY": 0,
+      "sha256": "372e2b488cfc7251dcec1d060dbc66b1128e304c2857f90472e7b6fddc933d3d"
+    },
+    {
+      "file": "../space-screens-13-17-2026-11-28/meteor-stream.png",
+      "screen": 15,
+      "page": 1,
+      "column": 0,
+      "row": 3,
+      "fit": "contain",
+      "alignY": "top",
+      "offsetY": 0,
+      "sha256": "730a660aa4e2682cd1c35eda60237a4fc104185a5165023e35d9a51601ca5aff"
+    },
+    {
+      "file": "../space-screens-13-17-2026-11-28/protoplanetary-disk.png",
+      "screen": 16,
+      "page": 1,
+      "column": 1,
+      "row": 3,
+      "fit": "contain",
+      "alignY": "top",
+      "offsetY": 0,
+      "sha256": "86825b659817ceda3da59d8648bb8928a62c29a935d77ba5dc3338960b5a12d4"
+    },
+    {
+      "file": "../space-screens-13-17-2026-11-28/red-supergiant-small.png",
+      "screen": 17,
+      "page": 1,
+      "column": 0,
+      "row": 4,
+      "fit": "contain",
+      "alignY": "top",
+      "offsetY": 0,
+      "sha256": "6fffec882021829e191e346b78dbc246e47e0aa36d73a234c789f6f3e9a250ec"
+    },
+    {
+      "file": "../space-planets-18-22-2026-11-28/cyan-ice-planet.png",
+      "screen": 18,
+      "page": 2,
+      "column": 0,
+      "row": 0,
+      "fit": "alpha-contain",
+      "alphaThreshold": 8,
+      "crop": {
+        "x": 50,
+        "y": 69,
+        "w": 1135,
+        "h": 1147
+      },
+      "frame": {
+        "x": 168,
+        "y": 14,
+        "w": 56,
+        "h": 56
+      },
+      "sha256": "1c3418c43375614160bb03ccc4d94c6ef5f6b177151207f58f6af4ca2b36db09"
+    },
+    {
+      "file": "../space-planets-18-22-2026-11-28/ochre-desert-planet.png",
+      "screen": 19,
+      "page": 2,
+      "column": 1,
+      "row": 0,
+      "fit": "alpha-contain",
+      "alphaThreshold": 8,
+      "crop": {
+        "x": 44,
+        "y": 58,
+        "w": 1156,
+        "h": 1154
+      },
+      "frame": {
+        "x": 42,
+        "y": 12,
+        "w": 60,
+        "h": 60
+      },
+      "sha256": "cd335d9e1f88082f0484711683b803cb4652495a62eebfe2a0107cb04cea2a34"
+    },
+    {
+      "file": "../space-planets-18-22-2026-11-28/violet-gas-planet.png",
+      "screen": 41,
+      "page": 2,
+      "column": 0,
+      "row": 1,
+      "fit": "alpha-contain",
+      "alphaThreshold": 8,
+      "crop": {
+        "x": 66,
+        "y": 85,
+        "w": 1107,
+        "h": 1111
+      },
+      "frame": {
+        "x": 136,
+        "y": 8,
+        "w": 88,
+        "h": 88
+      },
+      "sha256": "2250133f554f2c7effb8a38d5416beb47c7b4136ddbaa49f8cda34acae14cfd1"
+    },
+    {
+      "file": "../space-planets-18-22-2026-11-28/emerald-planet.png",
+      "screen": 46,
+      "page": 2,
+      "column": 1,
+      "row": 1,
+      "fit": "alpha-contain",
+      "alphaThreshold": 8,
+      "crop": {
+        "x": 59,
+        "y": 77,
+        "w": 1121,
+        "h": 1123
+      },
+      "frame": {
+        "x": 4,
+        "y": 8,
+        "w": 88,
+        "h": 88
+      },
+      "sha256": "49ea320c0b431c25d0f61450f4eeb55b43b585479e474c4f91e4989c6b4157e9"
+    },
+    {
+      "file": "../space-planets-18-22-2026-11-28/lava-planet.png",
+      "screen": 22,
+      "page": 2,
+      "column": 0,
+      "row": 2,
+      "fit": "alpha-contain",
+      "alphaThreshold": 8,
+      "crop": {
+        "x": 90,
+        "y": 99,
+        "w": 1059,
+        "h": 1071
+      },
+      "frame": {
+        "x": 128,
+        "y": 14,
+        "w": 56,
+        "h": 56
+      },
+      "sha256": "cc4baa1809318e2cc7f00bae3bc81808035fd3438346066f78753f602b32168d"
+    },
+    {
+      "file": "../space-planets-23-28-2026-11-28/blue-ringed-planet.png",
+      "screen": 23,
+      "page": 2,
+      "column": 1,
+      "row": 2,
+      "fit": "alpha-contain",
+      "alphaThreshold": 8,
+      "crop": {
+        "x": 21,
+        "y": 221,
+        "w": 1215,
+        "h": 802
+      },
+      "frame": {
+        "x": 146,
+        "y": 10,
+        "w": 96,
+        "h": 68
+      },
+      "sha256": "5387560d4f80e193c95755874327d02ec57325e6e19fd872f8b7863b746e04ff"
+    },
+    {
+      "file": "../space-planets-23-28-2026-11-28/night-city-planet.png",
+      "screen": 24,
+      "page": 2,
+      "column": 0,
+      "row": 3,
+      "fit": "alpha-contain",
+      "alphaThreshold": 8,
+      "crop": {
+        "x": 34,
+        "y": 43,
+        "w": 1183,
+        "h": 1168
+      },
+      "frame": {
+        "x": 28,
+        "y": 8,
+        "w": 64,
+        "h": 64
+      },
+      "sha256": "0838462a3dc8f1a3f63b632247bdeeee3b267709ae748576618da5615445c82f"
+    },
+    {
+      "file": "../space-planets-23-28-2026-11-28/pearl-cloud-planet.png",
+      "screen": 25,
+      "page": 2,
+      "column": 1,
+      "row": 3,
+      "fit": "alpha-contain",
+      "alphaThreshold": 8,
+      "crop": {
+        "x": 65,
+        "y": 82,
+        "w": 1116,
+        "h": 1124
+      },
+      "frame": {
+        "x": 166,
+        "y": 12,
+        "w": 52,
+        "h": 52
+      },
+      "sha256": "c04fcf3655427579c090e6f288ee31e50b0d2d81a870d09ceb59966311ffe452"
+    },
+    {
+      "file": "../space-planets-23-28-2026-11-28/copper-crater-planet.png",
+      "screen": 27,
+      "page": 2,
+      "column": 0,
+      "row": 4,
+      "fit": "alpha-contain",
+      "alphaThreshold": 8,
+      "crop": {
+        "x": 37,
+        "y": 39,
+        "w": 1175,
+        "h": 1183
+      },
+      "frame": {
+        "x": 146,
+        "y": 12,
+        "w": 60,
+        "h": 60
+      },
+      "sha256": "3168b2b5c947e486ef9f16ae5ffd9dc898784aa30cd94599217132aff00b4d5b"
+    },
+    {
+      "file": "../space-planets-23-28-2026-11-28/amethyst-planet.png",
+      "screen": 28,
+      "page": 2,
+      "column": 1,
+      "row": 4,
+      "fit": "alpha-contain",
+      "alphaThreshold": 8,
+      "crop": {
+        "x": 40,
+        "y": 53,
+        "w": 1155,
+        "h": 1163
+      },
+      "frame": {
+        "x": 52,
+        "y": 14,
+        "w": 56,
+        "h": 56
+      },
+      "sha256": "1508f08d2c9d00952ccb49d79158b6b702b270cd56065883595d38429054355f"
+    },
+    {
+      "file": "../space-planets-29-33-2026-11-28/amber-storm-planet.png",
+      "screen": 29,
+      "page": 3,
+      "column": 0,
+      "row": 0,
+      "fit": "alpha-contain",
+      "alphaThreshold": 8,
+      "crop": {
+        "x": 34,
+        "y": 41,
+        "w": 1171,
+        "h": 1166
+      },
+      "frame": {
+        "x": 174,
+        "y": 10,
+        "w": 60,
+        "h": 60
+      },
+      "sha256": "7a88dc8b26fa9bbbced81eba42f83337c81bbfcf941dbb59fb460addf60feebc"
+    },
+    {
+      "file": "../space-planets-29-33-2026-11-28/stellar-stream.png",
+      "screen": 30,
+      "page": 3,
+      "column": 1,
+      "row": 0,
+      "fit": "alpha-contain",
+      "alphaThreshold": 8,
+      "crop": {
+        "x": 181,
+        "y": 296,
+        "w": 1432,
+        "h": 299
+      },
+      "frame": {
+        "x": 76,
+        "y": 19,
+        "w": 42,
+        "h": 26
+      },
+      "sha256": "bb573530dcdc592b88bc6c52c8b43c779d6b564650320f04960c2701ebf4b5cf"
+    },
+    {
+      "file": "../space-planets-29-33-2026-11-28/edge-on-galaxy.png",
+      "screen": 31,
+      "page": 3,
+      "column": 0,
+      "row": 1,
+      "fit": "alpha-contain",
+      "alphaThreshold": 8,
+      "crop": {
+        "x": 71,
+        "y": 269,
+        "w": 2018,
+        "h": 196
+      },
+      "frame": {
+        "x": 82,
+        "y": 8,
+        "w": 120,
+        "h": 28
+      },
+      "sha256": "1ca630929227d59cb4b0ee2405aa035036d983c99c373578ac28e1af4d629523"
+    },
+    {
+      "file": "../space-planets-29-33-2026-11-28/spatial-rift.png",
+      "screen": 32,
+      "page": 3,
+      "column": 1,
+      "row": 1,
+      "fit": "alpha-contain",
+      "alphaThreshold": 8,
+      "crop": {
+        "x": 30,
+        "y": 105,
+        "w": 1347,
+        "h": 918
+      },
+      "frame": {
+        "x": 152,
+        "y": 8,
+        "w": 80,
+        "h": 64
+      },
+      "sha256": "0ac4eaec523b1709527cf35fba68632abadcf2a692e8ead2ba060b0acdd2d686"
+    },
+    {
+      "file": "../space-planets-29-33-2026-11-28/olive-vertical-rings.png",
+      "screen": 33,
+      "page": 3,
+      "column": 0,
+      "row": 2,
+      "fit": "alpha-contain",
+      "alphaThreshold": 8,
+      "crop": {
+        "x": 266,
+        "y": 6,
+        "w": 710,
+        "h": 1243
+      },
+      "frame": {
+        "x": 80,
+        "y": 6,
+        "w": 70,
+        "h": 78
+      },
+      "sha256": "32bc8599788a5a55d978000f7ad0c4750b441be7088e2789fee3376b70a886b1"
+    },
+    {
+      "file": "../space-asteroids-34-2026-11-28/asteroid-cloud.png",
+      "screen": 34,
+      "page": 3,
+      "column": 1,
+      "row": 2,
+      "fit": "alpha-contain",
+      "alphaThreshold": 8,
+      "crop": {
+        "x": 52,
+        "y": 216,
+        "w": 1670,
+        "h": 454
+      },
+      "frame": {
+        "x": 88,
+        "y": 18,
+        "w": 120,
+        "h": 38
+      },
+      "sha256": "ef0bbfe5025b7c548e2f09fda1c0810c0f030fed8251d5b8db9c4cb2e0b0a20f"
+    },
+    {
+      "file": "../space-collision-35-2026-11-28/planet-collision.png",
+      "screen": 35,
+      "page": 3,
+      "column": 0,
+      "row": 3,
+      "fit": "alpha-contain",
+      "alphaThreshold": 8,
+      "crop": {
+        "x": 61,
+        "y": 18,
+        "w": 1679,
+        "h": 852
+      },
+      "frame": {
+        "x": 150,
+        "y": 6,
+        "w": 102,
+        "h": 50
+      },
+      "sha256": "5892f796acb659535d6fc149e38562dc92cb29195e693cc0a8c19bffcac1420c"
+    },
+    {
+      "file": "../space-phenomena-36-39-2026-11-28/eclipse.png",
+      "screen": 36,
+      "page": 3,
+      "column": 1,
+      "row": 3,
+      "fit": "alpha-contain",
+      "alphaThreshold": 8,
+      "crop": {
+        "x": 206,
+        "y": 203,
+        "w": 825,
+        "h": 832
+      },
+      "frame": {
+        "x": 188,
+        "y": 30,
+        "w": 62,
+        "h": 62
+      },
+      "sha256": "9c3230d6a146f1e9504567aa4b2c401b0b2fa346cce30bfcd15116ca136c16e2"
+    },
+    {
+      "file": "../space-phenomena-36-39-2026-11-28/pillars.png",
+      "screen": 37,
+      "page": 3,
+      "column": 0,
+      "row": 4,
+      "fit": "alpha-contain",
+      "alphaThreshold": 8,
+      "crop": {
+        "x": 57,
+        "y": 21,
+        "w": 1415,
+        "h": 958
+      },
+      "frame": {
+        "x": 88,
+        "y": 6,
+        "w": 150,
+        "h": 94
+      },
+      "sha256": "bf223d300cee60fd4a450f5a48a0f87c1dcce3edef87eec6543d5056aa8bec8f"
+    },
+    {
+      "file": "../space-phenomena-36-39-2026-11-28/egg.png",
+      "screen": 38,
+      "page": 3,
+      "column": 1,
+      "row": 4,
+      "fit": "alpha-contain",
+      "alphaThreshold": 8,
+      "crop": {
+        "x": 127,
+        "y": 42,
+        "w": 993,
+        "h": 1179
+      },
+      "frame": {
+        "x": 28,
+        "y": 10,
+        "w": 84,
+        "h": 78
+      },
+      "sha256": "e2e9eca40788cd7acb443e675f8a0de74e45214692fca303ce432f68acc86896"
+    },
+    {
+      "file": "../space-phenomena-36-39-2026-11-28/aurora.png",
+      "screen": 39,
+      "page": 3,
+      "column": 0,
+      "row": 5,
+      "fit": "alpha-contain",
+      "alphaThreshold": 8,
+      "crop": {
+        "x": 242,
+        "y": 156,
+        "w": 773,
+        "h": 896
+      },
+      "frame": {
+        "x": 128,
+        "y": 6,
+        "w": 52,
+        "h": 52
+      },
+      "sha256": "ceb475513c5a93603d55bf8b0248b12a67a38f674889d902b4a3e851a1137289"
+    }
+  ]
+}

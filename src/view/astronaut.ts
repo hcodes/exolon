@@ -1,4 +1,5 @@
 import type { HeroPose, Point } from '../types/graphics.ts';
+import type { RemasteredArt } from './remastered-art.ts';
 type Paint = CanvasRenderingContext2D['fillStyle'];
 type HeroLeg = HeroPose['legs'][number];
 // Original Canvas artwork, proportioned after Exolon's human pressure suit.
@@ -144,20 +145,25 @@ function drawLeg(c: CanvasRenderingContext2D, leg: HeroLeg, armored: boolean) {
     drawBoot(c, a, leg.footAngle, far);
 }
 
+/** Shared with textured boots so the existing gait's ground contact stays exact. */
+export function traceAstronautBoot(c: CanvasRenderingContext2D) {
+    c.moveTo(-1.1, -1.3);
+    c.quadraticCurveTo(-0.1, -0.9, 0.85, -1.25);
+    c.lineTo(1.05, -0.3);
+    c.quadraticCurveTo(1.7, 0.3, 2.5, 0.35);
+    c.quadraticCurveTo(3.1, 0.55, 3.05, 1.35);
+    c.quadraticCurveTo(2.5, 1.8, 0.5, 1.8);
+    c.lineTo(-1.9, 1.65);
+    c.quadraticCurveTo(-2.2, 0.6, -1.55, -0.15);
+    c.closePath();
+}
+
 function drawBoot(c: CanvasRenderingContext2D, ankle: Point, angle: number, far: boolean) {
     c.save();
     c.translate(ankle.x, ankle.y);
     c.rotate(angle);
     shape(c, far ? '#6c7d7e' : '#c4ccba', () => {
-        c.moveTo(-1.1, -1.3);
-        c.quadraticCurveTo(-0.1, -0.9, 0.85, -1.25);
-        c.lineTo(1.05, -0.3);
-        c.quadraticCurveTo(1.7, 0.3, 2.5, 0.35);
-        c.quadraticCurveTo(3.1, 0.55, 3.05, 1.35);
-        c.quadraticCurveTo(2.5, 1.8, 0.5, 1.8);
-        c.lineTo(-1.9, 1.65);
-        c.quadraticCurveTo(-2.2, 0.6, -1.55, -0.15);
-        c.closePath();
+        traceAstronautBoot(c);
     });
     seam(c, '#334a52', 0.55, () => {
         c.moveTo(-1.8, 1.4);
@@ -213,7 +219,12 @@ function drawBackpack(c: CanvasRenderingContext2D, armored: boolean) {
 }
 
 // This modern exhaust is purely visual; the model decides when thrust is active.
-function drawExhaust(c: CanvasRenderingContext2D, thrust: number, timeMs: number) {
+function drawExhaust(
+    c: CanvasRenderingContext2D,
+    thrust: number,
+    timeMs: number,
+    art?: RemasteredArt,
+) {
     const amount = Math.max(0, Math.min(1, thrust));
     if (!(amount > 0)) return;
     const pulse = Math.sin(timeMs * 0.035);
@@ -225,6 +236,11 @@ function drawExhaust(c: CanvasRenderingContext2D, thrust: number, timeMs: number
     c.rotate(0.25);
     c.scale(0.75 + amount * 0.25, 0.3 + amount * 0.7);
     c.globalAlpha *= amount;
+    if (art) {
+        art.drawOperation(c, 'exhaust', { x: -1.7, y: -0.1, w: 3.4, h: length });
+        c.restore();
+        return;
+    }
     const halo = c.createRadialGradient(0, 2.8, 0.3, 0, 2.8, 4.8);
     halo.addColorStop(0, '#ffdd7c65');
     halo.addColorStop(0.45, '#ff82312b');
@@ -549,7 +565,19 @@ function drawRifle(c: CanvasRenderingContext2D, armored: boolean) {
 export function drawAstronaut(
     c: CanvasRenderingContext2D,
     pose: HeroPose,
-    { armored = false, death = false, thrust = 0, timeMs = 0 } = {},
+    {
+        armored = false,
+        death = false,
+        thrust = 0,
+        timeMs = 0,
+        art,
+    }: {
+        armored?: boolean;
+        death?: boolean;
+        thrust?: number;
+        timeMs?: number;
+        art?: RemasteredArt;
+    } = {},
 ) {
     c.save();
     c.lineCap = 'round';
@@ -559,8 +587,13 @@ export function drawAstronaut(
         c.save();
         c.translate(pose.body.x, pose.body.y);
         c.rotate(pose.body.lean);
-        drawExhaust(c, thrust, timeMs);
+        drawExhaust(c, thrust, timeMs, art);
         c.restore();
+    }
+    if (art) {
+        art.drawHero(c, pose, armored, dying);
+        c.restore();
+        return;
     }
     const legs = [...pose.legs].sort((a, b) => Number(b.far) - Number(a.far));
     legs.forEach((leg) => drawLeg(c, leg, armored));

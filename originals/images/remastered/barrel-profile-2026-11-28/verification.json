@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-28",
+  "atlasSha256": "b108253a55f5156ff38c0fe35392b01f1dd1fef11b67aae0576bdd2e2081a391",
+  "barrel": {
+    "name": "barrel",
+    "index": 4,
+    "sha256": "08817a5ff1ebd82257107ce490b9d6497c29a1bfa270627c3d3bd1d30822ee4f",
+    "width": 2172,
+    "height": 724,
+    "source": {
+      "x": 40,
+      "y": 143,
+      "w": 2092,
+      "h": 419
+    },
+    "target": {
+      "x": 0,
+      "y": 8,
+      "w": 128,
+      "h": 80
+    }
+  },
+  "other23CellsChangedRgbaChannels": 0,
+  "checks": {
+    "testCount": 647,
+    "npmTest": true,
+    "productionBuild": true,
+    "artworkBrowsers": [
+      "Chromium",
+      "Firefox",
+      "WebKit"
+    ],
+    "legacySnapshotBrowsers": [
+      "Chromium",
+      "Firefox",
+      "WebKit"
+    ],
+    "recoilSlot": "16x8, original anchors and eight recoil positions retained"
+  }
+}

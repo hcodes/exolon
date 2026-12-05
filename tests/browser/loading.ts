@@ -322,7 +322,7 @@ async function checkCancelledImport(browser: Browser, legacy: boolean, reject: b
         if (!reject) await page.waitForFunction(() => window.__loadingLateImport);
         await settle(page);
         await ready(page, 'atari-st');
-        assert.equal(new URL(page.url()).searchParams.get('game'), 'atari-st');
+        assert.equal(new URL(page.url()).searchParams.get('platform'), 'atari-st');
         assert.equal(
             await page.locator('#platform-status:visible, #platform-launch-status:visible').count(),
             0,

@@ -1,4 +1,4 @@
-import type { Palette } from '../types/graphics.ts';
+import type { Palette, Point } from '../types/graphics.ts';
 type Coordinates = readonly (readonly [number, number])[];
 type Paint = CanvasRenderingContext2D['fillStyle'];
 // Original Canvas artwork in the recovered ship's 88 x 64 coordinate space.
@@ -631,34 +631,43 @@ export function drawSpacecraft(
 
 // A separate live pass keeps the detailed hull cached while exhaust follows
 // the game's visual clock. Equal time and phase always produce the same flame.
-export function drawSpacecraftEngines(c: CanvasRenderingContext2D, timeMs: number, phase = 0) {
-    const time = timeMs * 0.001,
-        outletY = 55.55;
+export function drawSpacecraftEngines(
+    c: CanvasRenderingContext2D,
+    timeMs: number,
+    phase = 0,
+    reference: readonly Point[] | null = null,
+) {
+    const time = timeMs * 0.001;
     c.save();
     c.lineCap = 'round';
     c.lineJoin = 'round';
-    for (const [index, x] of [12.6, 75.4].entries()) {
+    const outlets = reference ?? [
+        { x: 12.6, y: 55.55 },
+        { x: 75.4, y: 55.55 },
+    ];
+    for (const [index, { x, y: outletY }] of outlets.entries()) {
+        const neon = index ? '#ff251a' : '#e900ff';
         const offset = phase + index * 2.17;
         const pulse =
             0.5 + Math.sin(time * 9.7 + offset) * 0.3 + Math.sin(time * 23.3 + offset * 1.9) * 0.2;
         const sway = Math.sin(time * 13.1 + offset) * 0.32 + Math.sin(time * 31.7 + offset) * 0.12;
-        const length = 13.8 + pulse * 2.2;
+        const length = (reference ? 10.5 : 13.8) + pulse * 2.2;
 
         // One continuous plume per nozzle, attached at its dark metal mouth.
         // The hot white root transitions into gold/orange without a second jet.
         const halo = c.createRadialGradient(x, outletY + 4, 0.5, x, outletY + 4, 7);
-        halo.addColorStop(0, '#ffb74624');
-        halo.addColorStop(1, '#ff642000');
+        halo.addColorStop(0, reference ? `${neon}35` : '#ffb74624');
+        halo.addColorStop(1, reference ? `${neon}00` : '#ff642000');
         c.fillStyle = halo;
         c.beginPath();
         c.ellipse(x, outletY + 5, 5, 8, 0, 0, Math.PI * 2);
         c.fill();
         const fire = c.createLinearGradient(x, outletY, x, outletY + length);
         fire.addColorStop(0, '#fffdf1');
-        fire.addColorStop(0.16, '#fff1a8f5');
-        fire.addColorStop(0.42, '#ffc34de8');
-        fire.addColorStop(0.72, '#ff7029bb');
-        fire.addColorStop(1, '#ff392000');
+        fire.addColorStop(0.16, reference ? '#fff1fff5' : '#fff1a8f5');
+        fire.addColorStop(0.42, reference ? `${neon}e8` : '#ffc34de8');
+        fire.addColorStop(0.72, reference ? `${neon}bb` : '#ff7029bb');
+        fire.addColorStop(1, reference ? `${neon}00` : '#ff392000');
         c.fillStyle = fire;
         c.beginPath();
         c.moveTo(x - 2.2, outletY);
@@ -692,9 +701,9 @@ export function drawSpacecraftEngines(c: CanvasRenderingContext2D, timeMs: numbe
 
         const core = c.createLinearGradient(x, outletY, x, outletY + length * 0.75);
         core.addColorStop(0, '#ffffff');
-        core.addColorStop(0.28, '#fff9d6');
-        core.addColorStop(0.7, '#ffe7a0bd');
-        core.addColorStop(1, '#ffc44400');
+        core.addColorStop(0.28, reference ? '#fff0ff' : '#fff9d6');
+        core.addColorStop(0.7, reference ? '#ffd6f4bd' : '#ffe7a0bd');
+        core.addColorStop(1, reference ? `${neon}00` : '#ffc44400');
         c.fillStyle = core;
         c.beginPath();
         c.moveTo(x - 1.2, outletY);
@@ -713,19 +722,19 @@ export function drawSpacecraftEngines(c: CanvasRenderingContext2D, timeMs: numbe
         // Combustion is visible inside the nozzle, with a warm rim reflection.
         c.save();
         c.beginPath();
-        c.ellipse(x, 55.35, 2.65, 0.65, 0, 0, Math.PI * 2);
+        c.ellipse(x, outletY - 0.2, 2.65, 0.65, 0, 0, Math.PI * 2);
         c.clip();
-        const chamber = c.createRadialGradient(x, 55.4, 0, x, 55.4, 2.8);
+        const chamber = c.createRadialGradient(x, outletY - 0.15, 0, x, outletY - 0.15, 2.8);
         chamber.addColorStop(0, '#fffdf2');
-        chamber.addColorStop(0.5, '#ffe7a3');
-        chamber.addColorStop(1, '#a64d21');
+        chamber.addColorStop(0.5, reference ? '#ffe3fc' : '#ffe7a3');
+        chamber.addColorStop(1, reference ? neon : '#a64d21');
         c.fillStyle = chamber;
-        c.fillRect(x - 2.8, 54.65, 5.6, 1.5);
+        c.fillRect(x - 2.8, outletY - 0.9, 5.6, 1.5);
         c.restore();
         c.strokeStyle = `rgba(255, 206, 128, ${0.35 + pulse * 0.25})`;
         c.lineWidth = 0.3;
         c.beginPath();
-        c.ellipse(x, 55.5, 2.9, 0.75, 0, 0.08, Math.PI - 0.08);
+        c.ellipse(x, outletY - 0.05, 2.9, 0.75, 0, 0.08, Math.PI - 0.08);
         c.stroke();
     }
     c.restore();

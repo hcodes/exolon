@@ -13,7 +13,7 @@ import {
     supportsVrGame,
 } from '../services/game-loader.ts';
 import { unlockAudioContext, disposeAudioContext } from '../services/audio-context.ts';
-import { readGameIdentity } from '../utils/game-launch.ts';
+import { readGameIdentity, readLaunchPlatform } from '../utils/game-launch.ts';
 import { readLaunchOptions } from '../utils/settings.ts';
 import { preferences } from '../services/preferences.ts';
 import { createEventScope } from '../lib/events.ts';
@@ -36,6 +36,7 @@ export function mountGame(options: MountOptions = {}) {
     let transition = 0;
     let pendingAudio: NativeSound | undefined;
     let pendingContext: AudioContext | undefined;
+    let initialPlatform = readLaunchPlatform(window.location.search);
 
     function clearLaunchStatus() {
         for (const id of ['platform-status', 'platform-launch-status']) {
@@ -54,8 +55,7 @@ export function mountGame(options: MountOptions = {}) {
         clearLaunchStatus();
         if (mode) {
             const url = new URL(window.location.href);
-            url.searchParams.delete('game');
-            url.searchParams.set('graphics', mode);
+            url.searchParams.set('platform', mode);
             window.history.replaceState(null, '', url);
         }
     }
@@ -81,6 +81,8 @@ export function mountGame(options: MountOptions = {}) {
     function showPlatforms() {
         if (destroyed) return;
         cancelPending();
+        const launchMode = initialPlatform;
+        initialPlatform = undefined;
         const identity = readGameIdentity(window.location.search);
         const preferred =
             identity === 'classic'
@@ -90,6 +92,7 @@ export function mountGame(options: MountOptions = {}) {
         render(
             <PlatformLanding
                 preferred={preferred}
+                launchMode={launchMode}
                 onChoose={choosePlatform}
                 onMount={options.onMount}
             />,
@@ -115,8 +118,7 @@ export function mountGame(options: MountOptions = {}) {
             }
             pendingContext = undefined;
             const url = new URL(window.location.href);
-            url.searchParams.delete('game');
-            url.searchParams.set('graphics', mode);
+            url.searchParams.set('platform', mode);
             window.history.replaceState(null, '', url);
             render(
                 <App
@@ -166,8 +168,7 @@ export function mountGame(options: MountOptions = {}) {
             }
             pendingContext = undefined;
             const url = new URL(window.location.href);
-            url.searchParams.set('game', 'vr');
-            url.searchParams.delete('graphics');
+            url.searchParams.set('platform', 'vr');
             window.history.replaceState(null, '', url);
             render(
                 <VrGame
@@ -204,8 +205,7 @@ export function mountGame(options: MountOptions = {}) {
             }
             pendingAudio = undefined;
             const url = new URL(window.location.href);
-            url.searchParams.set('game', game);
-            url.searchParams.delete('graphics');
+            url.searchParams.set('platform', game);
             window.history.replaceState(null, '', url);
             render(
                 <Game

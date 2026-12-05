@@ -1,11 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readGameIdentity, LAUNCH_CHOICES } from '../../src/utils/game-launch.ts';
+import {
+    readGameIdentity,
+    readLaunchPlatform,
+    LAUNCH_CHOICES,
+} from '../../src/utils/game-launch.ts';
 import { GRAPHICS_MODES } from '../../src/constants/graphics.ts';
 import { PLATFORM_CHOICES } from '../../src/constants/platforms.ts';
 
 test('Amiga is a separate game identity and never a graphics or Split mode', () => {
-    assert.equal(readGameIdentity('?game=amiga&graphics=c64&level=41'), 'amiga');
+    assert.equal(readGameIdentity('?platform=amiga&level=41'), 'amiga');
     assert.equal(readGameIdentity('?graphics=amiga'), 'classic');
     assert.equal(readGameIdentity('?game=unknown'), 'classic');
     assert.equal(readGameIdentity(''), 'classic');
@@ -28,7 +32,7 @@ test('Amiga is a separate game identity and never a graphics or Split mode', () 
 });
 
 test('Atari ST has its own game identity, banner and independent presentation', () => {
-    assert.equal(readGameIdentity('?game=atari-st&level=10'), 'atari-st');
+    assert.equal(readGameIdentity('?platform=atari-st&level=10'), 'atari-st');
     assert.equal(readGameIdentity('?graphics=atari-st'), 'classic');
     assert.equal(LAUNCH_CHOICES.find((choice) => choice.mode === 'amiga')?.name, 'Amiga 500');
     assert.equal(LAUNCH_CHOICES.find((choice) => choice.mode === 'atari-st')?.name, 'Atari ST');
@@ -43,7 +47,7 @@ test('Atari ST has its own game identity, banner and independent presentation', 
 });
 
 test('VR has a separate modern game identity and the final launch banner', () => {
-    assert.equal(readGameIdentity('?game=vr&graphics=c64&level=41'), 'vr');
+    assert.equal(readGameIdentity('?platform=vr&level=41'), 'vr');
     assert.equal(readGameIdentity('?graphics=vr'), 'classic');
     assert.deepEqual(LAUNCH_CHOICES.at(-1), {
         mode: 'vr',
@@ -74,4 +78,25 @@ test('modern and legacy registries keep VR outside legacy game generation', asyn
         'amiga',
         'atari-st',
     ]);
+});
+
+test('removed game parameters no longer choose a native game', () => {
+    assert.equal(readGameIdentity('?game=amiga'), 'classic');
+    assert.equal(readGameIdentity('?game=atari-st'), 'classic');
+    assert.equal(readGameIdentity('?game=vr'), 'classic');
+});
+
+test('direct launch requires a valid platform and normalizes its public name', () => {
+    for (const query of [
+        '',
+        '?platform=',
+        '?platform=unknown',
+        '?level=41',
+        '?game=amiga&graphics=c64',
+    ])
+        assert.equal(readLaunchPlatform(query), undefined, query);
+    assert.equal(readLaunchPlatform('?platform=%20ZX-Spectrum%20'), 'retro');
+    assert.equal(readLaunchPlatform('?platform=Remastered'), 'remastered');
+    assert.equal(readLaunchPlatform('?platform=Atari-ST'), 'atari-st');
+    assert.equal(readLaunchPlatform('?platform=c64&game=amiga&graphics=cpc'), 'c64');
 });

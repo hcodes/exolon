@@ -75,12 +75,12 @@ function observeProjectile(
     };
 }
 
-function pose(segment: ProjectileSegment, amount: number) {
+function pose(segment: ProjectileSegment, amount: number, smoothRotation: boolean) {
     const { from, to, start, end } = segment;
     if (!segment.moving)
         return { x: to.x, y: to.y, dx: end.x, dy: end.y, angle: Math.atan2(end.y, end.x) };
-    // Adjacent segments share the measured endpoint tangent, so rotation and
-    // position stay continuous when the source arc changes or gains substeps.
+    // Adjacent segments share the measured endpoint tangent, so position stays
+    // continuous when the source arc changes or gains substeps.
     const t2 = amount * amount,
         t3 = t2 * amount;
     const h00 = 2 * t3 - 3 * t2 + 1,
@@ -95,10 +95,17 @@ function pose(segment: ProjectileSegment, amount: number) {
     const y = h00 * from.y + h10 * start.y + h01 * to.y + h11 * end.y;
     const dx = d00 * from.x + d10 * start.x + d01 * to.x + d11 * end.x;
     const dy = d00 * from.y + d10 * start.y + d01 * to.y + d11 * end.y;
-    return { x, y, dx, dy, angle: Math.atan2(dy, dx) };
+    const startAngle = Math.atan2(start.y, start.x);
+    const turn = Math.atan2(start.x * end.y - start.y * end.x, start.x * end.x + start.y * end.y);
+    // The Hermite tangent can overshoot a new heading and turn back. The body
+    // instead eases through the shortest measured turn, independently of FPS.
+    const angle = smoothRotation
+        ? startAngle + turn * amount * amount * (3 - 2 * amount)
+        : Math.atan2(dy, dx);
+    return { x, y, dx, dy, angle };
 }
 
-export function createProjectileMotion() {
+export function createProjectileMotion(smoothPlayerRotation = false) {
     let snapshot: ProjectileSnapshot | undefined;
     let observed: GameState | undefined;
     let segments = new Map<string, ProjectileSegment>();
@@ -152,7 +159,11 @@ export function createProjectileMotion() {
     }
 
     function sampleItem(item: MotionProjectile, kind: string, amount: number) {
-        return pose(segments.get(identity(item, kind)!) || stationary(item), amount);
+        return pose(
+            segments.get(identity(item, kind)!) || stationary(item),
+            amount,
+            smoothPlayerRotation && kind === 'grenade',
+        );
     }
 
     return {

@@ -1,0 +1,2713 @@
+{
+  "created": "2026-11-28",
+  "description": "All 55 static block records from the historical 56-object inventory, excluding the moving pump. 35 high-resolution static families are reused with actual runtime reskins/repeats; mine 12 reuses operations artwork. Original panels contain only recovered ZX masks and original tile attributes.",
+  "atlas": {
+    "file": "../../../../src/assets/images/remastered/art/objects.png",
+    "sha256": "65e16fe5e6d0827e2f64c06f94e1ab1fed01c99bdf785d1a6cd545ae4f71cf37"
+  },
+  "records": [
+    {
+      "block": 0,
+      "family": "beamFoot",
+      "label": "beam bottom",
+      "subject": "Yellow tapered beam receiver foot with square recess",
+      "category": "structures",
+      "sourceWidth": 24,
+      "sourceHeight": 16,
+      "master": "beamFoot-master.png",
+      "masterHash": "48197c700efe42ecf6536bf28ea8938aa4e42b0e1be8df9dfbf871e3e9ef9f3a",
+      "crop": {
+        "x": 14,
+        "y": 225,
+        "w": 1509,
+        "h": 640
+      },
+      "sourceReference": "source/beamFoot-native.png",
+      "sourceBlocks": [
+        0
+      ],
+      "comparison": "block-00-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 0,
+        "screen": 36,
+        "instance": 5,
+        "fullBounds": {
+          "x": 152,
+          "y": 152,
+          "w": 24,
+          "h": 16
+        },
+        "sample": {
+          "width": 24,
+          "height": 16
+        },
+        "attributes": [
+          6,
+          70
+        ]
+      }
+    },
+    {
+      "block": 1,
+      "family": "beamEmitter",
+      "label": "beam top",
+      "subject": "Overhead emitter: green roof, yellow core, cyan downward outlet pods",
+      "category": "structures",
+      "sourceWidth": 40,
+      "sourceHeight": 24,
+      "master": "beamEmitter-master.png",
+      "masterHash": "6e8d68701d161a8581270cbef9d906429aa5078afac3891589abb1c14f1b0ac5",
+      "crop": {
+        "x": 24,
+        "y": 6,
+        "w": 1572,
+        "h": 958
+      },
+      "sourceReference": "source/beamEmitter-native.png",
+      "sourceBlocks": [
+        1
+      ],
+      "comparison": "block-01-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 1,
+        "screen": 36,
+        "instance": 4,
+        "fullBounds": {
+          "x": 144,
+          "y": 0,
+          "w": 40,
+          "h": 24
+        },
+        "sample": {
+          "width": 40,
+          "height": 24
+        },
+        "attributes": [
+          4,
+          5,
+          6,
+          68,
+          69,
+          70
+        ]
+      }
+    },
+    {
+      "block": 2,
+      "family": "ship",
+      "label": "ship",
+      "subject": "Cyan lander, white aerials, yellow side pods; exhaust separate",
+      "category": "props",
+      "sourceWidth": 88,
+      "sourceHeight": 64,
+      "master": "ship-master.png",
+      "masterHash": "2e67d9736e68f3c54a741a45da95bf7b1ff947353572ffc495071d459b60a4ed",
+      "crop": {
+        "x": 8,
+        "y": 5,
+        "w": 1455,
+        "h": 1058
+      },
+      "sourceReference": "source/ship-native.png",
+      "sourceBlocks": [
+        2
+      ],
+      "comparison": "block-02-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 2,
+        "screen": 1,
+        "instance": 2,
+        "fullBounds": {
+          "x": 0,
+          "y": 0,
+          "w": 88,
+          "h": 64
+        },
+        "sample": {
+          "width": 88,
+          "height": 64
+        },
+        "attributes": [
+          5,
+          6,
+          7,
+          66,
+          69,
+          70,
+          71
+        ]
+      }
+    },
+    {
+      "block": 3,
+      "family": "planet",
+      "label": "red planet",
+      "subject": "red planet",
+      "category": "planets",
+      "sourceWidth": 32,
+      "sourceHeight": 32,
+      "master": "planet-master.png",
+      "masterHash": "2bb4e0509f12c185441dac321cbad23e6f4ceafe8ccab357eddb71652cdf9781",
+      "crop": {
+        "x": 4,
+        "y": 5,
+        "w": 1244,
+        "h": 1246
+      },
+      "sourceReference": "source/planet-native.png",
+      "sourceBlocks": [
+        3,
+        4,
+        30,
+        35,
+        36,
+        37
+      ],
+      "comparison": "block-03-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 3,
+        "screen": 1,
+        "instance": 4,
+        "fullBounds": {
+          "x": 192,
+          "y": 8,
+          "w": 32,
+          "h": 32
+        },
+        "sample": {
+          "width": 32,
+          "height": 32
+        },
+        "attributes": [
+          2,
+          66
+        ]
+      }
+    },
+    {
+      "block": 4,
+      "family": "planet",
+      "label": "small planet",
+      "subject": "small planet",
+      "category": "planets",
+      "sourceWidth": 16,
+      "sourceHeight": 16,
+      "master": "planet-master.png",
+      "masterHash": "2bb4e0509f12c185441dac321cbad23e6f4ceafe8ccab357eddb71652cdf9781",
+      "crop": {
+        "x": 4,
+        "y": 5,
+        "w": 1244,
+        "h": 1246
+      },
+      "sourceReference": "source/planet-native.png",
+      "sourceBlocks": [
+        3,
+        4,
+        30,
+        35,
+        36,
+        37
+      ],
+      "comparison": "block-04-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 4,
+        "screen": 1,
+        "instance": 6,
+        "fullBounds": {
+          "x": 232,
+          "y": 40,
+          "w": 16,
+          "h": 16
+        },
+        "sample": {
+          "width": 16,
+          "height": 16
+        },
+        "attributes": [
+          2,
+          3,
+          66,
+          67
+        ]
+      }
+    },
+    {
+      "block": 5,
+      "family": "turret",
+      "label": "turret",
+      "subject": "Left-facing green turret, white pedestal, cyan rear cap; moving barrel separate",
+      "category": "props",
+      "sourceWidth": 48,
+      "sourceHeight": 40,
+      "master": "turret-master.png",
+      "masterHash": "f4205c70e410dda6b71afd1a461ed7cc4f73ab6ba9b44fcf478beb9a434f12d0",
+      "crop": {
+        "x": 429,
+        "y": 31,
+        "w": 919,
+        "h": 1082
+      },
+      "sourceReference": "source/turret-native.png",
+      "sourceBlocks": [
+        5
+      ],
+      "comparison": "block-05-comparison.png",
+      "notes": "Master is the fixed housing; the game column adds its separate recoil barrel.",
+      "witness": {
+        "block": 5,
+        "screen": 1,
+        "instance": 8,
+        "fullBounds": {
+          "x": 160,
+          "y": 104,
+          "w": 48,
+          "h": 40
+        },
+        "sample": {
+          "width": 48,
+          "height": 40
+        },
+        "attributes": [
+          4,
+          5,
+          7,
+          68,
+          69,
+          70,
+          71
+        ]
+      }
+    },
+    {
+      "block": 6,
+      "family": "crystalBed",
+      "label": "red ground",
+      "subject": "red ground",
+      "category": "terrain",
+      "sourceWidth": 32,
+      "sourceHeight": 24,
+      "master": "crystalBed-master.png",
+      "masterHash": "a20fca860b9922ef61249743edc2055d8dc20cb6b2a4f244b77daec38885fd49",
+      "crop": {
+        "x": 0,
+        "y": 12,
+        "w": 1448,
+        "h": 1057
+      },
+      "sourceReference": "source/crystalBed-native.png",
+      "sourceBlocks": [
+        6,
+        7,
+        10,
+        14,
+        58,
+        59,
+        60,
+        61
+      ],
+      "comparison": "block-06-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 6,
+        "screen": 74,
+        "instance": 7,
+        "fullBounds": {
+          "x": 56,
+          "y": 152,
+          "w": 32,
+          "h": 24
+        },
+        "sample": {
+          "width": 32,
+          "height": 24
+        },
+        "attributes": [
+          3,
+          66
+        ]
+      }
+    },
+    {
+      "block": 7,
+      "family": "crystalBed",
+      "label": "red ground",
+      "subject": "red ground",
+      "category": "terrain",
+      "sourceWidth": 32,
+      "sourceHeight": 24,
+      "master": "crystalBed-master.png",
+      "masterHash": "a20fca860b9922ef61249743edc2055d8dc20cb6b2a4f244b77daec38885fd49",
+      "crop": {
+        "x": 0,
+        "y": 12,
+        "w": 1448,
+        "h": 1057
+      },
+      "sourceReference": "source/crystalBed-native.png",
+      "sourceBlocks": [
+        6,
+        7,
+        10,
+        14,
+        58,
+        59,
+        60,
+        61
+      ],
+      "comparison": "block-07-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 7,
+        "screen": 74,
+        "instance": 8,
+        "fullBounds": {
+          "x": 152,
+          "y": 152,
+          "w": 32,
+          "h": 24
+        },
+        "sample": {
+          "width": 32,
+          "height": 24
+        },
+        "attributes": [
+          3,
+          66
+        ]
+      }
+    },
+    {
+      "block": 10,
+      "family": "crystalBed",
+      "label": "red ground",
+      "subject": "red ground",
+      "category": "terrain",
+      "sourceWidth": 256,
+      "sourceHeight": 24,
+      "master": "crystalBed-master.png",
+      "masterHash": "a20fca860b9922ef61249743edc2055d8dc20cb6b2a4f244b77daec38885fd49",
+      "crop": {
+        "x": 0,
+        "y": 12,
+        "w": 1448,
+        "h": 1057
+      },
+      "sourceReference": "source/crystalBed-native.png",
+      "sourceBlocks": [
+        6,
+        7,
+        10,
+        14,
+        58,
+        59,
+        60,
+        61
+      ],
+      "comparison": "block-10-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 10,
+        "screen": 1,
+        "instance": 0,
+        "fullBounds": {
+          "x": 0,
+          "y": 152,
+          "w": 256,
+          "h": 24
+        },
+        "sample": {
+          "width": 64,
+          "height": 24
+        },
+        "attributes": [
+          3,
+          66
+        ]
+      }
+    },
+    {
+      "block": 11,
+      "family": "gantry",
+      "label": "gate",
+      "subject": "gate",
+      "category": "structures",
+      "sourceWidth": 88,
+      "sourceHeight": 80,
+      "master": "gantry-master.png",
+      "masterHash": "9ae0a42a202e7b003a7ef8b1e5117e9fb6d94d59f21266fb951e8ea00adff243",
+      "crop": {
+        "x": 11,
+        "y": 54,
+        "w": 1295,
+        "h": 1112
+      },
+      "sourceReference": "source/gantry-native.png",
+      "sourceBlocks": [
+        11
+      ],
+      "comparison": "block-11-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 11,
+        "screen": 1,
+        "instance": 3,
+        "fullBounds": {
+          "x": 0,
+          "y": 64,
+          "w": 88,
+          "h": 80
+        },
+        "sample": {
+          "width": 88,
+          "height": 80
+        },
+        "attributes": [
+          4,
+          6,
+          66,
+          68,
+          70
+        ]
+      }
+    },
+    {
+      "block": 12,
+      "family": "mine",
+      "label": "mine",
+      "subject": "mine",
+      "category": "props",
+      "sourceWidth": 16,
+      "sourceHeight": 8,
+      "master": "../operations-2026-11-28/mine-master.png",
+      "masterHash": "335bd89d1b1ed744ea1c184cff2da93532b919868f7128a24192e2d04c9472a9",
+      "crop": {
+        "x": 78,
+        "y": 180,
+        "w": 1617,
+        "h": 541
+      },
+      "sourceReference": "../operations-2026-11-28/source/mine.png",
+      "sourceBlocks": [
+        12
+      ],
+      "comparison": "block-12-comparison.png",
+      "notes": "Reuses the previously generated operations mine texture.",
+      "witness": {
+        "block": 12,
+        "screen": 8,
+        "instance": 10,
+        "fullBounds": {
+          "x": 80,
+          "y": 152,
+          "w": 16,
+          "h": 8
+        },
+        "sample": {
+          "width": 16,
+          "height": 8
+        },
+        "attributes": [
+          6,
+          70
+        ]
+      }
+    },
+    {
+      "block": 13,
+      "family": "yellowRock",
+      "label": "yellow tower",
+      "subject": "Irregular natural yellow rock spire",
+      "category": "props",
+      "sourceWidth": 40,
+      "sourceHeight": 64,
+      "master": "yellowRock-master.png",
+      "masterHash": "8acfe96bde7d6d1502b5b8264af99cf8b4983177dd5e1440979f590444525fd4",
+      "crop": {
+        "x": 4,
+        "y": 4,
+        "w": 985,
+        "h": 1578
+      },
+      "sourceReference": "source/yellowRock-native.png",
+      "sourceBlocks": [
+        13
+      ],
+      "comparison": "block-13-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 13,
+        "screen": 1,
+        "instance": 7,
+        "fullBounds": {
+          "x": 216,
+          "y": 80,
+          "w": 40,
+          "h": 64
+        },
+        "sample": {
+          "width": 40,
+          "height": 64
+        },
+        "attributes": [
+          6,
+          70
+        ]
+      }
+    },
+    {
+      "block": 14,
+      "family": "crystalBed",
+      "label": "red ground",
+      "subject": "red ground",
+      "category": "terrain",
+      "sourceWidth": 256,
+      "sourceHeight": 24,
+      "master": "crystalBed-master.png",
+      "masterHash": "a20fca860b9922ef61249743edc2055d8dc20cb6b2a4f244b77daec38885fd49",
+      "crop": {
+        "x": 0,
+        "y": 12,
+        "w": 1448,
+        "h": 1057
+      },
+      "sourceReference": "source/crystalBed-native.png",
+      "sourceBlocks": [
+        6,
+        7,
+        10,
+        14,
+        58,
+        59,
+        60,
+        61
+      ],
+      "comparison": "block-14-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 14,
+        "screen": 2,
+        "instance": 0,
+        "fullBounds": {
+          "x": 0,
+          "y": 152,
+          "w": 256,
+          "h": 24
+        },
+        "sample": {
+          "width": 64,
+          "height": 24
+        },
+        "attributes": [
+          3,
+          66
+        ]
+      }
+    },
+    {
+      "block": 15,
+      "family": "radar",
+      "label": "radar tower",
+      "subject": "radar tower",
+      "category": "props",
+      "sourceWidth": 40,
+      "sourceHeight": 64,
+      "master": "radar-master.png",
+      "masterHash": "2f9494410c307c62d9ec30cb3cfb7ebb6b90797bb8b1641153a7847d42691ab9",
+      "crop": {
+        "x": 106,
+        "y": 3,
+        "w": 771,
+        "h": 1579
+      },
+      "sourceReference": "source/radar-native.png",
+      "sourceBlocks": [
+        15
+      ],
+      "comparison": "block-15-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 15,
+        "screen": 2,
+        "instance": 2,
+        "fullBounds": {
+          "x": 56,
+          "y": 80,
+          "w": 40,
+          "h": 64
+        },
+        "sample": {
+          "width": 40,
+          "height": 64
+        },
+        "attributes": [
+          7,
+          71
+        ]
+      }
+    },
+    {
+      "block": 16,
+      "family": "standingRocket",
+      "label": "rocket tower",
+      "subject": "rocket tower",
+      "category": "props",
+      "sourceWidth": 32,
+      "sourceHeight": 48,
+      "master": "standingRocket-master.png",
+      "masterHash": "3b04be0555c47dac44bb29c0d48d0444ccd472bc4ba0eb381bedaf205a8774e1",
+      "crop": {
+        "x": 179,
+        "y": 73,
+        "w": 774,
+        "h": 1400
+      },
+      "sourceReference": "source/standingRocket-native.png",
+      "sourceBlocks": [
+        16
+      ],
+      "comparison": "block-16-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 16,
+        "screen": 2,
+        "instance": 3,
+        "fullBounds": {
+          "x": 104,
+          "y": 96,
+          "w": 32,
+          "h": 48
+        },
+        "sample": {
+          "width": 32,
+          "height": 48
+        },
+        "attributes": [
+          7,
+          71
+        ]
+      }
+    },
+    {
+      "block": 17,
+      "family": "portal",
+      "label": "teleport",
+      "subject": "Cyan teleport frame, open center, four glass collar lenses",
+      "category": "structures",
+      "sourceWidth": 32,
+      "sourceHeight": 48,
+      "master": "portal-master.png",
+      "masterHash": "5aa555cfb6c4ffcbcfe070eb5b6ae8a5a0fe8d7877150e1f650bd2128107c9f0",
+      "crop": {
+        "x": 21,
+        "y": 14,
+        "w": 984,
+        "h": 1507
+      },
+      "sourceReference": "source/portal-native.png",
+      "sourceBlocks": [
+        17
+      ],
+      "comparison": "block-17-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 17,
+        "screen": 3,
+        "instance": 4,
+        "fullBounds": {
+          "x": 176,
+          "y": 40,
+          "w": 32,
+          "h": 48
+        },
+        "sample": {
+          "width": 32,
+          "height": 48
+        },
+        "attributes": [
+          5,
+          69
+        ]
+      }
+    },
+    {
+      "block": 19,
+      "family": "supply",
+      "label": "ammo box",
+      "subject": "ammo box",
+      "category": "props",
+      "sourceWidth": 16,
+      "sourceHeight": 16,
+      "master": "supply-master.png",
+      "masterHash": "6f5aabe4d64fd94bd97c5555e5832ccbefaed3098b33221ae6e0922a3a60e72e",
+      "crop": {
+        "x": 129,
+        "y": 25,
+        "w": 996,
+        "h": 1205
+      },
+      "sourceReference": "source/supply-native.png",
+      "sourceBlocks": [
+        19,
+        20
+      ],
+      "comparison": "block-19-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 19,
+        "screen": 3,
+        "instance": 8,
+        "fullBounds": {
+          "x": 224,
+          "y": 72,
+          "w": 16,
+          "h": 16
+        },
+        "sample": {
+          "width": 16,
+          "height": 16
+        },
+        "attributes": [
+          7,
+          71
+        ]
+      }
+    },
+    {
+      "block": 20,
+      "family": "supply",
+      "label": "grenade box",
+      "subject": "grenade box",
+      "category": "props",
+      "sourceWidth": 16,
+      "sourceHeight": 16,
+      "master": "supply-master.png",
+      "masterHash": "6f5aabe4d64fd94bd97c5555e5832ccbefaed3098b33221ae6e0922a3a60e72e",
+      "crop": {
+        "x": 129,
+        "y": 25,
+        "w": 996,
+        "h": 1205
+      },
+      "sourceReference": "source/supply-native.png",
+      "sourceBlocks": [
+        19,
+        20
+      ],
+      "comparison": "block-20-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 20,
+        "screen": 2,
+        "instance": 6,
+        "fullBounds": {
+          "x": 224,
+          "y": 128,
+          "w": 16,
+          "h": 16
+        },
+        "sample": {
+          "width": 16,
+          "height": 16
+        },
+        "attributes": [
+          6,
+          70
+        ]
+      }
+    },
+    {
+      "block": 21,
+      "family": "spherePod",
+      "label": "sphere pod",
+      "subject": "Cyan circular enclosure on yellow tapered pedestal; moving spheres separate",
+      "category": "structures",
+      "sourceWidth": 32,
+      "sourceHeight": 48,
+      "master": "spherePod-master.png",
+      "masterHash": "37d7461397ecd0a56da581f02b6f3e65e0c282825cd9070f3c06b65d1dc46857",
+      "crop": {
+        "x": 7,
+        "y": 6,
+        "w": 1010,
+        "h": 1524
+      },
+      "sourceReference": "source/spherePod-native.png",
+      "sourceBlocks": [
+        21
+      ],
+      "comparison": "block-21-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 21,
+        "screen": 6,
+        "instance": 4,
+        "fullBounds": {
+          "x": 184,
+          "y": 112,
+          "w": 32,
+          "h": 48
+        },
+        "sample": {
+          "width": 32,
+          "height": 48
+        },
+        "attributes": [
+          5,
+          6,
+          69,
+          70
+        ]
+      }
+    },
+    {
+      "block": 23,
+      "family": "grillePlatform",
+      "label": "green ground",
+      "subject": "Green repeating framed mesh walkway",
+      "category": "structures",
+      "sourceWidth": 256,
+      "sourceHeight": 16,
+      "master": "grillePlatform-master.png",
+      "masterHash": "eac44a3a7edd4524652d5eb3183c727e9c655e33f06fb5b265ef9a15befa0f00",
+      "crop": {
+        "x": 10,
+        "y": 113,
+        "w": 2152,
+        "h": 498
+      },
+      "sourceReference": "source/grillePlatform-native.png",
+      "sourceBlocks": [
+        23,
+        38
+      ],
+      "comparison": "block-23-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 23,
+        "screen": 29,
+        "instance": 0,
+        "fullBounds": {
+          "x": 0,
+          "y": 160,
+          "w": 256,
+          "h": 16
+        },
+        "sample": {
+          "width": 64,
+          "height": 16
+        },
+        "attributes": [
+          4,
+          68
+        ]
+      }
+    },
+    {
+      "block": 24,
+      "family": "rockColumn",
+      "label": "white column",
+      "subject": "Jagged white rock column",
+      "category": "structures",
+      "sourceWidth": 24,
+      "sourceHeight": 40,
+      "master": "rockColumn-master.png",
+      "masterHash": "0f0e63dae0831d0683ce710c5a2e5b8b3fc0f48f37402ec9306f718e3be4fd1d",
+      "crop": {
+        "x": 20,
+        "y": 23,
+        "w": 938,
+        "h": 1589
+      },
+      "sourceReference": "source/rockColumn-native.png",
+      "sourceBlocks": [
+        24,
+        27
+      ],
+      "comparison": "block-24-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 24,
+        "screen": 3,
+        "instance": 3,
+        "fullBounds": {
+          "x": 176,
+          "y": 104,
+          "w": 24,
+          "h": 40
+        },
+        "sample": {
+          "width": 24,
+          "height": 40
+        },
+        "attributes": [
+          7,
+          71
+        ]
+      }
+    },
+    {
+      "block": 25,
+      "family": "gantryColumn",
+      "label": "green column",
+      "subject": "Green ribbed lattice support with yellow cap and broad foot",
+      "category": "structures",
+      "sourceWidth": 32,
+      "sourceHeight": 56,
+      "master": "gantryColumn-master.png",
+      "masterHash": "22ff0778590909a320e939d2667740b6cab9f1523a5b9bbba194cd212e06095e",
+      "crop": {
+        "x": 24,
+        "y": 5,
+        "w": 896,
+        "h": 1647
+      },
+      "sourceReference": "source/gantryColumn-native.png",
+      "sourceBlocks": [
+        25
+      ],
+      "comparison": "block-25-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 25,
+        "screen": 11,
+        "instance": 3,
+        "fullBounds": {
+          "x": 0,
+          "y": 88,
+          "w": 32,
+          "h": 56
+        },
+        "sample": {
+          "width": 32,
+          "height": 56
+        },
+        "attributes": [
+          4,
+          6,
+          68,
+          70
+        ]
+      }
+    },
+    {
+      "block": 26,
+      "family": "doubleLauncher",
+      "label": "double barrel",
+      "subject": "Twin green/white horizontal launchers with yellow rear piping and base",
+      "category": "props",
+      "sourceWidth": 32,
+      "sourceHeight": 24,
+      "master": "doubleLauncher-master.png",
+      "masterHash": "1c5c70f4880a90b8ca2e3b9d111c1cfd1aab595cb17823d8a268dd18758a075b",
+      "crop": {
+        "x": 35,
+        "y": 7,
+        "w": 1376,
+        "h": 1053
+      },
+      "sourceReference": "source/doubleLauncher-native.png",
+      "sourceBlocks": [
+        26
+      ],
+      "comparison": "block-26-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 26,
+        "screen": 7,
+        "instance": 10,
+        "fullBounds": {
+          "x": 144,
+          "y": 136,
+          "w": 32,
+          "h": 24
+        },
+        "sample": {
+          "width": 32,
+          "height": 24
+        },
+        "attributes": [
+          4,
+          6,
+          68,
+          70,
+          71
+        ]
+      }
+    },
+    {
+      "block": 27,
+      "family": "rockColumn",
+      "label": "purple column",
+      "subject": "Jagged magenta/red rock column; same bitmap as24",
+      "category": "structures",
+      "sourceWidth": 24,
+      "sourceHeight": 40,
+      "master": "rockColumn-master.png",
+      "masterHash": "0f0e63dae0831d0683ce710c5a2e5b8b3fc0f48f37402ec9306f718e3be4fd1d",
+      "crop": {
+        "x": 20,
+        "y": 23,
+        "w": 938,
+        "h": 1589
+      },
+      "sourceReference": "source/rockColumn-native.png",
+      "sourceBlocks": [
+        24,
+        27
+      ],
+      "comparison": "block-27-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 27,
+        "screen": 13,
+        "instance": 10,
+        "fullBounds": {
+          "x": 160,
+          "y": 120,
+          "w": 24,
+          "h": 40
+        },
+        "sample": {
+          "width": 24,
+          "height": 40
+        },
+        "attributes": [
+          3,
+          66,
+          67
+        ]
+      }
+    },
+    {
+      "block": 28,
+      "family": "thrusterPod",
+      "label": "jump platform",
+      "subject": "Yellow hanging tapered thruster pod with red nozzle; flame separate",
+      "category": "structures",
+      "sourceWidth": 24,
+      "sourceHeight": 24,
+      "master": "thrusterPod-master.png",
+      "masterHash": "5384a4ef422733f64701e41c61fa831ca9a138e9e6d81962805b45bd7d9444b0",
+      "crop": {
+        "x": 35,
+        "y": 64,
+        "w": 1185,
+        "h": 1092
+      },
+      "sourceReference": "source/thrusterPod-native.png",
+      "sourceBlocks": [
+        28
+      ],
+      "comparison": "block-28-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 28,
+        "screen": 7,
+        "instance": 2,
+        "fullBounds": {
+          "x": 72,
+          "y": 80,
+          "w": 24,
+          "h": 24
+        },
+        "sample": {
+          "width": 24,
+          "height": 24
+        },
+        "attributes": [
+          6,
+          66,
+          70
+        ]
+      }
+    },
+    {
+      "block": 29,
+      "family": "suitChamber",
+      "label": "changing room",
+      "subject": "Magenta changing chamber with white rails and open sides",
+      "category": "structures",
+      "sourceWidth": 40,
+      "sourceHeight": 56,
+      "master": "suitChamber-master.png",
+      "masterHash": "43f23a29d77ce7d9c0f94c6ca16726d3610f1b2619b8f54aaf02652590e6dddb",
+      "crop": {
+        "x": 88,
+        "y": 0,
+        "w": 885,
+        "h": 1481
+      },
+      "sourceReference": "source/suitChamber-native.png",
+      "sourceBlocks": [
+        29
+      ],
+      "comparison": "block-29-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 29,
+        "screen": 10,
+        "instance": 4,
+        "fullBounds": {
+          "x": 176,
+          "y": 88,
+          "w": 40,
+          "h": 56
+        },
+        "sample": {
+          "width": 40,
+          "height": 56
+        },
+        "attributes": [
+          3,
+          67,
+          71
+        ]
+      }
+    },
+    {
+      "block": 30,
+      "family": "planet",
+      "label": "green planet",
+      "subject": "green planet",
+      "category": "planets",
+      "sourceWidth": 24,
+      "sourceHeight": 24,
+      "master": "planet-master.png",
+      "masterHash": "2bb4e0509f12c185441dac321cbad23e6f4ceafe8ccab357eddb71652cdf9781",
+      "crop": {
+        "x": 4,
+        "y": 5,
+        "w": 1244,
+        "h": 1246
+      },
+      "sourceReference": "source/planet-native.png",
+      "sourceBlocks": [
+        3,
+        4,
+        30,
+        35,
+        36,
+        37
+      ],
+      "comparison": "block-30-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 30,
+        "screen": 1,
+        "instance": 5,
+        "fullBounds": {
+          "x": 128,
+          "y": 32,
+          "w": 24,
+          "h": 24
+        },
+        "sample": {
+          "width": 24,
+          "height": 24
+        },
+        "attributes": [
+          4,
+          68
+        ]
+      }
+    },
+    {
+      "block": 31,
+      "family": "beaconHead",
+      "label": "beacon",
+      "subject": "Green orb with white radial antenna",
+      "category": "props",
+      "sourceWidth": 32,
+      "sourceHeight": 32,
+      "master": "beaconHead-master.png",
+      "masterHash": "394c0335519c8a0a9375659496eee5adc22ae4feb9ed52654c545b9d74993ee0",
+      "crop": {
+        "x": 105,
+        "y": 5,
+        "w": 1047,
+        "h": 1227
+      },
+      "sourceReference": "source/beaconHead-native.png",
+      "sourceBlocks": [
+        31
+      ],
+      "comparison": "block-31-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 31,
+        "screen": 9,
+        "instance": 7,
+        "fullBounds": {
+          "x": 160,
+          "y": 88,
+          "w": 32,
+          "h": 32
+        },
+        "sample": {
+          "width": 32,
+          "height": 32
+        },
+        "attributes": [
+          4,
+          7,
+          68,
+          71
+        ]
+      }
+    },
+    {
+      "block": 32,
+      "family": "beaconBase",
+      "label": "beacon base",
+      "subject": "Magenta tapered beacon pedestal with white cap",
+      "category": "props",
+      "sourceWidth": 32,
+      "sourceHeight": 40,
+      "master": "beaconBase-master.png",
+      "masterHash": "5b9dda5aafe313b707b1e70cebf78b44f461d5bcfc3948d651be15f6c9acfa19",
+      "crop": {
+        "x": 38,
+        "y": 6,
+        "w": 1046,
+        "h": 1392
+      },
+      "sourceReference": "source/beaconBase-native.png",
+      "sourceBlocks": [
+        32
+      ],
+      "comparison": "block-32-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 32,
+        "screen": 9,
+        "instance": 6,
+        "fullBounds": {
+          "x": 160,
+          "y": 120,
+          "w": 32,
+          "h": 40
+        },
+        "sample": {
+          "width": 32,
+          "height": 40
+        },
+        "attributes": [
+          3,
+          7,
+          67,
+          71
+        ]
+      }
+    },
+    {
+      "block": 33,
+      "family": "yellowEdging",
+      "label": "yellow ground",
+      "subject": "Yellow framed perforated walkway edging",
+      "category": "structures",
+      "sourceWidth": 256,
+      "sourceHeight": 8,
+      "master": "yellowEdging-master.png",
+      "masterHash": "19c0f9c4d3f657e40615227555106806bfbc7020e99bfad444013365e4fc9976",
+      "crop": {
+        "x": 44,
+        "y": 178,
+        "w": 2084,
+        "h": 366
+      },
+      "sourceReference": "source/yellowEdging-native.png",
+      "sourceBlocks": [
+        33,
+        55
+      ],
+      "comparison": "block-33-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 33,
+        "screen": 1,
+        "instance": 1,
+        "fullBounds": {
+          "x": 0,
+          "y": 144,
+          "w": 256,
+          "h": 8
+        },
+        "sample": {
+          "width": 64,
+          "height": 8
+        },
+        "attributes": [
+          6,
+          70
+        ]
+      }
+    },
+    {
+      "block": 34,
+      "family": "yellowColumn",
+      "label": "yellow column",
+      "subject": "Four stacked yellow square cross-braced cells",
+      "category": "structures",
+      "sourceWidth": 8,
+      "sourceHeight": 32,
+      "master": "yellowColumn-master.png",
+      "masterHash": "3a56adc9acd903fd021aa7a0b33315ebd0bd1043de5ce11ecc867f9014badcdc",
+      "crop": {
+        "x": 98,
+        "y": 54,
+        "w": 528,
+        "h": 2081
+      },
+      "sourceReference": "source/yellowColumn-native.png",
+      "sourceBlocks": [
+        34
+      ],
+      "comparison": "block-34-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 34,
+        "screen": 6,
+        "instance": 2,
+        "fullBounds": {
+          "x": 144,
+          "y": 144,
+          "w": 8,
+          "h": 32
+        },
+        "sample": {
+          "width": 8,
+          "height": 32
+        },
+        "attributes": [
+          70
+        ]
+      }
+    },
+    {
+      "block": 35,
+      "family": "planet",
+      "label": "small planet",
+      "subject": "small planet",
+      "category": "planets",
+      "sourceWidth": 16,
+      "sourceHeight": 16,
+      "master": "planet-master.png",
+      "masterHash": "2bb4e0509f12c185441dac321cbad23e6f4ceafe8ccab357eddb71652cdf9781",
+      "crop": {
+        "x": 4,
+        "y": 5,
+        "w": 1244,
+        "h": 1246
+      },
+      "sourceReference": "source/planet-native.png",
+      "sourceBlocks": [
+        3,
+        4,
+        30,
+        35,
+        36,
+        37
+      ],
+      "comparison": "block-35-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 35,
+        "screen": 6,
+        "instance": 6,
+        "fullBounds": {
+          "x": 8,
+          "y": 0,
+          "w": 16,
+          "h": 16
+        },
+        "sample": {
+          "width": 16,
+          "height": 16
+        },
+        "attributes": [
+          6,
+          70
+        ]
+      }
+    },
+    {
+      "block": 36,
+      "family": "planet",
+      "label": "small planet",
+      "subject": "small planet",
+      "category": "planets",
+      "sourceWidth": 24,
+      "sourceHeight": 24,
+      "master": "planet-master.png",
+      "masterHash": "2bb4e0509f12c185441dac321cbad23e6f4ceafe8ccab357eddb71652cdf9781",
+      "crop": {
+        "x": 4,
+        "y": 5,
+        "w": 1244,
+        "h": 1246
+      },
+      "sourceReference": "source/planet-native.png",
+      "sourceBlocks": [
+        3,
+        4,
+        30,
+        35,
+        36,
+        37
+      ],
+      "comparison": "block-36-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 36,
+        "screen": 6,
+        "instance": 7,
+        "fullBounds": {
+          "x": 200,
+          "y": 16,
+          "w": 24,
+          "h": 24
+        },
+        "sample": {
+          "width": 24,
+          "height": 24
+        },
+        "attributes": [
+          3,
+          66,
+          67
+        ]
+      }
+    },
+    {
+      "block": 37,
+      "family": "planet",
+      "label": "cyan planet",
+      "subject": "cyan planet",
+      "category": "planets",
+      "sourceWidth": 32,
+      "sourceHeight": 32,
+      "master": "planet-master.png",
+      "masterHash": "2bb4e0509f12c185441dac321cbad23e6f4ceafe8ccab357eddb71652cdf9781",
+      "crop": {
+        "x": 4,
+        "y": 5,
+        "w": 1244,
+        "h": 1246
+      },
+      "sourceReference": "source/planet-native.png",
+      "sourceBlocks": [
+        3,
+        4,
+        30,
+        35,
+        36,
+        37
+      ],
+      "comparison": "block-37-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 37,
+        "screen": 6,
+        "instance": 5,
+        "fullBounds": {
+          "x": 88,
+          "y": 24,
+          "w": 32,
+          "h": 32
+        },
+        "sample": {
+          "width": 32,
+          "height": 32
+        },
+        "attributes": [
+          5,
+          69
+        ]
+      }
+    },
+    {
+      "block": 38,
+      "family": "grillePlatform",
+      "label": "white ground",
+      "subject": "White repeating mesh walkway; same bitmap as23",
+      "category": "structures",
+      "sourceWidth": 256,
+      "sourceHeight": 16,
+      "master": "grillePlatform-master.png",
+      "masterHash": "eac44a3a7edd4524652d5eb3183c727e9c655e33f06fb5b265ef9a15befa0f00",
+      "crop": {
+        "x": 10,
+        "y": 113,
+        "w": 2152,
+        "h": 498
+      },
+      "sourceReference": "source/grillePlatform-native.png",
+      "sourceBlocks": [
+        23,
+        38
+      ],
+      "comparison": "block-38-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 38,
+        "screen": 14,
+        "instance": 0,
+        "fullBounds": {
+          "x": 0,
+          "y": 160,
+          "w": 256,
+          "h": 16
+        },
+        "sample": {
+          "width": 64,
+          "height": 16
+        },
+        "attributes": [
+          7,
+          71
+        ]
+      }
+    },
+    {
+      "block": 40,
+      "family": "oreHopper",
+      "label": "wagon",
+      "subject": "Green tapered ore hopper with red contents and white plinth",
+      "category": "props",
+      "sourceWidth": 32,
+      "sourceHeight": 40,
+      "master": "oreHopper-master.png",
+      "masterHash": "ea12aa4ddf3ddce5468f279635441a65cef5a60c9d70433ac993c779f29db36c",
+      "crop": {
+        "x": 5,
+        "y": 6,
+        "w": 1111,
+        "h": 1384
+      },
+      "sourceReference": "source/oreHopper-native.png",
+      "sourceBlocks": [
+        40
+      ],
+      "comparison": "block-40-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 40,
+        "screen": 23,
+        "instance": 3,
+        "fullBounds": {
+          "x": 64,
+          "y": 104,
+          "w": 32,
+          "h": 40
+        },
+        "sample": {
+          "width": 32,
+          "height": 40
+        },
+        "attributes": [
+          2,
+          4,
+          7,
+          66,
+          68,
+          71
+        ]
+      }
+    },
+    {
+      "block": 41,
+      "family": "crystalHill",
+      "label": "red hill",
+      "subject": "Low irregular red/magenta crystalline hill",
+      "category": "terrain",
+      "sourceWidth": 48,
+      "sourceHeight": 24,
+      "master": "crystalHill-master.png",
+      "masterHash": "b8d29721a99000bbc5d24fd92a3f4d5d93fe142769c24bb1dc091ca2f58c42a4",
+      "crop": {
+        "x": 7,
+        "y": 20,
+        "w": 1760,
+        "h": 848
+      },
+      "sourceReference": "source/crystalHill-native.png",
+      "sourceBlocks": [
+        41
+      ],
+      "comparison": "block-41-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 41,
+        "screen": 23,
+        "instance": 2,
+        "fullBounds": {
+          "x": 192,
+          "y": 136,
+          "w": 48,
+          "h": 24
+        },
+        "sample": {
+          "width": 48,
+          "height": 24
+        },
+        "attributes": [
+          3,
+          66
+        ]
+      }
+    },
+    {
+      "block": 42,
+      "family": "stageGate",
+      "label": "stage gate",
+      "subject": "Twin magenta stage pylons with green necks, yellow globes and low cyan crossbar; open middle",
+      "category": "structures",
+      "sourceWidth": 64,
+      "sourceHeight": 120,
+      "master": "stageGate-master.png",
+      "masterHash": "17e6229c0d623083c1f799dd8725defddbb3ba2d374321c45e840b0d4426142b",
+      "crop": {
+        "x": 6,
+        "y": 11,
+        "w": 904,
+        "h": 1700
+      },
+      "sourceReference": "source/stageGate-native.png",
+      "sourceBlocks": [
+        42
+      ],
+      "comparison": "block-42-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 42,
+        "screen": 25,
+        "instance": 1,
+        "fullBounds": {
+          "x": 96,
+          "y": 32,
+          "w": 64,
+          "h": 120
+        },
+        "sample": {
+          "width": 64,
+          "height": 120
+        },
+        "attributes": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          67,
+          68,
+          69,
+          70,
+          71
+        ]
+      }
+    },
+    {
+      "block": 43,
+      "family": "indicatorBracket",
+      "label": "flash",
+      "subject": "Green L-shaped bracket with square magenta indicator",
+      "category": "props",
+      "sourceWidth": 24,
+      "sourceHeight": 24,
+      "master": "indicatorBracket-master.png",
+      "masterHash": "5371034f6fc1c4dc5ff0930cb0d9005150b596758fbbcab39241d53c8718d34f",
+      "crop": {
+        "x": 41,
+        "y": 19,
+        "w": 1136,
+        "h": 1207
+      },
+      "sourceReference": "source/indicatorBracket-native.png",
+      "sourceBlocks": [
+        43
+      ],
+      "comparison": "block-43-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 43,
+        "screen": 25,
+        "instance": 5,
+        "fullBounds": {
+          "x": 64,
+          "y": 128,
+          "w": 24,
+          "h": 24
+        },
+        "sample": {
+          "width": 24,
+          "height": 24
+        },
+        "attributes": [
+          3,
+          4,
+          68
+        ]
+      }
+    },
+    {
+      "block": 44,
+      "family": "upperTurret",
+      "label": "turret top",
+      "subject": "Upper turret: yellow moving barrel, white vented housing, green sloped foot",
+      "category": "props",
+      "sourceWidth": 48,
+      "sourceHeight": 16,
+      "master": "upperTurret-master.png",
+      "masterHash": "808b901c89422aa3a19424e68ec0b04873ef86cdbd9ee3a5e8cde25d8af91381",
+      "crop": {
+        "x": 545,
+        "y": 32,
+        "w": 1473,
+        "h": 668
+      },
+      "sourceReference": "source/upperTurret-native.png",
+      "sourceBlocks": [
+        44
+      ],
+      "comparison": "block-44-comparison.png",
+      "notes": "Master is the fixed housing; the game column adds its separate recoil barrel.",
+      "witness": {
+        "block": 44,
+        "screen": 24,
+        "instance": 1,
+        "fullBounds": {
+          "x": 208,
+          "y": 120,
+          "w": 48,
+          "h": 16
+        },
+        "sample": {
+          "width": 48,
+          "height": 16
+        },
+        "attributes": [
+          4,
+          7,
+          68,
+          70,
+          71
+        ]
+      }
+    },
+    {
+      "block": 45,
+      "family": "lowerLauncher",
+      "label": "turret base",
+      "subject": "Lower launcher: yellow left nozzle, green body and yellow grilled base",
+      "category": "props",
+      "sourceWidth": 48,
+      "sourceHeight": 16,
+      "master": "lowerLauncher-master.png",
+      "masterHash": "dd2a2227da8b737cfab76b3636101de3dad88ead2db40e713deda10778ed9123",
+      "crop": {
+        "x": 27,
+        "y": 15,
+        "w": 2142,
+        "h": 679
+      },
+      "sourceReference": "source/lowerLauncher-native.png",
+      "sourceBlocks": [
+        45
+      ],
+      "comparison": "block-45-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 45,
+        "screen": 24,
+        "instance": 2,
+        "fullBounds": {
+          "x": 200,
+          "y": 136,
+          "w": 48,
+          "h": 16
+        },
+        "sample": {
+          "width": 48,
+          "height": 16
+        },
+        "attributes": [
+          4,
+          6,
+          68,
+          70
+        ]
+      }
+    },
+    {
+      "block": 46,
+      "family": "mushroom",
+      "label": "mushroom",
+      "subject": "Green mushroom-shaped prop with pitted cap, stem and flared foot",
+      "category": "props",
+      "sourceWidth": 24,
+      "sourceHeight": 32,
+      "master": "mushroom-master.png",
+      "masterHash": "6a3de3428bf04d944ecdd635e9461cbc16996d1a8c038c3e1da6cd49aabcdfff",
+      "crop": {
+        "x": 5,
+        "y": 4,
+        "w": 1076,
+        "h": 1439
+      },
+      "sourceReference": "source/mushroom-native.png",
+      "sourceBlocks": [
+        46
+      ],
+      "comparison": "block-46-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 46,
+        "screen": 26,
+        "instance": 9,
+        "fullBounds": {
+          "x": 88,
+          "y": 120,
+          "w": 24,
+          "h": 32
+        },
+        "sample": {
+          "width": 24,
+          "height": 32
+        },
+        "attributes": [
+          4,
+          68
+        ]
+      }
+    },
+    {
+      "block": 47,
+      "family": "barrel",
+      "label": "yellow barrel",
+      "subject": "Yellow rectangular ribbed/slotted canister",
+      "category": "structures",
+      "sourceWidth": 24,
+      "sourceHeight": 32,
+      "master": "barrel-master.png",
+      "masterHash": "cabcca1a7c9e2577b0843bec98ccb257ecf4c104abb24da7308c1e4df439611a",
+      "crop": {
+        "x": 31,
+        "y": 25,
+        "w": 1025,
+        "h": 1405
+      },
+      "sourceReference": "source/barrel-native.png",
+      "sourceBlocks": [
+        47,
+        50
+      ],
+      "comparison": "block-47-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 47,
+        "screen": 30,
+        "instance": 9,
+        "fullBounds": {
+          "x": 48,
+          "y": 16,
+          "w": 24,
+          "h": 32
+        },
+        "sample": {
+          "width": 24,
+          "height": 32
+        },
+        "attributes": [
+          6,
+          70
+        ]
+      }
+    },
+    {
+      "block": 48,
+      "family": "diagonalRail",
+      "label": "diagonal left",
+      "subject": "White diagonal rail rising right",
+      "category": "structures",
+      "sourceWidth": 24,
+      "sourceHeight": 24,
+      "master": "diagonalRail-master.png",
+      "masterHash": "5ba01ffa9dd13d60669db88acbd0394104c865760b09a8ea3bbc744ca632c75c",
+      "crop": {
+        "x": 10,
+        "y": 11,
+        "w": 1234,
+        "h": 1233
+      },
+      "sourceReference": "source/diagonalRail-native.png",
+      "sourceBlocks": [
+        48,
+        49
+      ],
+      "comparison": "block-48-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 48,
+        "screen": 26,
+        "instance": 4,
+        "fullBounds": {
+          "x": 64,
+          "y": 24,
+          "w": 24,
+          "h": 24
+        },
+        "sample": {
+          "width": 24,
+          "height": 24
+        },
+        "attributes": [
+          7,
+          71
+        ]
+      }
+    },
+    {
+      "block": 49,
+      "family": "diagonalRail",
+      "label": "diagonal right",
+      "subject": "White diagonal rail falling right; not exact mirrored checker pattern",
+      "category": "structures",
+      "sourceWidth": 24,
+      "sourceHeight": 24,
+      "master": "diagonalRail-master.png",
+      "masterHash": "5ba01ffa9dd13d60669db88acbd0394104c865760b09a8ea3bbc744ca632c75c",
+      "crop": {
+        "x": 10,
+        "y": 11,
+        "w": 1234,
+        "h": 1233
+      },
+      "sourceReference": "source/diagonalRail-native.png",
+      "sourceBlocks": [
+        48,
+        49
+      ],
+      "comparison": "block-49-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 49,
+        "screen": 26,
+        "instance": 3,
+        "fullBounds": {
+          "x": 16,
+          "y": 24,
+          "w": 24,
+          "h": 24
+        },
+        "sample": {
+          "width": 24,
+          "height": 24
+        },
+        "attributes": [
+          7,
+          71
+        ]
+      }
+    },
+    {
+      "block": 50,
+      "family": "barrel",
+      "label": "four barrels",
+      "subject": "Four stacked copies of yellow canister47",
+      "category": "structures",
+      "sourceWidth": 24,
+      "sourceHeight": 128,
+      "master": "barrel-master.png",
+      "masterHash": "cabcca1a7c9e2577b0843bec98ccb257ecf4c104abb24da7308c1e4df439611a",
+      "crop": {
+        "x": 31,
+        "y": 25,
+        "w": 1025,
+        "h": 1405
+      },
+      "sourceReference": "source/barrel-native.png",
+      "sourceBlocks": [
+        47,
+        50
+      ],
+      "comparison": "block-50-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 50,
+        "screen": 26,
+        "instance": 7,
+        "fullBounds": {
+          "x": 40,
+          "y": 24,
+          "w": 24,
+          "h": 128
+        },
+        "sample": {
+          "width": 24,
+          "height": 128
+        },
+        "attributes": [
+          6,
+          70
+        ]
+      }
+    },
+    {
+      "block": 51,
+      "family": "voltageTerminals",
+      "label": "high voltage",
+      "subject": "Two yellow boxes, white necks and cyan round terminals; electrical arc separate",
+      "category": "structures",
+      "sourceWidth": 64,
+      "sourceHeight": 48,
+      "master": "voltageTerminals-master.png",
+      "masterHash": "8f9770b6ca95bf1f22ed58e6eff813f61e1d43158d7b00b781b9cbbe1e35c30a",
+      "crop": {
+        "x": 2,
+        "y": 9,
+        "w": 1440,
+        "h": 1050
+      },
+      "sourceReference": "source/voltageTerminals-native.png",
+      "sourceBlocks": [
+        51
+      ],
+      "comparison": "block-51-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 51,
+        "screen": 26,
+        "instance": 11,
+        "fullBounds": {
+          "x": 88,
+          "y": 24,
+          "w": 64,
+          "h": 48
+        },
+        "sample": {
+          "width": 64,
+          "height": 48
+        },
+        "attributes": [
+          5,
+          6,
+          69,
+          70,
+          71
+        ]
+      }
+    },
+    {
+      "block": 52,
+      "family": "circuitPlatform",
+      "label": "yellow ground",
+      "subject": "Yellow circuit-pattern repeating metal panels",
+      "category": "structures",
+      "sourceWidth": 256,
+      "sourceHeight": 16,
+      "master": "circuitPlatform-master.png",
+      "masterHash": "e9c956dbd126e00385ff7a00a0a961d86be1d7882c0a2872790ed5936cf9f0d3",
+      "crop": {
+        "x": 13,
+        "y": 99,
+        "w": 2149,
+        "h": 528
+      },
+      "sourceReference": "source/circuitPlatform-native.png",
+      "sourceBlocks": [
+        52,
+        54
+      ],
+      "comparison": "block-52-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 52,
+        "screen": 54,
+        "instance": 0,
+        "fullBounds": {
+          "x": 0,
+          "y": 160,
+          "w": 256,
+          "h": 16
+        },
+        "sample": {
+          "width": 64,
+          "height": 16
+        },
+        "attributes": [
+          6,
+          70
+        ]
+      }
+    },
+    {
+      "block": 53,
+      "family": "openColumn",
+      "label": "transparent column",
+      "subject": "Cyan open rectangular frame with white interior panel",
+      "category": "structures",
+      "sourceWidth": 24,
+      "sourceHeight": 40,
+      "master": "openColumn-master.png",
+      "masterHash": "973dd7bcef11fad2e713fb54a1c93fe681f11336c81b30233f7fb6ce5419b8ad",
+      "crop": {
+        "x": 33,
+        "y": 25,
+        "w": 905,
+        "h": 1580
+      },
+      "sourceReference": "source/openColumn-native.png",
+      "sourceBlocks": [
+        53
+      ],
+      "comparison": "block-53-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 53,
+        "screen": 53,
+        "instance": 5,
+        "fullBounds": {
+          "x": 88,
+          "y": 120,
+          "w": 24,
+          "h": 40
+        },
+        "sample": {
+          "width": 24,
+          "height": 40
+        },
+        "attributes": [
+          5,
+          7,
+          69
+        ]
+      }
+    },
+    {
+      "block": 54,
+      "family": "circuitPlatform",
+      "label": "green ground",
+      "subject": "Green circuit-pattern repeating metal panels; same bitmap as52",
+      "category": "structures",
+      "sourceWidth": 256,
+      "sourceHeight": 16,
+      "master": "circuitPlatform-master.png",
+      "masterHash": "e9c956dbd126e00385ff7a00a0a961d86be1d7882c0a2872790ed5936cf9f0d3",
+      "crop": {
+        "x": 13,
+        "y": 99,
+        "w": 2149,
+        "h": 528
+      },
+      "sourceReference": "source/circuitPlatform-native.png",
+      "sourceBlocks": [
+        52,
+        54
+      ],
+      "comparison": "block-54-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 54,
+        "screen": 67,
+        "instance": 0,
+        "fullBounds": {
+          "x": 0,
+          "y": 160,
+          "w": 256,
+          "h": 16
+        },
+        "sample": {
+          "width": 64,
+          "height": 16
+        },
+        "attributes": [
+          4,
+          68
+        ]
+      }
+    },
+    {
+      "block": 55,
+      "family": "yellowEdging",
+      "label": "yellow brick",
+      "subject": "Short yellow edging: repeating32px segment of33",
+      "category": "structures",
+      "sourceWidth": 32,
+      "sourceHeight": 8,
+      "master": "yellowEdging-master.png",
+      "masterHash": "19c0f9c4d3f657e40615227555106806bfbc7020e99bfad444013365e4fc9976",
+      "crop": {
+        "x": 44,
+        "y": 178,
+        "w": 2084,
+        "h": 366
+      },
+      "sourceReference": "source/yellowEdging-native.png",
+      "sourceBlocks": [
+        33,
+        55
+      ],
+      "comparison": "block-55-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 55,
+        "screen": 70,
+        "instance": 1,
+        "fullBounds": {
+          "x": 0,
+          "y": 144,
+          "w": 32,
+          "h": 8
+        },
+        "sample": {
+          "width": 32,
+          "height": 8
+        },
+        "attributes": [
+          6,
+          70
+        ]
+      }
+    },
+    {
+      "block": 58,
+      "family": "crystalBed",
+      "label": "green ground",
+      "subject": "green ground",
+      "category": "terrain",
+      "sourceWidth": 32,
+      "sourceHeight": 24,
+      "master": "crystalBed-master.png",
+      "masterHash": "a20fca860b9922ef61249743edc2055d8dc20cb6b2a4f244b77daec38885fd49",
+      "crop": {
+        "x": 0,
+        "y": 12,
+        "w": 1448,
+        "h": 1057
+      },
+      "sourceReference": "source/crystalBed-native.png",
+      "sourceBlocks": [
+        6,
+        7,
+        10,
+        14,
+        58,
+        59,
+        60,
+        61
+      ],
+      "comparison": "block-58-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 58,
+        "screen": 77,
+        "instance": 8,
+        "fullBounds": {
+          "x": 216,
+          "y": 152,
+          "w": 32,
+          "h": 24
+        },
+        "sample": {
+          "width": 32,
+          "height": 24
+        },
+        "attributes": [
+          68,
+          69
+        ]
+      }
+    },
+    {
+      "block": 59,
+      "family": "crystalBed",
+      "label": "green ground",
+      "subject": "green ground",
+      "category": "terrain",
+      "sourceWidth": 32,
+      "sourceHeight": 24,
+      "master": "crystalBed-master.png",
+      "masterHash": "a20fca860b9922ef61249743edc2055d8dc20cb6b2a4f244b77daec38885fd49",
+      "crop": {
+        "x": 0,
+        "y": 12,
+        "w": 1448,
+        "h": 1057
+      },
+      "sourceReference": "source/crystalBed-native.png",
+      "sourceBlocks": [
+        6,
+        7,
+        10,
+        14,
+        58,
+        59,
+        60,
+        61
+      ],
+      "comparison": "block-59-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 59,
+        "screen": 77,
+        "instance": 7,
+        "fullBounds": {
+          "x": 104,
+          "y": 152,
+          "w": 32,
+          "h": 24
+        },
+        "sample": {
+          "width": 32,
+          "height": 24
+        },
+        "attributes": [
+          68,
+          69
+        ]
+      }
+    },
+    {
+      "block": 60,
+      "family": "crystalBed",
+      "label": "green ground",
+      "subject": "green ground",
+      "category": "terrain",
+      "sourceWidth": 256,
+      "sourceHeight": 24,
+      "master": "crystalBed-master.png",
+      "masterHash": "a20fca860b9922ef61249743edc2055d8dc20cb6b2a4f244b77daec38885fd49",
+      "crop": {
+        "x": 0,
+        "y": 12,
+        "w": 1448,
+        "h": 1057
+      },
+      "sourceReference": "source/crystalBed-native.png",
+      "sourceBlocks": [
+        6,
+        7,
+        10,
+        14,
+        58,
+        59,
+        60,
+        61
+      ],
+      "comparison": "block-60-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 60,
+        "screen": 87,
+        "instance": 0,
+        "fullBounds": {
+          "x": 0,
+          "y": 152,
+          "w": 256,
+          "h": 24
+        },
+        "sample": {
+          "width": 64,
+          "height": 24
+        },
+        "attributes": [
+          68,
+          69
+        ]
+      }
+    },
+    {
+      "block": 61,
+      "family": "crystalBed",
+      "label": "green ground",
+      "subject": "green ground",
+      "category": "terrain",
+      "sourceWidth": 256,
+      "sourceHeight": 24,
+      "master": "crystalBed-master.png",
+      "masterHash": "a20fca860b9922ef61249743edc2055d8dc20cb6b2a4f244b77daec38885fd49",
+      "crop": {
+        "x": 0,
+        "y": 12,
+        "w": 1448,
+        "h": 1057
+      },
+      "sourceReference": "source/crystalBed-native.png",
+      "sourceBlocks": [
+        6,
+        7,
+        10,
+        14,
+        58,
+        59,
+        60,
+        61
+      ],
+      "comparison": "block-61-comparison.png",
+      "notes": "One shared family master; source variants use the actual runtime palette and repeat rules.",
+      "witness": {
+        "block": 61,
+        "screen": 78,
+        "instance": 0,
+        "fullBounds": {
+          "x": 0,
+          "y": 152,
+          "w": 256,
+          "h": 24
+        },
+        "sample": {
+          "width": 64,
+          "height": 24
+        },
+        "attributes": [
+          68,
+          69
+        ]
+      }
+    }
+  ],
+  "captures": [
+    {
+      "file": "block-00-comparison.png",
+      "sha256": "49ba0ced92b4e7a95440f343c9f1d820b2d9faf5c91606fc5da7abf098d68f8e"
+    },
+    {
+      "file": "block-01-comparison.png",
+      "sha256": "c46996bb32409ddfcf4094e35525b10070e1804019fa8c57525b89c05fcc9281"
+    },
+    {
+      "file": "block-02-comparison.png",
+      "sha256": "8af0a02e389ec0ffbb8c2f5ba777585677941b3cff32498b1ed83a87a3ccbf03"
+    },
+    {
+      "file": "block-03-comparison.png",
+      "sha256": "ad655c8d613a19fdb96f15e202339538dd17bf9cb98b285a1f711c63eb03dd35"
+    },
+    {
+      "file": "block-04-comparison.png",
+      "sha256": "ccda69348bfa82e223cd91dcf1568aae073bec4616357539df40abcc81eb8a2c"
+    },
+    {
+      "file": "block-05-comparison.png",
+      "sha256": "673f2cd9340e022cde4ee5a3af5fdd08eb125e1b6a83d5f0067d6cd51756ed45"
+    },
+    {
+      "file": "block-06-comparison.png",
+      "sha256": "ab7f5683447af442d8919e8177cb80ff90d1c2218d3fff5115b860bbae08b533"
+    },
+    {
+      "file": "block-07-comparison.png",
+      "sha256": "b306ac6130b15af7c4c03c66914bcad54f75c39725d3e57f5cc360a2616e0b8a"
+    },
+    {
+      "file": "block-10-comparison.png",
+      "sha256": "bb8df9043d6d8654ab1fbc61c31b2ea9f93194ba3d3e94fb80d068e0d62070d5"
+    },
+    {
+      "file": "block-11-comparison.png",
+      "sha256": "c33b2a926ba3a3f30f75fbec009d74247c7dec48fb82ec3e937b73b31b111062"
+    },
+    {
+      "file": "block-12-comparison.png",
+      "sha256": "2eafeb125cee8b45cd0633d765731977b29d1f6cf7f779baa8ea013c98a390f4"
+    },
+    {
+      "file": "block-13-comparison.png",
+      "sha256": "9b79d1d11ed53b35ca2bc3071bfb4009aae7b5fd805dab1ae774f3a0d79f691b"
+    },
+    {
+      "file": "block-14-comparison.png",
+      "sha256": "4645c821673731067bc77dfb14956582a907704420088848c876a741a565ea24"
+    },
+    {
+      "file": "block-15-comparison.png",
+      "sha256": "2acd443ea4867b5b848b1ceb8fa8dd5807d8a3bd43700f17a971402d86e2c28f"
+    },
+    {
+      "file": "block-16-comparison.png",
+      "sha256": "3197f0c978cf026991a91e291381cd03b683da1677912de79dfeecf22567ef88"
+    },
+    {
+      "file": "block-17-comparison.png",
+      "sha256": "a4e3ef3f40362aa810a2c4ca6ca2768194d7819f7fd6294ee20616e37607e3cb"
+    },
+    {
+      "file": "block-19-comparison.png",
+      "sha256": "a46232d79b179f59fa1bc81d13f9407342319005630cdc864068b224596d4356"
+    },
+    {
+      "file": "block-20-comparison.png",
+      "sha256": "2d17f6b1d3ce94aab7a939f22bf42c8387b722f31c6adfc20199735862797442"
+    },
+    {
+      "file": "block-21-comparison.png",
+      "sha256": "de3cbb5b144ba0949e361e48dac35ec953a24eb97b0a4405b1076900f9e2be8e"
+    },
+    {
+      "file": "block-23-comparison.png",
+      "sha256": "e285ba6b3e5c2a1a27c8173620d6297d391364309a4212b598affa653d6f3e3b"
+    },
+    {
+      "file": "block-24-comparison.png",
+      "sha256": "4a19d570d91605758d5ccd41bc9a5fa2890d3e2696843f6b52867af3d9f5a824"
+    },
+    {
+      "file": "block-25-comparison.png",
+      "sha256": "81709f05bf1627c0a618d9764f1d678fbb8559dd99bac0e5bf697953b537ee78"
+    },
+    {
+      "file": "block-26-comparison.png",
+      "sha256": "4d202e61bd3752a87daf88ad5920c49566deb6920ff2766be2a81ed934715034"
+    },
+    {
+      "file": "block-27-comparison.png",
+      "sha256": "5079552767a946666148b5c1c5b777bec2b8e22a970717a0e5a505693fb1d727"
+    },
+    {
+      "file": "block-28-comparison.png",
+      "sha256": "ee46b42353c618d07540380518e891998ba0c09561488cc9d909fd284fddc636"
+    },
+    {
+      "file": "block-29-comparison.png",
+      "sha256": "7e7e8667d2ec1347640dd3b9d88b28c7212ba4a3a6efc1e82a9bac750edcc1b9"
+    },
+    {
+      "file": "block-30-comparison.png",
+      "sha256": "50c0ec67ec059bd9df04762066cfa859395cf2adde892e5b115cfede9c8c0dba"
+    },
+    {
+      "file": "block-31-comparison.png",
+      "sha256": "3f0d05011648139f7fb5f3f85526ab1c9f3965d0d1069e9fd14bed4a562e6aea"
+    },
+    {
+      "file": "block-32-comparison.png",
+      "sha256": "d82d491bb8828a7f310d87ca8c4e3e003a542ebf94542f5d9e6383c6f6f6b535"
+    },
+    {
+      "file": "block-33-comparison.png",
+      "sha256": "806d223a65a426193cad48fe662c5aa16081b9934996a8dad0516ecab74267ed"
+    },
+    {
+      "file": "block-34-comparison.png",
+      "sha256": "16542918629c6d18369d9011637d28de68434d125897152fafd78f9e3bd1fc5f"
+    },
+    {
+      "file": "block-35-comparison.png",
+      "sha256": "8ce5563eefab9e06f8e32024bc07d6f0cc1a6cec1749a57c3aae35808d298d25"
+    },
+    {
+      "file": "block-36-comparison.png",
+      "sha256": "9df50c3c9e03fccbba5adb1745bc151722abc90fb7e179f424def0f6f6c1669b"
+    },
+    {
+      "file": "block-37-comparison.png",
+      "sha256": "3b17bd13bb188b1940c268c330c9a5c759deec888dcab01ced62a75a338016c1"
+    },
+    {
+      "file": "block-38-comparison.png",
+      "sha256": "07a433fe25e2c2f6a3a5d4f2a9d524b64ed814ff257d9dc6440ead9082490e1c"
+    },
+    {
+      "file": "block-40-comparison.png",
+      "sha256": "8488fa952c93d4c5a09b2035cf2b5a9f00d0c6910d76ac89403183f54b76ab73"
+    },
+    {
+      "file": "block-41-comparison.png",
+      "sha256": "bfa181968c8a5b595e9520b34ed678532b1ca2215137603b140cead62e8ae5f6"
+    },
+    {
+      "file": "block-42-comparison.png",
+      "sha256": "3c58fe3f2ec7c27594ca8346569586b967f7a2a4303bdfc7462bd22cd5ddfba0"
+    },
+    {
+      "file": "block-43-comparison.png",
+      "sha256": "5be14501de5b547ae5ef6b18369817b0b8c6a1ac31d28d5c0adeccdec2f9fb8d"
+    },
+    {
+      "file": "block-44-comparison.png",
+      "sha256": "4e44e0300b1c23b9888348f187173ba519a575384bc4928770da68aec5ce27e5"
+    },
+    {
+      "file": "block-45-comparison.png",
+      "sha256": "986d7a1d2c098480c137a35d202fece069e2727d83814f86d49375660639ee3c"
+    },
+    {
+      "file": "block-46-comparison.png",
+      "sha256": "3fa4e53999ad295c0dc19b9709afc9b031422e06fd65baad149930a5c9e30564"
+    },
+    {
+      "file": "block-47-comparison.png",
+      "sha256": "26795449b4fe1271aabfdd834ad99496410c074407a6d64b0f4614685f404203"
+    },
+    {
+      "file": "block-48-comparison.png",
+      "sha256": "f5c1bee6f7f15f699dda07f97e3b77a4fd81ff1849f859d95bb179f15e87a96f"
+    },
+    {
+      "file": "block-49-comparison.png",
+      "sha256": "650b4fd7b1f8b523c686a8175648e74245cecfed516a12e2d42f8c444deff807"
+    },
+    {
+      "file": "block-50-comparison.png",
+      "sha256": "2c05f6b5103fe86764c34518b5641d27123b4320bef98f80dc0ce610aac3ab18"
+    },
+    {
+      "file": "block-51-comparison.png",
+      "sha256": "3936f059a1a6eedfc63c726eb7fb307418273cd6b97f7a29375fb3d3199a1e31"
+    },
+    {
+      "file": "block-52-comparison.png",
+      "sha256": "91b49d5aefa05bb7bc3220ab6681cc9fb8e295e46f5e2ecae0919568c17d0112"
+    },
+    {
+      "file": "block-53-comparison.png",
+      "sha256": "8229a6aad4a0fe16de671de96966273d6e63b7daba79ffd6c840388b2cb8d72f"
+    },
+    {
+      "file": "block-54-comparison.png",
+      "sha256": "ce6d5a8022f96d6736c146d2c2aded89b9fc515f1515020d1b518fab0917bb90"
+    },
+    {
+      "file": "block-55-comparison.png",
+      "sha256": "e3c7472c9581bb503debd4f7a8b5fce96a770e682a33a21702b493ade7c4cfb7"
+    },
+    {
+      "file": "block-58-comparison.png",
+      "sha256": "00594f6749350055e4a20749273688700be10130792465b50d1b98235819b1a1"
+    },
+    {
+      "file": "block-59-comparison.png",
+      "sha256": "1293fe7a2e56e12a2615d670d6b55e45076a2d4a6d892c39af89c0fc3afd9f4d"
+    },
+    {
+      "file": "block-60-comparison.png",
+      "sha256": "8de1058d64d874e811d233b7160e1bc7f22391cf763db1f6cad0265b223bcbd8"
+    },
+    {
+      "file": "block-61-comparison.png",
+      "sha256": "d19c9fa0ed899616713926f70725e7943e1d32e2e3a6d9967bba3a837c687532"
+    },
+    {
+      "file": "overview-structures.png",
+      "sha256": "caec47d9974dfa99045d4b63d36787a6e55c7421c2f132f2adaf69e58f542b2e"
+    },
+    {
+      "file": "overview-props.png",
+      "sha256": "582347549601e078b7f7efd2b59d156bde228ad783fbdbdbb48758296f850de6"
+    },
+    {
+      "file": "overview-terrain.png",
+      "sha256": "79d4ebbfaff8b57ebbe5342d48855e2c1d7f7eae4a9015e89508c373acfee589"
+    },
+    {
+      "file": "overview-planets.png",
+      "sha256": "439bae12ad521e00c3e343b50520a00882a884d45152e617b4033359f4205655"
+    }
+  ]
+}

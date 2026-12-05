@@ -1,0 +1,63 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "transparentBackground": true,
+  "date": "2026-11-28",
+  "images": [
+    {
+      "name": "amber-storm-planet",
+      "screen": 29,
+      "frame": {
+        "x": 174,
+        "y": 10,
+        "w": 60,
+        "h": 60
+      },
+      "prompt": "Use case: stylized-concept. Asset type: high-resolution painted planetary cutout for Exolon Remastered. One centered complete celestial body on a transparent background, no space scene or stars. Square canvas, clean small transparent margin; complete subject occupies about85 percent of canvas. Realistic detailed painted space art, upper-left reflected lighting, darker lower-right, broad distinct surface features readable at small game size. Moderate saturation and luminance, no blown-out glare. Thin antialiased atmospheric rim only, no broad glow. No text, labels, watermarks, UI, terrain, spacecraft or extra objects. Preserve actual transparency outside the silhouette. Subject: an amber and honey-orange gas planet with a single huge dark cinnamon oval cyclone and a few broad cream cloud streams curving around it. Smooth atmospheric surface, not rock or lava. Distinct broad storm spiral visible at55pixels, restrained warm colors, no rings or moons."
+    },
+    {
+      "name": "stellar-stream",
+      "screen": 30,
+      "frame": {
+        "x": 76,
+        "y": 19,
+        "w": 42,
+        "h": 26
+      },
+      "prompt": "Use case: stylized-concept. Asset type: painted cosmic phenomenon cutout for an Exolon Remastered game background. Transparent background, a single complete isolated phenomenon centered with a generous transparent margin; no planets, terrain, buildings, characters, text, labels or UI. Realistic cinematic painted space illustration with restrained luminous detail that stays readable after downsampling. Preserve actual transparency both outside the subject and in any open dark gaps. No star field or opaque rectangular background, no watermark. Avoid blown-out white glow. Subject: a short compact fan of five to seven blue-white stellar light streaks, with a few subtle warm-gold specks. A horizontal flowing star stream, individual thin strokes sweeping slightly diagonally, tapered ends and dark gaps; longest streak about twice the total fan height. It must remain recognizable when reduced to40x24pixels. No large comet nucleus or rocky asteroid, no broad cloudy blob."
+    },
+    {
+      "name": "edge-on-galaxy",
+      "screen": 31,
+      "frame": {
+        "x": 82,
+        "y": 8,
+        "w": 120,
+        "h": 28
+      },
+      "prompt": "Use case: stylized-concept. Asset type: painted cosmic phenomenon cutout for an Exolon Remastered game background. Transparent background, a single complete isolated phenomenon centered with a generous transparent margin; no planets, terrain, buildings, characters, text, labels or UI. Realistic cinematic painted space illustration with restrained luminous detail that stays readable after downsampling. Preserve actual transparency both outside the subject and in any open dark gaps. No star field or opaque rectangular background, no watermark. Avoid blown-out white glow. Subject: a beautiful nearly edge-on spiral galaxy, a very long narrow silver-blue stellar disk, central restrained pale-gold bulge, a thin dark dust lane cutting across it and tapering blue arms at both ends. Nearly horizontal, at most8degrees tilt, full ellipse entirely visible. Overall width about4times height; preserve delicate central bulge and dark lane. No bright lens flare or isolated star spikes."
+    },
+    {
+      "name": "spatial-rift",
+      "screen": 32,
+      "frame": {
+        "x": 152,
+        "y": 8,
+        "w": 80,
+        "h": 64
+      },
+      "prompt": "Use case: stylized-concept. Asset type: painted cosmic phenomenon cutout for an Exolon Remastered game background. Transparent background, a single complete isolated phenomenon centered with a generous transparent margin; no planets, terrain, buildings, characters, text, labels or UI. Realistic cinematic painted space illustration with restrained luminous detail that stays readable after downsampling. Preserve actual transparency both outside the subject and in any open dark gaps. No star field or opaque rectangular background, no watermark. Avoid blown-out white glow. Subject: an irregular elliptical spatial rift or wormhole mouth, cyan and violet luminous torn energy filaments tracing an incomplete jagged oval around a transparent dark central opening. A few short curved wavefronts around the rim, asymmetric wisps, subtle depth into the hole. Overall ellipse only slightly wider than tall. No solid spherical body, no accretion disk, no planetary rings, no orange or fire, no spaceship. Moderate bright rim with translucent wisps and clear black/transparent central gap."
+    },
+    {
+      "name": "olive-vertical-rings",
+      "screen": 33,
+      "frame": {
+        "x": 80,
+        "y": 6,
+        "w": 70,
+        "h": 78
+      },
+      "prompt": "Use case: stylized-concept. Asset type: high-resolution painted planetary cutout for Exolon Remastered. One centered complete celestial body on a transparent background, no space scene or stars. Square canvas, clean small transparent margin; complete subject occupies about85 percent of canvas. Realistic detailed painted space art, upper-left reflected lighting, darker lower-right, broad distinct surface features readable at small game size. Moderate saturation and luminance, no blown-out glare. Thin antialiased atmospheric rim only, no broad glow. No text, labels, watermarks, UI, terrain, spacecraft or extra objects. Preserve actual transparency outside the silhouette. Subject: an olive-green and muted bronze cloud planet inside two thin pale-gold icy rings viewed almost vertically, tilted about75degrees from horizontal. Complete tall ring ellipse visible above and below the sphere, correctly passing behind and in front, with a narrow dark gap between the two ring bands. Overall ring-system height about1.8times body diameter; body remains moderate. Broad olive cloud bands, subdued golden rings, no neon halo, no horizontal ring system. Fit the whole tall ellipse without cropping."
+    }
+  ],
+  "note": "User chose mixed phenomena plus painted rifts and smooth screen-to-screen sky transitions."
+}

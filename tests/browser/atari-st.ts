@@ -122,7 +122,7 @@ async function prepare(page: Page) {
     return errors;
 }
 async function enter(page: Page, activate: (locator: Locator) => Promise<void>, query = '') {
-    await page.goto(ORIGIN + '?game=atari-st' + query);
+    await page.goto(ORIGIN + '?' + query);
     const banner = page.locator('[data-platform="atari-st"][aria-disabled="false"]');
     await banner.waitFor();
     await activate(banner);
@@ -194,11 +194,13 @@ export async function checkAtariSt(browser: Browser, name: string) {
         page.on('request', (request) => requests.push(new URL(request.url()).pathname));
         if (!legacy) await observeState(page);
         try {
-            await page.goto(ORIGIN + '?game=atari-st&level=41' + (legacy ? '&legacy=1' : ''));
+            await page.goto(ORIGIN + '?level=41' + (legacy ? '&legacy=1' : ''));
             const banner = page.locator('[data-platform="atari-st"][aria-disabled="false"]');
             await banner.waitFor();
             assert.equal(
-                new URL((await banner.getAttribute('href')) || '', ORIGIN).searchParams.get('game'),
+                new URL((await banner.getAttribute('href')) || '', ORIGIN).searchParams.get(
+                    'platform',
+                ),
                 'atari-st',
             );
             assert.equal(
@@ -674,13 +676,13 @@ export async function checkAtariSt(browser: Browser, name: string) {
             (route) => route.abort(),
         );
         try {
-            await classic.goto(ORIGIN + '?game=atari-st' + (legacy ? '&legacy=1' : ''));
+            await classic.goto(ORIGIN + (legacy ? '?legacy=1' : ''));
             await activate(classic.locator('[data-platform="retro"][aria-disabled="false"]'));
             await classic.locator('#graphics-mode').waitFor({ state: 'attached' });
             assert.equal(await classic.locator('#graphics-mode').inputValue(), 'retro');
             assert.equal(
-                await classic.evaluate(() => new URL(location.href).searchParams.get('game')),
-                null,
+                await classic.evaluate(() => new URL(location.href).searchParams.get('platform')),
+                'retro',
                 'Classic selection clears preset ST identity',
             );
             assert.equal(await classic.locator('[data-game="atari-st"]').count(), 0);
@@ -712,7 +714,7 @@ export async function checkAtariSt(browser: Browser, name: string) {
             (route) => route.abort(),
         );
         try {
-            await rapid.goto(ORIGIN + (target === 'retro' ? '?game=atari-st' : ''));
+            await rapid.goto(ORIGIN);
             const pendingModule = rapid.waitForRequest('**/components/AtariGame/index.js{,?v=*}');
             await activate(rapid.locator('[data-platform="atari-st"][aria-disabled="false"]'));
             await pendingModule;
@@ -732,8 +734,8 @@ export async function checkAtariSt(browser: Browser, name: string) {
                 `Obsolete ST import cannot replace the latest${target} choice`,
             );
             assert.equal(
-                await rapid.evaluate(() => new URL(location.href).searchParams.get('game')),
-                target === 'amiga' ? 'amiga' : null,
+                await rapid.evaluate(() => new URL(location.href).searchParams.get('platform')),
+                target,
             );
             if (target === 'retro')
                 assert.equal(await rapid.locator('#graphics-mode').inputValue(), 'retro');

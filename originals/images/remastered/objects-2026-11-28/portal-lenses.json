@@ -1,0 +1,70 @@
+{
+  "source": "portal-master.png",
+  "sourceSha256": "5aa555cfb6c4ffcbcfe070eb5b6ae8a5a0fe8d7877150e1f650bd2128107c9f0",
+  "sourceBounds": {
+    "x": 21,
+    "y": 14,
+    "w": 984,
+    "h": 1507
+  },
+  "packedBounds": {
+    "x": 8,
+    "y": 5.333333333333333,
+    "w": 240,
+    "h": 250.66666666666666
+  },
+  "cellSize": 256,
+  "rawGlass": [
+    [
+      98,
+      622,
+      64,
+      94
+    ],
+    [
+      863,
+      615,
+      64,
+      101
+    ],
+    [
+      98,
+      1099,
+      64,
+      95
+    ],
+    [
+      863,
+      1101,
+      64,
+      93
+    ]
+  ],
+  "atlasGlass": [
+    [
+      26.78,
+      106.46,
+      15.61,
+      15.64
+    ],
+    [
+      213.37,
+      105.3,
+      15.61,
+      16.8
+    ],
+    [
+      26.78,
+      185.81,
+      15.61,
+      15.8
+    ],
+    [
+      213.37,
+      186.14,
+      15.61,
+      15.47
+    ]
+  ],
+  "measurement": "Connected amber glass areas in saved high-resolution image; rectangles exclude cyan posts. Source lamp tile positions remain unchanged. Renderer uses painted glass crops with 800ms fades."
+}

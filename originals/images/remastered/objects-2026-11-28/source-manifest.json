@@ -1,0 +1,2252 @@
+{
+  "created": "2026-11-28",
+  "description": "Untouched original ZX masks and tile attributes only. No actors, stars, modern rendering or dynamic VFX. Transparent pixels preserve holes. Guides use nearest-neighbor enlargement without recoloring.",
+  "inputs": {
+    "world": "src/data/world.json",
+    "worldSha256": "15de562141a2ac8682a4fb240d12065f9ff0d099baa847ff0260b41054ed283d",
+    "graphics": "src/assets/graphics/zx-spectrum/graphics.json",
+    "graphicsSha256": "3ca4dd80ac0e18f8f1dc62c3493fba2b0e2d84b7cd46c1de8d727e1d587016fd"
+  },
+  "families": [
+    {
+      "name": "beamFoot",
+      "blocks": [
+        0
+      ],
+      "canonicalBlock": 0,
+      "screen": 36,
+      "instance": 5,
+      "placement": {
+        "y": 19,
+        "x": 19,
+        "block": 0
+      },
+      "fullBounds": {
+        "x": 152,
+        "y": 152,
+        "w": 24,
+        "h": 16
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 16
+      },
+      "sample": null,
+      "attributes": [
+        6,
+        70
+      ],
+      "native": {
+        "file": "source/beamFoot-native.png",
+        "width": 24,
+        "height": 16,
+        "sha256": "f757b1e19934d29c11f20759cc0fc5cef44f1a9cbc5e9a899ca383358ac4a3c6"
+      },
+      "guide": {
+        "file": "source/beamFoot.png",
+        "width": 384,
+        "height": 256,
+        "scale": 16,
+        "sha256": "8211e4ffd360e1841e2e4cf01494ea55f11036bf40e5f49a5fd6987057fd6e27"
+      },
+      "inkPixels": 158,
+      "visibleTileCount": 6
+    },
+    {
+      "name": "beamEmitter",
+      "blocks": [
+        1
+      ],
+      "canonicalBlock": 1,
+      "screen": 36,
+      "instance": 4,
+      "placement": {
+        "y": 0,
+        "x": 18,
+        "block": 1
+      },
+      "fullBounds": {
+        "x": 144,
+        "y": 0,
+        "w": 40,
+        "h": 24
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 24
+      },
+      "sample": null,
+      "attributes": [
+        4,
+        5,
+        6,
+        68,
+        69,
+        70
+      ],
+      "native": {
+        "file": "source/beamEmitter-native.png",
+        "width": 40,
+        "height": 24,
+        "sha256": "d9fde29ed80615a94a35c8712c43c16af2ac091fc46f6a109019db8a82885849"
+      },
+      "guide": {
+        "file": "source/beamEmitter.png",
+        "width": 640,
+        "height": 384,
+        "scale": 16,
+        "sha256": "09d2e7ff137cb78df7e2cac856dfa09d13e5f82884696f70511bd1a1aaca8131"
+      },
+      "inkPixels": 428,
+      "visibleTileCount": 15
+    },
+    {
+      "name": "ship",
+      "blocks": [
+        2
+      ],
+      "canonicalBlock": 2,
+      "screen": 1,
+      "instance": 2,
+      "placement": {
+        "y": 2,
+        "x": 0,
+        "block": 2
+      },
+      "fullBounds": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 64
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 64
+      },
+      "sample": null,
+      "attributes": [
+        5,
+        6,
+        7,
+        66,
+        69,
+        70,
+        71
+      ],
+      "native": {
+        "file": "source/ship-native.png",
+        "width": 88,
+        "height": 64,
+        "sha256": "c2d358e941e8cea38de2475e387cfdf8645b720e3f8756289e03b36aa374db5a"
+      },
+      "guide": {
+        "file": "source/ship.png",
+        "width": 968,
+        "height": 704,
+        "scale": 11,
+        "sha256": "1c7acf3af943e1702e56fc0eb99eba3bf2a934a51d3f291eca4ec97b72c33bc4"
+      },
+      "inkPixels": 1210,
+      "visibleTileCount": 48
+    },
+    {
+      "name": "turret",
+      "blocks": [
+        5
+      ],
+      "canonicalBlock": 5,
+      "screen": 1,
+      "instance": 8,
+      "placement": {
+        "y": 14,
+        "x": 20,
+        "block": 5
+      },
+      "fullBounds": {
+        "x": 160,
+        "y": 104,
+        "w": 48,
+        "h": 40
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 40
+      },
+      "sample": null,
+      "attributes": [
+        4,
+        5,
+        7,
+        68,
+        69,
+        70,
+        71
+      ],
+      "native": {
+        "file": "source/turret-native.png",
+        "width": 48,
+        "height": 40,
+        "sha256": "373478ddbed5ff7afdc14fa6f485f27497bf96c6cc5fefb4cc8c42579103ea13"
+      },
+      "guide": {
+        "file": "source/turret.png",
+        "width": 768,
+        "height": 640,
+        "scale": 16,
+        "sha256": "230b7b494224adcbe984442261f476c2a2c707a776a6812fec1df44399a25603"
+      },
+      "inkPixels": 494,
+      "visibleTileCount": 18,
+      "bodyReference": {
+        "native": "source/turret-body-native.png",
+        "guide": "source/turret-body.png",
+        "excludedMovingBarrel": {
+          "x": 0,
+          "y": 8,
+          "w": 16,
+          "h": 8
+        },
+        "occupiedBounds": {
+          "x": 16,
+          "y": 3,
+          "w": 31,
+          "h": 37
+        },
+        "nativeSha256": "9c9c3fd9aa759977444c12baf8802087282fc70b892e898d8683f926db08f9ed",
+        "guideSha256": "271d5345c8d61e09c8422131a292be18ee4a61485b398826f21039b2119ec4c9"
+      }
+    },
+    {
+      "name": "planet",
+      "blocks": [
+        3,
+        4,
+        30,
+        35,
+        36,
+        37
+      ],
+      "canonicalBlock": 3,
+      "screen": 1,
+      "instance": 4,
+      "placement": {
+        "y": 1,
+        "x": 24,
+        "block": 3
+      },
+      "fullBounds": {
+        "x": 192,
+        "y": 8,
+        "w": 32,
+        "h": 32
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sample": null,
+      "attributes": [
+        2,
+        66
+      ],
+      "native": {
+        "file": "source/planet-native.png",
+        "width": 32,
+        "height": 32,
+        "sha256": "4070568fdc47bcd1ccd50a7e8c802e4ca6a8525f21ba41fa362e4a6bc7111a54"
+      },
+      "guide": {
+        "file": "source/planet.png",
+        "width": 512,
+        "height": 512,
+        "scale": 16,
+        "sha256": "b9e2ff5c2d19788210956930ec07733194ac9e1ff7ed493d2336d63ce6eba8e7"
+      },
+      "inkPixels": 481,
+      "visibleTileCount": 16
+    },
+    {
+      "name": "crystalBed",
+      "blocks": [
+        6,
+        7,
+        10,
+        14,
+        58,
+        59,
+        60,
+        61
+      ],
+      "canonicalBlock": 6,
+      "screen": 74,
+      "instance": 7,
+      "placement": {
+        "y": 19,
+        "x": 7,
+        "block": 6
+      },
+      "fullBounds": {
+        "x": 56,
+        "y": 152,
+        "w": 32,
+        "h": 24
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 24
+      },
+      "sample": null,
+      "attributes": [
+        3,
+        66
+      ],
+      "native": {
+        "file": "source/crystalBed-native.png",
+        "width": 32,
+        "height": 24,
+        "sha256": "7bb8f80a129de92fc1f41f76ad14fa6334fc75d5a1aeafa3f2d3115433d5f66e"
+      },
+      "guide": {
+        "file": "source/crystalBed.png",
+        "width": 512,
+        "height": 384,
+        "scale": 16,
+        "sha256": "e26fb4a335719c4ed2e9504657fcb026afdb0f6c48926aa1ddbad740cc482f9a"
+      },
+      "inkPixels": 392,
+      "visibleTileCount": 12
+    },
+    {
+      "name": "gantry",
+      "blocks": [
+        11
+      ],
+      "canonicalBlock": 11,
+      "screen": 1,
+      "instance": 3,
+      "placement": {
+        "y": 8,
+        "x": 0,
+        "block": 11
+      },
+      "fullBounds": {
+        "x": 0,
+        "y": 64,
+        "w": 88,
+        "h": 80
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 80
+      },
+      "sample": null,
+      "attributes": [
+        4,
+        6,
+        66,
+        68,
+        70
+      ],
+      "native": {
+        "file": "source/gantry-native.png",
+        "width": 88,
+        "height": 80,
+        "sha256": "bc385cced78a9afe83f7aa864b90326e6b6d336ea911eaa680cdc4261c62483b"
+      },
+      "guide": {
+        "file": "source/gantry.png",
+        "width": 968,
+        "height": 880,
+        "scale": 11,
+        "sha256": "3497e807f8419e19d1afcff0cf94a66176d2fcc3fa789fbf668d324a6cdf90cb"
+      },
+      "inkPixels": 1457,
+      "visibleTileCount": 58
+    },
+    {
+      "name": "yellowRock",
+      "blocks": [
+        13
+      ],
+      "canonicalBlock": 13,
+      "screen": 1,
+      "instance": 7,
+      "placement": {
+        "y": 10,
+        "x": 29,
+        "block": 13
+      },
+      "fullBounds": {
+        "x": 216,
+        "y": 80,
+        "w": 40,
+        "h": 64
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 64
+      },
+      "sample": null,
+      "attributes": [
+        6,
+        70
+      ],
+      "native": {
+        "file": "source/yellowRock-native.png",
+        "width": 40,
+        "height": 64,
+        "sha256": "1f9cbf4f1554a239c48827aa5027362e14eeab22b6ff26aa25733ef4b721c829"
+      },
+      "guide": {
+        "file": "source/yellowRock.png",
+        "width": 640,
+        "height": 1024,
+        "scale": 16,
+        "sha256": "46c93074137433fa5e516584a1e0ee406de7cb2e3f1a248b160942f2925f5e70"
+      },
+      "inkPixels": 817,
+      "visibleTileCount": 31
+    },
+    {
+      "name": "radar",
+      "blocks": [
+        15
+      ],
+      "canonicalBlock": 15,
+      "screen": 2,
+      "instance": 2,
+      "placement": {
+        "y": 10,
+        "x": 7,
+        "block": 15
+      },
+      "fullBounds": {
+        "x": 56,
+        "y": 80,
+        "w": 40,
+        "h": 64
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 64
+      },
+      "sample": null,
+      "attributes": [
+        7,
+        71
+      ],
+      "native": {
+        "file": "source/radar-native.png",
+        "width": 40,
+        "height": 64,
+        "sha256": "57615ff998e0ccfbc455697dd9566fbb65cf27ecef478987895dfbb47f8bf3fd"
+      },
+      "guide": {
+        "file": "source/radar.png",
+        "width": 640,
+        "height": 1024,
+        "scale": 16,
+        "sha256": "6bceeacbea92ec67f1dbbcd1343b9fb9a32b909035f0c8ea52a4162da9ae7fbd"
+      },
+      "inkPixels": 875,
+      "visibleTileCount": 28
+    },
+    {
+      "name": "standingRocket",
+      "blocks": [
+        16
+      ],
+      "canonicalBlock": 16,
+      "screen": 2,
+      "instance": 3,
+      "placement": {
+        "y": 12,
+        "x": 14,
+        "block": 16
+      },
+      "fullBounds": {
+        "x": 104,
+        "y": 96,
+        "w": 32,
+        "h": 48
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 48
+      },
+      "sample": null,
+      "attributes": [
+        7,
+        71
+      ],
+      "native": {
+        "file": "source/standingRocket-native.png",
+        "width": 32,
+        "height": 48,
+        "sha256": "c93548edd1de19e93bc28449e1bdf4695c14237ca68be2c176df3298fd198316"
+      },
+      "guide": {
+        "file": "source/standingRocket.png",
+        "width": 512,
+        "height": 768,
+        "scale": 16,
+        "sha256": "efb3ce30ab3091036a11efca3fed99974a423c64c9fb8213c260dc379435c49a"
+      },
+      "inkPixels": 312,
+      "visibleTileCount": 16
+    },
+    {
+      "name": "portal",
+      "blocks": [
+        17
+      ],
+      "canonicalBlock": 17,
+      "screen": 3,
+      "instance": 4,
+      "placement": {
+        "y": 5,
+        "x": 22,
+        "block": 17
+      },
+      "fullBounds": {
+        "x": 176,
+        "y": 40,
+        "w": 32,
+        "h": 48
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 48
+      },
+      "sample": null,
+      "attributes": [
+        5,
+        69
+      ],
+      "native": {
+        "file": "source/portal-native.png",
+        "width": 32,
+        "height": 48,
+        "sha256": "1907281184733f258acfae5c4b1320a83adf44cfaedd1326315c58d2e5f08adb"
+      },
+      "guide": {
+        "file": "source/portal.png",
+        "width": 512,
+        "height": 768,
+        "scale": 16,
+        "sha256": "1e5c2f1a9d8382eb00d36e4c4fcf39142a947c5510e56e19955eacf2b755c927"
+      },
+      "inkPixels": 520,
+      "visibleTileCount": 18
+    },
+    {
+      "name": "supply",
+      "blocks": [
+        19,
+        20
+      ],
+      "canonicalBlock": 20,
+      "screen": 2,
+      "instance": 6,
+      "placement": {
+        "y": 16,
+        "x": 28,
+        "block": 20
+      },
+      "fullBounds": {
+        "x": 224,
+        "y": 128,
+        "w": 16,
+        "h": 16
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "sample": null,
+      "attributes": [
+        6,
+        70
+      ],
+      "native": {
+        "file": "source/supply-native.png",
+        "width": 16,
+        "height": 16,
+        "sha256": "6eebf5053c3b9bb82f5edf33f25e3bbfa8d3008c05cb5497debeec040b405483"
+      },
+      "guide": {
+        "file": "source/supply.png",
+        "width": 256,
+        "height": 256,
+        "scale": 16,
+        "sha256": "f5e32481ab3ca084cdcbceb60507c47bdcfff64c1458c2dae78767e610ca8970"
+      },
+      "inkPixels": 116,
+      "visibleTileCount": 4
+    },
+    {
+      "name": "spherePod",
+      "blocks": [
+        21
+      ],
+      "canonicalBlock": 21,
+      "screen": 6,
+      "instance": 4,
+      "placement": {
+        "y": 14,
+        "x": 23,
+        "block": 21
+      },
+      "fullBounds": {
+        "x": 184,
+        "y": 112,
+        "w": 32,
+        "h": 48
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 48
+      },
+      "sample": null,
+      "attributes": [
+        5,
+        6,
+        69,
+        70
+      ],
+      "native": {
+        "file": "source/spherePod-native.png",
+        "width": 32,
+        "height": 48,
+        "sha256": "902f6923a1f36e4ded52c74d1fcc5c8c8d99239060a2068dd59d2f48be346ce1"
+      },
+      "guide": {
+        "file": "source/spherePod.png",
+        "width": 512,
+        "height": 768,
+        "scale": 16,
+        "sha256": "2b61c643623773aecdee4c27b1eb5d5b1ccd09a86eec0af24af3724029526e59"
+      },
+      "inkPixels": 526,
+      "visibleTileCount": 20
+    },
+    {
+      "name": "grillePlatform",
+      "blocks": [
+        23,
+        38
+      ],
+      "canonicalBlock": 23,
+      "screen": 29,
+      "instance": 0,
+      "placement": {
+        "y": 20,
+        "x": 0,
+        "block": 23
+      },
+      "fullBounds": {
+        "x": 0,
+        "y": 160,
+        "w": 256,
+        "h": 16
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 16
+      },
+      "sample": "First64 native pixels of repeating platform",
+      "attributes": [
+        4,
+        68
+      ],
+      "native": {
+        "file": "source/grillePlatform-native.png",
+        "width": 64,
+        "height": 16,
+        "sha256": "a2ecabeb34d9dde194ba498876008c088fa8fc0ddef41dec38e9bd96838756fb"
+      },
+      "guide": {
+        "file": "source/grillePlatform.png",
+        "width": 1024,
+        "height": 256,
+        "scale": 16,
+        "sha256": "3466dae9acd4ce3c03ce3bf8acb52a3763e09c24490d37e36ba0baf6322210fc"
+      },
+      "inkPixels": 470,
+      "visibleTileCount": 64
+    },
+    {
+      "name": "rockColumn",
+      "blocks": [
+        24,
+        27
+      ],
+      "canonicalBlock": 27,
+      "screen": 13,
+      "instance": 10,
+      "placement": {
+        "y": 15,
+        "x": 20,
+        "block": 27
+      },
+      "fullBounds": {
+        "x": 160,
+        "y": 120,
+        "w": 24,
+        "h": 40
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 40
+      },
+      "sample": null,
+      "attributes": [
+        3,
+        66,
+        67
+      ],
+      "native": {
+        "file": "source/rockColumn-native.png",
+        "width": 24,
+        "height": 40,
+        "sha256": "a897b93e4079dd07b059128cb4ed91d29d03fb3a91934412ae4160b917d21bb2"
+      },
+      "guide": {
+        "file": "source/rockColumn.png",
+        "width": 384,
+        "height": 640,
+        "scale": 16,
+        "sha256": "2426c2de868ce14961ddd46ea129790581d2ba849c4f8e333524fd1ae46f5026"
+      },
+      "inkPixels": 550,
+      "visibleTileCount": 15
+    },
+    {
+      "name": "gantryColumn",
+      "blocks": [
+        25
+      ],
+      "canonicalBlock": 25,
+      "screen": 11,
+      "instance": 3,
+      "placement": {
+        "y": 11,
+        "x": 1,
+        "block": 25
+      },
+      "fullBounds": {
+        "x": 0,
+        "y": 88,
+        "w": 32,
+        "h": 56
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 56
+      },
+      "sample": null,
+      "attributes": [
+        4,
+        6,
+        68,
+        70
+      ],
+      "native": {
+        "file": "source/gantryColumn-native.png",
+        "width": 32,
+        "height": 56,
+        "sha256": "3e60e51b7723a08e47642fa88faca3bf54422cc8698c81a17d3414099d229421"
+      },
+      "guide": {
+        "file": "source/gantryColumn.png",
+        "width": 512,
+        "height": 896,
+        "scale": 16,
+        "sha256": "36cad404b76b41e55edef17ec71824ce0e8472fdc5df9b5c69fa665956834926"
+      },
+      "inkPixels": 408,
+      "visibleTileCount": 16
+    },
+    {
+      "name": "doubleLauncher",
+      "blocks": [
+        26
+      ],
+      "canonicalBlock": 26,
+      "screen": 7,
+      "instance": 10,
+      "placement": {
+        "y": 17,
+        "x": 18,
+        "block": 26
+      },
+      "fullBounds": {
+        "x": 144,
+        "y": 136,
+        "w": 32,
+        "h": 24
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 24
+      },
+      "sample": null,
+      "attributes": [
+        4,
+        6,
+        68,
+        70,
+        71
+      ],
+      "native": {
+        "file": "source/doubleLauncher-native.png",
+        "width": 32,
+        "height": 24,
+        "sha256": "06c343b0c4265eb47e0d9ad0a9b1c8e6530a5c336a2aa2e42b6ea0981f61d6ca"
+      },
+      "guide": {
+        "file": "source/doubleLauncher.png",
+        "width": 512,
+        "height": 384,
+        "scale": 16,
+        "sha256": "6e7bfc71116a873697c3807eddd939274ba66268e070fd03c7e781806511031a"
+      },
+      "inkPixels": 349,
+      "visibleTileCount": 12
+    },
+    {
+      "name": "thrusterPod",
+      "blocks": [
+        28
+      ],
+      "canonicalBlock": 28,
+      "screen": 7,
+      "instance": 2,
+      "placement": {
+        "y": 10,
+        "x": 9,
+        "block": 28
+      },
+      "fullBounds": {
+        "x": 72,
+        "y": 80,
+        "w": 24,
+        "h": 24
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "sample": null,
+      "attributes": [
+        6,
+        66,
+        70
+      ],
+      "native": {
+        "file": "source/thrusterPod-native.png",
+        "width": 24,
+        "height": 24,
+        "sha256": "ca90f7364b0d541d32ee2b265baa8447e92e72804404233fcc612d6149da5fc0"
+      },
+      "guide": {
+        "file": "source/thrusterPod.png",
+        "width": 384,
+        "height": 384,
+        "scale": 16,
+        "sha256": "2b8038a1725564e42432b7c836a7e983df49bb9bee821f1b5fda284ea5f17ee3"
+      },
+      "inkPixels": 234,
+      "visibleTileCount": 7
+    },
+    {
+      "name": "suitChamber",
+      "blocks": [
+        29
+      ],
+      "canonicalBlock": 29,
+      "screen": 10,
+      "instance": 4,
+      "placement": {
+        "y": 11,
+        "x": 23,
+        "block": 29
+      },
+      "fullBounds": {
+        "x": 176,
+        "y": 88,
+        "w": 40,
+        "h": 56
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 56
+      },
+      "sample": null,
+      "attributes": [
+        3,
+        67,
+        71
+      ],
+      "native": {
+        "file": "source/suitChamber-native.png",
+        "width": 40,
+        "height": 56,
+        "sha256": "bdeb2351a998398f9a92a63a17996f6c2c8b6bd132b9df64dfbb65ca42508798"
+      },
+      "guide": {
+        "file": "source/suitChamber.png",
+        "width": 640,
+        "height": 896,
+        "scale": 16,
+        "sha256": "a19846a810615abd5744c902d92c3b3dd0de34108c7eb427aa435387fa1ff153"
+      },
+      "inkPixels": 614,
+      "visibleTileCount": 23
+    },
+    {
+      "name": "beaconHead",
+      "blocks": [
+        31
+      ],
+      "canonicalBlock": 31,
+      "screen": 9,
+      "instance": 7,
+      "placement": {
+        "y": 11,
+        "x": 20,
+        "block": 31
+      },
+      "fullBounds": {
+        "x": 160,
+        "y": 88,
+        "w": 32,
+        "h": 32
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sample": null,
+      "attributes": [
+        4,
+        7,
+        68,
+        71
+      ],
+      "native": {
+        "file": "source/beaconHead-native.png",
+        "width": 32,
+        "height": 32,
+        "sha256": "540bebeb3b074b29504ba40984d8020d79b654408792af83c57831f02ed458c5"
+      },
+      "guide": {
+        "file": "source/beaconHead.png",
+        "width": 512,
+        "height": 512,
+        "scale": 16,
+        "sha256": "29ccfd08b6330c8883f423367f1d79484067b8ad05da7e2f0b5a2a5528faca3c"
+      },
+      "inkPixels": 256,
+      "visibleTileCount": 14
+    },
+    {
+      "name": "beaconBase",
+      "blocks": [
+        32
+      ],
+      "canonicalBlock": 32,
+      "screen": 9,
+      "instance": 6,
+      "placement": {
+        "y": 15,
+        "x": 21,
+        "block": 32
+      },
+      "fullBounds": {
+        "x": 160,
+        "y": 120,
+        "w": 32,
+        "h": 40
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 40
+      },
+      "sample": null,
+      "attributes": [
+        3,
+        7,
+        67,
+        71
+      ],
+      "native": {
+        "file": "source/beaconBase-native.png",
+        "width": 32,
+        "height": 40,
+        "sha256": "3597ac9c6345bc2f6e39ce64e86395a0edc12c391460e9341ce6fa78b43d3315"
+      },
+      "guide": {
+        "file": "source/beaconBase.png",
+        "width": 512,
+        "height": 640,
+        "scale": 16,
+        "sha256": "1ccf6a07b6b1c9d0ddbdf66541b5b4dbb1a91f330871f96f1f6d86e3c36f103f"
+      },
+      "inkPixels": 445,
+      "visibleTileCount": 12
+    },
+    {
+      "name": "yellowEdging",
+      "blocks": [
+        33,
+        55
+      ],
+      "canonicalBlock": 55,
+      "screen": 70,
+      "instance": 1,
+      "placement": {
+        "y": 18,
+        "x": 0,
+        "block": 55
+      },
+      "fullBounds": {
+        "x": 0,
+        "y": 144,
+        "w": 32,
+        "h": 8
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 8
+      },
+      "sample": null,
+      "attributes": [
+        6,
+        70
+      ],
+      "native": {
+        "file": "source/yellowEdging-native.png",
+        "width": 32,
+        "height": 8,
+        "sha256": "89fe495a5808210cd61c092495bf03367b68dc4f5ad42efad4409130a8464b94"
+      },
+      "guide": {
+        "file": "source/yellowEdging.png",
+        "width": 512,
+        "height": 128,
+        "scale": 16,
+        "sha256": "5d9ac54f71a44923603b9a5a3666df4a3511f8ea7bf7916247dcb105466defd1"
+      },
+      "inkPixels": 128,
+      "visibleTileCount": 4
+    },
+    {
+      "name": "yellowColumn",
+      "blocks": [
+        34
+      ],
+      "canonicalBlock": 34,
+      "screen": 6,
+      "instance": 2,
+      "placement": {
+        "y": 18,
+        "x": 18,
+        "block": 34
+      },
+      "fullBounds": {
+        "x": 144,
+        "y": 144,
+        "w": 8,
+        "h": 32
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 32
+      },
+      "sample": null,
+      "attributes": [
+        70
+      ],
+      "native": {
+        "file": "source/yellowColumn-native.png",
+        "width": 8,
+        "height": 32,
+        "sha256": "4f1e3c1bca6c6a7df85ae045234f95434976972a89dfddb75b6762268e6c3905"
+      },
+      "guide": {
+        "file": "source/yellowColumn.png",
+        "width": 128,
+        "height": 512,
+        "scale": 16,
+        "sha256": "459c568c16227490a39fd816cbfe1760efeb4d094a74be8cf3f5c1de6da87837"
+      },
+      "inkPixels": 128,
+      "visibleTileCount": 4
+    },
+    {
+      "name": "oreHopper",
+      "blocks": [
+        40
+      ],
+      "canonicalBlock": 40,
+      "screen": 23,
+      "instance": 3,
+      "placement": {
+        "y": 13,
+        "x": 8,
+        "block": 40
+      },
+      "fullBounds": {
+        "x": 64,
+        "y": 104,
+        "w": 32,
+        "h": 40
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 40
+      },
+      "sample": null,
+      "attributes": [
+        2,
+        4,
+        7,
+        66,
+        68,
+        71
+      ],
+      "native": {
+        "file": "source/oreHopper-native.png",
+        "width": 32,
+        "height": 40,
+        "sha256": "8121f3fe29725699e3088a20d81f61374d1dfc44330101f79384aa7691a33a42"
+      },
+      "guide": {
+        "file": "source/oreHopper.png",
+        "width": 512,
+        "height": 640,
+        "scale": 16,
+        "sha256": "81a7733fb411244273280b789ce266270160634a7e35ed77b7d595aa62008a43"
+      },
+      "inkPixels": 671,
+      "visibleTileCount": 20
+    },
+    {
+      "name": "crystalHill",
+      "blocks": [
+        41
+      ],
+      "canonicalBlock": 41,
+      "screen": 23,
+      "instance": 2,
+      "placement": {
+        "y": 17,
+        "x": 25,
+        "block": 41
+      },
+      "fullBounds": {
+        "x": 192,
+        "y": 136,
+        "w": 48,
+        "h": 24
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 24
+      },
+      "sample": null,
+      "attributes": [
+        3,
+        66
+      ],
+      "native": {
+        "file": "source/crystalHill-native.png",
+        "width": 48,
+        "height": 24,
+        "sha256": "8ebfe4b11a52b3082c064a3e7f816131b7fd9619ed328f5c1506064131731601"
+      },
+      "guide": {
+        "file": "source/crystalHill.png",
+        "width": 768,
+        "height": 384,
+        "scale": 16,
+        "sha256": "d6cb01fb8778886643957611cb43c8c8170ca3b3cb96a868d655aed732c1c568"
+      },
+      "inkPixels": 501,
+      "visibleTileCount": 15
+    },
+    {
+      "name": "stageGate",
+      "blocks": [
+        42
+      ],
+      "canonicalBlock": 42,
+      "screen": 25,
+      "instance": 1,
+      "placement": {
+        "y": 4,
+        "x": 12,
+        "block": 42
+      },
+      "fullBounds": {
+        "x": 96,
+        "y": 32,
+        "w": 64,
+        "h": 120
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 120
+      },
+      "sample": null,
+      "attributes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "native": {
+        "file": "source/stageGate-native.png",
+        "width": 64,
+        "height": 120,
+        "sha256": "7b614c617382019d6ced19110d2f90f3475b4e2e28cb68788b101c04b6c18831"
+      },
+      "guide": {
+        "file": "source/stageGate.png",
+        "width": 512,
+        "height": 960,
+        "scale": 8,
+        "sha256": "7be506e8051cd11ebb9cbc2fa8ab4eb542c9fa821f7bc13cd01d4d9099d22854"
+      },
+      "inkPixels": 2418,
+      "visibleTileCount": 64
+    },
+    {
+      "name": "indicatorBracket",
+      "blocks": [
+        43
+      ],
+      "canonicalBlock": 43,
+      "screen": 25,
+      "instance": 5,
+      "placement": {
+        "y": 16,
+        "x": 9,
+        "block": 43
+      },
+      "fullBounds": {
+        "x": 64,
+        "y": 128,
+        "w": 24,
+        "h": 24
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "sample": null,
+      "attributes": [
+        3,
+        4,
+        68
+      ],
+      "native": {
+        "file": "source/indicatorBracket-native.png",
+        "width": 24,
+        "height": 24,
+        "sha256": "08fdb2853bba9b8cda17438bc161ef800d6bbdeb32e6fc97e35d042d1da9c6b7"
+      },
+      "guide": {
+        "file": "source/indicatorBracket.png",
+        "width": 384,
+        "height": 384,
+        "scale": 16,
+        "sha256": "6cfd3f8ff5f958c03977f72af8eb3381cfbb4f36373ea7cb17c9faf559c2eb7e"
+      },
+      "inkPixels": 185,
+      "visibleTileCount": 5
+    },
+    {
+      "name": "upperTurret",
+      "blocks": [
+        44
+      ],
+      "canonicalBlock": 44,
+      "screen": 24,
+      "instance": 1,
+      "placement": {
+        "y": 15,
+        "x": 26,
+        "block": 44
+      },
+      "fullBounds": {
+        "x": 208,
+        "y": 120,
+        "w": 48,
+        "h": 16
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 16
+      },
+      "sample": null,
+      "attributes": [
+        4,
+        7,
+        68,
+        70,
+        71
+      ],
+      "native": {
+        "file": "source/upperTurret-native.png",
+        "width": 48,
+        "height": 16,
+        "sha256": "c25d1661e2b47ec869205288e9d18c7a6e620454afa6b4ec8747ea572c6aa466"
+      },
+      "guide": {
+        "file": "source/upperTurret.png",
+        "width": 768,
+        "height": 256,
+        "scale": 16,
+        "sha256": "ab9fdc4bb56fe4b829250c2b434ced9b1073727482de488de3debb67aa5b7526"
+      },
+      "inkPixels": 267,
+      "visibleTileCount": 10,
+      "bodyReference": {
+        "native": "source/upperTurret-body-native.png",
+        "guide": "source/upperTurret-body.png",
+        "excludedMovingBarrel": {
+          "x": 0,
+          "y": 0,
+          "w": 16,
+          "h": 8
+        },
+        "occupiedBounds": {
+          "x": 10,
+          "y": 0,
+          "w": 36,
+          "h": 16
+        },
+        "nativeSha256": "a6f5b05200862b3edc89107abf4c506b89608941534744f27bac37bef99ea0e1",
+        "guideSha256": "e2021b382f30fa48982b824d93cfc54ff9d165fbe683635ca1ee1da976e2a63f"
+      }
+    },
+    {
+      "name": "lowerLauncher",
+      "blocks": [
+        45
+      ],
+      "canonicalBlock": 45,
+      "screen": 24,
+      "instance": 2,
+      "placement": {
+        "y": 17,
+        "x": 25,
+        "block": 45
+      },
+      "fullBounds": {
+        "x": 200,
+        "y": 136,
+        "w": 48,
+        "h": 16
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 16
+      },
+      "sample": null,
+      "attributes": [
+        4,
+        6,
+        68,
+        70
+      ],
+      "native": {
+        "file": "source/lowerLauncher-native.png",
+        "width": 48,
+        "height": 16,
+        "sha256": "799270973e77f38d9bf418105e9ed083275c504bc199c8b94e671015859a2906"
+      },
+      "guide": {
+        "file": "source/lowerLauncher.png",
+        "width": 768,
+        "height": 256,
+        "scale": 16,
+        "sha256": "c709335622567f47f37846c69d9b3ab966142d307c89546645c27dd02b30e1d3"
+      },
+      "inkPixels": 317,
+      "visibleTileCount": 10
+    },
+    {
+      "name": "mushroom",
+      "blocks": [
+        46
+      ],
+      "canonicalBlock": 46,
+      "screen": 26,
+      "instance": 9,
+      "placement": {
+        "y": 15,
+        "x": 11,
+        "block": 46
+      },
+      "fullBounds": {
+        "x": 88,
+        "y": 120,
+        "w": 24,
+        "h": 32
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 32
+      },
+      "sample": null,
+      "attributes": [
+        4,
+        68
+      ],
+      "native": {
+        "file": "source/mushroom-native.png",
+        "width": 24,
+        "height": 32,
+        "sha256": "a1fb61918aaec5f48610efe38fd6d84cabb4d1f289053dde9cc9ff611a488700"
+      },
+      "guide": {
+        "file": "source/mushroom.png",
+        "width": 384,
+        "height": 512,
+        "scale": 16,
+        "sha256": "0e9cc4705d6027ad2ae19d75bab3e1725e77973c3f0839cac7ae4c669452ed67"
+      },
+      "inkPixels": 312,
+      "visibleTileCount": 12
+    },
+    {
+      "name": "barrel",
+      "blocks": [
+        47,
+        50
+      ],
+      "canonicalBlock": 47,
+      "screen": 30,
+      "instance": 9,
+      "placement": {
+        "y": 2,
+        "x": 6,
+        "block": 47
+      },
+      "fullBounds": {
+        "x": 48,
+        "y": 16,
+        "w": 24,
+        "h": 32
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 32
+      },
+      "sample": null,
+      "attributes": [
+        6,
+        70
+      ],
+      "native": {
+        "file": "source/barrel-native.png",
+        "width": 24,
+        "height": 32,
+        "sha256": "7d7aafd4bdbd76a2b7e51656b87f18835241d3fc653c7eeed32ed6a8e0a6a198"
+      },
+      "guide": {
+        "file": "source/barrel.png",
+        "width": 384,
+        "height": 512,
+        "scale": 16,
+        "sha256": "1d1f457b5e02a7d216884d4afe81125bb4a2715f85157474c2a534b38991ee4f"
+      },
+      "inkPixels": 360,
+      "visibleTileCount": 12
+    },
+    {
+      "name": "diagonalRail",
+      "blocks": [
+        48,
+        49
+      ],
+      "canonicalBlock": 48,
+      "screen": 26,
+      "instance": 4,
+      "placement": {
+        "y": 3,
+        "x": 9,
+        "block": 48
+      },
+      "fullBounds": {
+        "x": 64,
+        "y": 24,
+        "w": 24,
+        "h": 24
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "sample": null,
+      "attributes": [
+        7,
+        71
+      ],
+      "native": {
+        "file": "source/diagonalRail-native.png",
+        "width": 24,
+        "height": 24,
+        "sha256": "5d74db0f076018164f185ae392b948804c09703fff1370d67ddb29bfbcf894ec"
+      },
+      "guide": {
+        "file": "source/diagonalRail.png",
+        "width": 384,
+        "height": 384,
+        "scale": 16,
+        "sha256": "b8eac9dc0d98fe06e137e62055da5829a0b806b5dcb7739ed7cff16ca7234424"
+      },
+      "inkPixels": 140,
+      "visibleTileCount": 5
+    },
+    {
+      "name": "voltageTerminals",
+      "blocks": [
+        51
+      ],
+      "canonicalBlock": 51,
+      "screen": 26,
+      "instance": 11,
+      "placement": {
+        "y": 3,
+        "x": 11,
+        "block": 51
+      },
+      "fullBounds": {
+        "x": 88,
+        "y": 24,
+        "w": 64,
+        "h": 48
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 48
+      },
+      "sample": null,
+      "attributes": [
+        5,
+        6,
+        69,
+        70,
+        71
+      ],
+      "native": {
+        "file": "source/voltageTerminals-native.png",
+        "width": 64,
+        "height": 48,
+        "sha256": "c6a586b2c322155d06da7c05cf818c31079fb3a7bb2f88725137b2c59c03a001"
+      },
+      "guide": {
+        "file": "source/voltageTerminals.png",
+        "width": 1024,
+        "height": 768,
+        "scale": 16,
+        "sha256": "8a52952515ab09312d1ca283e7a906b623d048dcda6141636b3592806cb3a372"
+      },
+      "inkPixels": 858,
+      "visibleTileCount": 24
+    },
+    {
+      "name": "circuitPlatform",
+      "blocks": [
+        52,
+        54
+      ],
+      "canonicalBlock": 54,
+      "screen": 67,
+      "instance": 0,
+      "placement": {
+        "y": 20,
+        "x": 0,
+        "block": 54
+      },
+      "fullBounds": {
+        "x": 0,
+        "y": 160,
+        "w": 256,
+        "h": 16
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 16
+      },
+      "sample": "First64 native pixels of repeating platform",
+      "attributes": [
+        4,
+        68
+      ],
+      "native": {
+        "file": "source/circuitPlatform-native.png",
+        "width": 64,
+        "height": 16,
+        "sha256": "3dee27a9c72c9b3749cdb536c08446c4b3c54e069f6354f451f72ac5fada6284"
+      },
+      "guide": {
+        "file": "source/circuitPlatform.png",
+        "width": 1024,
+        "height": 256,
+        "scale": 16,
+        "sha256": "53bdd009403e6ba8753092046c37ceec65f93e294ce4e2fdbf8a5c1c751bd76d"
+      },
+      "inkPixels": 552,
+      "visibleTileCount": 64
+    },
+    {
+      "name": "openColumn",
+      "blocks": [
+        53
+      ],
+      "canonicalBlock": 53,
+      "screen": 53,
+      "instance": 5,
+      "placement": {
+        "y": 15,
+        "x": 11,
+        "block": 53
+      },
+      "fullBounds": {
+        "x": 88,
+        "y": 120,
+        "w": 24,
+        "h": 40
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 40
+      },
+      "sample": null,
+      "attributes": [
+        5,
+        7,
+        69
+      ],
+      "native": {
+        "file": "source/openColumn-native.png",
+        "width": 24,
+        "height": 40,
+        "sha256": "211a0c045aeb04bd1417dcb16e0ffcb6bc66fe34fbff5e08dd937f20bef98c37"
+      },
+      "guide": {
+        "file": "source/openColumn.png",
+        "width": 384,
+        "height": 640,
+        "scale": 16,
+        "sha256": "2111b7c6b14d5610dcb47950a7bda8be64b0add12c9ec157ce5f48ff9051997e"
+      },
+      "inkPixels": 437,
+      "visibleTileCount": 13
+    }
+  ],
+  "existingOperations": {
+    "mine": [
+      12
+    ],
+    "pump": [
+      22
+    ]
+  },
+  "blockInventory": [
+    {
+      "block": 0,
+      "family": "beamFoot",
+      "nativeWidth": 24,
+      "nativeHeight": 16,
+      "subject": "Yellow tapered beam receiver foot with square recess",
+      "existingRendering": "procedural",
+      "scope": "static redraw"
+    },
+    {
+      "block": 1,
+      "family": "beamEmitter",
+      "nativeWidth": 40,
+      "nativeHeight": 24,
+      "subject": "Overhead emitter: green roof, yellow core, cyan downward outlet pods",
+      "existingRendering": "procedural",
+      "scope": "static redraw"
+    },
+    {
+      "block": 2,
+      "family": "ship",
+      "nativeWidth": 88,
+      "nativeHeight": 64,
+      "subject": "Cyan lander, white aerials, yellow side pods; exhaust separate",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 3,
+      "family": "planet",
+      "nativeWidth": 32,
+      "nativeHeight": 32,
+      "subject": "red planet",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 4,
+      "family": "planet",
+      "nativeWidth": 16,
+      "nativeHeight": 16,
+      "subject": "small planet",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 5,
+      "family": "turret",
+      "nativeWidth": 48,
+      "nativeHeight": 40,
+      "subject": "Left-facing green turret, white pedestal, cyan rear cap; moving barrel separate",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 6,
+      "family": "crystalBed",
+      "nativeWidth": 32,
+      "nativeHeight": 24,
+      "subject": "red ground",
+      "existingRendering": "bitmap crystals over procedural terrain",
+      "scope": "static redraw"
+    },
+    {
+      "block": 7,
+      "family": "crystalBed",
+      "nativeWidth": 32,
+      "nativeHeight": 24,
+      "subject": "red ground",
+      "existingRendering": "bitmap crystals over procedural terrain",
+      "scope": "static redraw"
+    },
+    {
+      "block": 10,
+      "family": "crystalBed",
+      "nativeWidth": 256,
+      "nativeHeight": 24,
+      "subject": "red ground",
+      "existingRendering": "bitmap crystals over procedural terrain",
+      "scope": "static redraw"
+    },
+    {
+      "block": 11,
+      "family": "gantry",
+      "nativeWidth": 88,
+      "nativeHeight": 80,
+      "subject": "gate",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 12,
+      "family": "existing operations mine",
+      "nativeWidth": 16,
+      "nativeHeight": 8,
+      "subject": "mine",
+      "existingRendering": "bitmap",
+      "scope": "existing operations reuse"
+    },
+    {
+      "block": 13,
+      "family": "yellowRock",
+      "nativeWidth": 40,
+      "nativeHeight": 64,
+      "subject": "Irregular natural yellow rock spire",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 14,
+      "family": "crystalBed",
+      "nativeWidth": 256,
+      "nativeHeight": 24,
+      "subject": "red ground",
+      "existingRendering": "bitmap crystals over procedural terrain",
+      "scope": "static redraw"
+    },
+    {
+      "block": 15,
+      "family": "radar",
+      "nativeWidth": 40,
+      "nativeHeight": 64,
+      "subject": "radar tower",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 16,
+      "family": "standingRocket",
+      "nativeWidth": 32,
+      "nativeHeight": 48,
+      "subject": "rocket tower",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 17,
+      "family": "portal",
+      "nativeWidth": 32,
+      "nativeHeight": 48,
+      "subject": "Cyan teleport frame, open center, four glass collar lenses",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 19,
+      "family": "supply",
+      "nativeWidth": 16,
+      "nativeHeight": 16,
+      "subject": "ammo box",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 20,
+      "family": "supply",
+      "nativeWidth": 16,
+      "nativeHeight": 16,
+      "subject": "grenade box",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 21,
+      "family": "spherePod",
+      "nativeWidth": 32,
+      "nativeHeight": 48,
+      "subject": "Cyan circular enclosure on yellow tapered pedestal; moving spheres separate",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 22,
+      "family": "existing operations pump",
+      "nativeWidth": 24,
+      "nativeHeight": 32,
+      "subject": "Moving green pump from player frame24; reuse operations artwork",
+      "existingRendering": "bitmap",
+      "scope": "existing dynamic operations; do not regenerate"
+    },
+    {
+      "block": 23,
+      "family": "grillePlatform",
+      "nativeWidth": 256,
+      "nativeHeight": 16,
+      "subject": "Green repeating framed mesh walkway",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 24,
+      "family": "rockColumn",
+      "nativeWidth": 24,
+      "nativeHeight": 40,
+      "subject": "Jagged white rock column",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 25,
+      "family": "gantryColumn",
+      "nativeWidth": 32,
+      "nativeHeight": 56,
+      "subject": "Green ribbed lattice support with yellow cap and broad foot",
+      "existingRendering": "procedural",
+      "scope": "static redraw"
+    },
+    {
+      "block": 26,
+      "family": "doubleLauncher",
+      "nativeWidth": 32,
+      "nativeHeight": 24,
+      "subject": "Twin green/white horizontal launchers with yellow rear piping and base",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 27,
+      "family": "rockColumn",
+      "nativeWidth": 24,
+      "nativeHeight": 40,
+      "subject": "Jagged magenta/red rock column; same bitmap as24",
+      "existingRendering": "procedural",
+      "scope": "static redraw"
+    },
+    {
+      "block": 28,
+      "family": "thrusterPod",
+      "nativeWidth": 24,
+      "nativeHeight": 24,
+      "subject": "Yellow hanging tapered thruster pod with red nozzle; flame separate",
+      "existingRendering": "procedural",
+      "scope": "static redraw"
+    },
+    {
+      "block": 29,
+      "family": "suitChamber",
+      "nativeWidth": 40,
+      "nativeHeight": 56,
+      "subject": "Magenta changing chamber with white rails and open sides",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 30,
+      "family": "planet",
+      "nativeWidth": 24,
+      "nativeHeight": 24,
+      "subject": "green planet",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 31,
+      "family": "beaconHead",
+      "nativeWidth": 32,
+      "nativeHeight": 32,
+      "subject": "Green orb with white radial antenna",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 32,
+      "family": "beaconBase",
+      "nativeWidth": 32,
+      "nativeHeight": 40,
+      "subject": "Magenta tapered beacon pedestal with white cap",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 33,
+      "family": "yellowEdging",
+      "nativeWidth": 256,
+      "nativeHeight": 8,
+      "subject": "Yellow framed perforated walkway edging",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 34,
+      "family": "yellowColumn",
+      "nativeWidth": 8,
+      "nativeHeight": 32,
+      "subject": "Four stacked yellow square cross-braced cells",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 35,
+      "family": "planet",
+      "nativeWidth": 16,
+      "nativeHeight": 16,
+      "subject": "small planet",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 36,
+      "family": "planet",
+      "nativeWidth": 24,
+      "nativeHeight": 24,
+      "subject": "small planet",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 37,
+      "family": "planet",
+      "nativeWidth": 32,
+      "nativeHeight": 32,
+      "subject": "cyan planet",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 38,
+      "family": "grillePlatform",
+      "nativeWidth": 256,
+      "nativeHeight": 16,
+      "subject": "White repeating mesh walkway; same bitmap as23",
+      "existingRendering": "procedural",
+      "scope": "static redraw"
+    },
+    {
+      "block": 40,
+      "family": "oreHopper",
+      "nativeWidth": 32,
+      "nativeHeight": 40,
+      "subject": "Green tapered ore hopper with red contents and white plinth",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 41,
+      "family": "crystalHill",
+      "nativeWidth": 48,
+      "nativeHeight": 24,
+      "subject": "Low irregular red/magenta crystalline hill",
+      "existingRendering": "procedural",
+      "scope": "static redraw"
+    },
+    {
+      "block": 42,
+      "family": "stageGate",
+      "nativeWidth": 64,
+      "nativeHeight": 120,
+      "subject": "Twin magenta stage pylons with green necks, yellow globes and low cyan crossbar; open middle",
+      "existingRendering": "procedural",
+      "scope": "static redraw"
+    },
+    {
+      "block": 43,
+      "family": "indicatorBracket",
+      "nativeWidth": 24,
+      "nativeHeight": 24,
+      "subject": "Green L-shaped bracket with square magenta indicator",
+      "existingRendering": "procedural",
+      "scope": "static redraw"
+    },
+    {
+      "block": 44,
+      "family": "upperTurret",
+      "nativeWidth": 48,
+      "nativeHeight": 16,
+      "subject": "Upper turret: yellow moving barrel, white vented housing, green sloped foot",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 45,
+      "family": "lowerLauncher",
+      "nativeWidth": 48,
+      "nativeHeight": 16,
+      "subject": "Lower launcher: yellow left nozzle, green body and yellow grilled base",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 46,
+      "family": "mushroom",
+      "nativeWidth": 24,
+      "nativeHeight": 32,
+      "subject": "Green mushroom-shaped prop with pitted cap, stem and flared foot",
+      "existingRendering": "procedural",
+      "scope": "static redraw"
+    },
+    {
+      "block": 47,
+      "family": "barrel",
+      "nativeWidth": 24,
+      "nativeHeight": 32,
+      "subject": "Yellow rectangular ribbed/slotted canister",
+      "existingRendering": "procedural",
+      "scope": "static redraw"
+    },
+    {
+      "block": 48,
+      "family": "diagonalRail",
+      "nativeWidth": 24,
+      "nativeHeight": 24,
+      "subject": "White diagonal rail rising right",
+      "existingRendering": "procedural",
+      "scope": "static redraw"
+    },
+    {
+      "block": 49,
+      "family": "diagonalRail",
+      "nativeWidth": 24,
+      "nativeHeight": 24,
+      "subject": "White diagonal rail falling right; not exact mirrored checker pattern",
+      "existingRendering": "procedural",
+      "scope": "static redraw"
+    },
+    {
+      "block": 50,
+      "family": "barrel",
+      "nativeWidth": 24,
+      "nativeHeight": 128,
+      "subject": "Four stacked copies of yellow canister47",
+      "existingRendering": "procedural",
+      "scope": "static redraw"
+    },
+    {
+      "block": 51,
+      "family": "voltageTerminals",
+      "nativeWidth": 64,
+      "nativeHeight": 48,
+      "subject": "Two yellow boxes, white necks and cyan round terminals; electrical arc separate",
+      "existingRendering": "procedural",
+      "scope": "static redraw"
+    },
+    {
+      "block": 52,
+      "family": "circuitPlatform",
+      "nativeWidth": 256,
+      "nativeHeight": 16,
+      "subject": "Yellow circuit-pattern repeating metal panels",
+      "existingRendering": "procedural",
+      "scope": "static redraw"
+    },
+    {
+      "block": 53,
+      "family": "openColumn",
+      "nativeWidth": 24,
+      "nativeHeight": 40,
+      "subject": "Cyan open rectangular frame with white interior panel",
+      "existingRendering": "bitmap",
+      "scope": "static redraw"
+    },
+    {
+      "block": 54,
+      "family": "circuitPlatform",
+      "nativeWidth": 256,
+      "nativeHeight": 16,
+      "subject": "Green circuit-pattern repeating metal panels; same bitmap as52",
+      "existingRendering": "procedural",
+      "scope": "static redraw"
+    },
+    {
+      "block": 55,
+      "family": "yellowEdging",
+      "nativeWidth": 32,
+      "nativeHeight": 8,
+      "subject": "Short yellow edging: repeating32px segment of33",
+      "existingRendering": "procedural",
+      "scope": "static redraw"
+    },
+    {
+      "block": 58,
+      "family": "crystalBed",
+      "nativeWidth": 32,
+      "nativeHeight": 24,
+      "subject": "green ground",
+      "existingRendering": "bitmap crystals over procedural terrain",
+      "scope": "static redraw"
+    },
+    {
+      "block": 59,
+      "family": "crystalBed",
+      "nativeWidth": 32,
+      "nativeHeight": 24,
+      "subject": "green ground",
+      "existingRendering": "bitmap crystals over procedural terrain",
+      "scope": "static redraw"
+    },
+    {
+      "block": 60,
+      "family": "crystalBed",
+      "nativeWidth": 256,
+      "nativeHeight": 24,
+      "subject": "green ground",
+      "existingRendering": "bitmap crystals over procedural terrain",
+      "scope": "static redraw"
+    },
+    {
+      "block": 61,
+      "family": "crystalBed",
+      "nativeWidth": 256,
+      "nativeHeight": 24,
+      "subject": "green ground",
+      "existingRendering": "bitmap crystals over procedural terrain",
+      "scope": "static redraw"
+    }
+  ],
+  "promptConstraints": [
+    "Keep original native aspect, side view, object quantities and major silhouettes.",
+    "ZX checkerboard pixels describe surface shading, not literal holes.",
+    "Preserve major openings in gantry, portal, sphere enclosure, suit chamber, stage gate and open column.",
+    "Do not include flames, electrical arcs, moving generator spheres, actors, stars, labels or HUD.",
+    "Keep original saturated material families; use white only where the original object is white.",
+    "Preserve source map placement, collision, painter order and foreground masks.",
+    "Portal glass collars retain the existing 0.8-second transition and source lamp positions."
+  ]
+}

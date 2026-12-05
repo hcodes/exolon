@@ -1,9 +1,10 @@
 import type { GameState } from '../types/game.ts';
-import type { Point, MotionSnapshot } from '../types/graphics.ts';
+import type { HeroPose, Point, MotionSnapshot } from '../types/graphics.ts';
 type HeroKind = 'idle' | 'walk' | 'crouch' | 'jump' | 'fall' | 'death';
 // Visual skeleton only: source collision geometry and the game model stay separate.
 const TICK_MS = 1000 / 30;
 const STRIDE = 20; // Ten original successful two-pixel movement steps per cycle.
+export const REMASTERED_STRIDE = 32;
 const UPPER_LEG = 6.7;
 const LOWER_LEG = 6.9;
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
@@ -29,19 +30,22 @@ export function getJetpackThrust(state: GameState, fraction = 0) {
     return (1 - (0.35 * (phase - 1)) / 9) * (1 - fade * fade * (3 - 2 * fade));
 }
 
-function leg(hip: Point, target: Point, footAngle: number, far: boolean) {
+function leg(
+    hip: Point,
+    target: Point,
+    footAngle: number,
+    far: boolean,
+    upper = UPPER_LEG,
+    lower = LOWER_LEG,
+) {
     const dx = target.x - hip.x,
         dy = target.y - hip.y;
     const distance = Math.hypot(dx, dy) || 1;
-    const reach = clamp(
-        distance,
-        Math.abs(UPPER_LEG - LOWER_LEG) + 1e-6,
-        UPPER_LEG + LOWER_LEG - 1e-6,
-    );
+    const reach = clamp(distance, Math.abs(upper - lower) + 1e-6, upper + lower - 1e-6);
     const ux = dx / distance,
         uy = dy / distance;
-    const along = (UPPER_LEG ** 2 - LOWER_LEG ** 2 + reach ** 2) / (2 * reach);
-    const bend = Math.sqrt(Math.max(0, UPPER_LEG ** 2 - along ** 2));
+    const along = (upper ** 2 - lower ** 2 + reach ** 2) / (2 * reach);
+    const bend = Math.sqrt(Math.max(0, upper ** 2 - along ** 2));
     return {
         hip,
         knee: { x: hip.x + ux * along + uy * bend, y: hip.y + uy * along - ux * bend },
@@ -75,9 +79,9 @@ function rollingFoot(x: number, angle: number, pivot: Point, clearance = 0) {
     };
 }
 
-function walkingFoot(phase: number) {
-    if (phase < 0.6) {
-        const contact = phase / 0.6;
+function walkingFoot(phase: number, stride = STRIDE, stance = 0.6, clearance = 1.3) {
+    if (phase < stance) {
+        const contact = phase / stance;
         const angle =
             contact < 0.18
                 ? -0.18 * (1 - smooth(contact / 0.18))
@@ -85,32 +89,53 @@ function walkingFoot(phase: number) {
                   ? 0.5 * smooth((contact - 0.72) / 0.28)
                   : 0;
         const pivot = angle < 0 ? { x: -1.9, y: 1.65 } : { x: 3.05, y: 1.35 };
-        // The body travels twelve pixels during contact, preserving a planted
-        // sole at the unchanged twenty-pixel visual stride and 60% stance.
-        return rollingFoot(6 - 12 * contact, angle, pivot);
+        // During stance the body travels the supported part of its stride; heel/toe
+        // pivots stay planted for either presentation's distance-based cycle.
+        return rollingFoot((stride * stance) / 2 - stride * phase, angle, pivot);
     }
-    const swing = (phase - 0.6) / 0.4;
+    const swing = (phase - stance) / (1 - stance);
     const eased = smooth(swing);
-    // Both endpoints have the stance's -20px/cycle velocity. The foot slows
+    // Both endpoints match the stance velocity. The foot slows
     // into heel strike instead of snapping from a stationary swing endpoint.
-    const x = -6 - 8 * swing + 20 * eased;
+    const x = stride * (-stance / 2 - (1 - stance) * swing + eased);
     const angle = mix(0.5, -0.18, eased);
     const pivot = { x: mix(3.05, -1.9, eased), y: mix(1.35, 1.65, eased) };
-    return rollingFoot(x, angle, pivot, Math.sin(Math.PI * swing) ** 2 * 1.3);
+    return rollingFoot(x, angle, pivot, Math.sin(Math.PI * swing) ** 2 * clearance);
 }
 
-export function getHeroPose(kind: HeroKind, phase = 0, amount = 1) {
+export function getHeroPose(
+    kind: HeroKind,
+    phase = 0,
+    amount = 1,
+    gait: 'classic' | 'remastered' = 'classic',
+) {
     phase = ((phase % 1) + 1) % 1;
     const blend = kind === 'walk' ? clamp(amount, 0, 1) : 0;
+    const remastered = gait === 'remastered';
     const body = {
         x: kind === 'crouch' ? -0.8 : kind === 'jump' ? 0.4 : blend * 0.25,
-        y: kind === 'crouch' ? 5 : (1 + Math.cos(phase * Math.PI * 4)) * 0.425 * blend,
+        y:
+            kind === 'crouch'
+                ? 5
+                : (1 + Math.cos(phase * Math.PI * 4)) * (remastered ? 1.05 : 0.425) * blend,
         lean:
             kind === 'crouch' ? 0.12 : kind === 'jump' ? 0.06 : kind === 'death' ? 0 : 0.04 * blend,
     };
     const legs = [false, true].map((far) => {
-        const foot = walkingFoot((phase + (far ? 0.5 : 0)) % 1);
-        let target = { x: mix(far ? -3 : 2.6, foot.x, blend), y: mix(14.2, foot.y, blend) };
+        const foot = walkingFoot(
+            (phase + (far ? 0.5 : 0)) % 1,
+            remastered ? REMASTERED_STRIDE : STRIDE,
+            remastered ? 0.5 : 0.6,
+            remastered ? 2.5 : 1.3,
+        );
+        let target = {
+            x: mix(
+                remastered ? (far ? -1.8 : 3.8) : far ? -3 : 2.6,
+                foot.x + (remastered ? 1.2 : 0),
+                blend,
+            ),
+            y: mix(14.2, foot.y, blend),
+        };
         let angle = foot.angle * blend;
         if (kind === 'crouch') target = { x: far ? -4.5 : 5, y: 14.2 };
         if (kind === 'jump') {
@@ -122,17 +147,64 @@ export function getHeroPose(kind: HeroKind, phase = 0, amount = 1) {
             angle = far ? -0.2 : 0.15;
         }
         if (kind === 'death') {
-            target = { x: far ? -4.6 : 5.7, y: far ? 11.6 : 14 };
+            // Fold both knees forward and lift both boots in the hit reaction.
+            target = remastered
+                ? { x: far ? -2 : 4.5, y: far ? 11.2 : 10.9 }
+                : { x: far ? -4.6 : 5.7, y: far ? 11.6 : 14 };
             angle = far ? -0.35 : -0.2;
         }
         const grounded = kind === 'idle' || kind === 'walk';
         // Hip joints sit inside the pelvis; placing them at the crotch forced
         // a deep knee bend even when the astronaut was standing still.
-        const hipX = grounded ? 0.2 : 0.8;
-        const hipY = grounded ? 0.95 : 3;
-        return leg({ x: body.x + (far ? -hipX : hipX), y: hipY + body.y }, target, angle, far);
+        const hipX = remastered ? 0.3 : grounded ? 0.2 : 0.8;
+        const hipY = remastered ? 1.3 : grounded ? 0.95 : 3;
+        return leg(
+            { x: body.x + (remastered ? 1.2 : 0) + (far ? -hipX : hipX), y: hipY + body.y },
+            target,
+            angle,
+            far,
+            remastered ? 6.7 : UPPER_LEG,
+            remastered ? 6.8 : LOWER_LEG,
+        );
     });
     return { kind, phase, blend, body, legs };
+}
+
+// Blend ankle targets, then solve the knees again: interpolating knee positions
+// directly would shorten the suit's limbs halfway through a posture change.
+export function interpolateHeroPose(from: HeroPose, to: HeroPose, fraction: number): HeroPose {
+    const amount = clamp(fraction, 0, 1);
+    if (amount === 0) return from;
+    if (amount === 1) return to;
+    const point = (a: Point, b: Point): Point => ({
+        x: mix(a.x, b.x, amount),
+        y: mix(a.y, b.y, amount),
+    });
+    return {
+        ...to,
+        phase: mix(from.phase, to.phase, amount),
+        blend: mix(from.blend, to.blend, amount),
+        body: { ...point(from.body, to.body), lean: mix(from.body.lean, to.body.lean, amount) },
+        legs: to.legs.map((target, index) => {
+            const source = from.legs[index];
+            return leg(
+                point(source.hip, target.hip),
+                point(source.ankle, target.ankle),
+                mix(source.footAngle, target.footAngle, amount),
+                target.far,
+                mix(
+                    Math.hypot(source.knee.x - source.hip.x, source.knee.y - source.hip.y),
+                    Math.hypot(target.knee.x - target.hip.x, target.knee.y - target.hip.y),
+                    amount,
+                ),
+                mix(
+                    Math.hypot(source.ankle.x - source.knee.x, source.ankle.y - source.knee.y),
+                    Math.hypot(target.ankle.x - target.knee.x, target.ankle.y - target.knee.y),
+                    amount,
+                ),
+            );
+        }),
+    };
 }
 
 function posture(state: GameState): HeroKind {

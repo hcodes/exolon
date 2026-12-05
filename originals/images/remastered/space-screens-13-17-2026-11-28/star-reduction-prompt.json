@@ -1,0 +1,6 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "source": "red-supergiant.png",
+  "output": "red-supergiant-small.png",
+  "prompt": "Use case: precise-object-edit. Edit target: the attached red supergiant cosmic background for Exolon Remastered screen17. Change ONLY the size of the complete red-orange celestial object, including both solar prominence loops and its subtle corona. Uniformly reduce it to exactly two thirds (about 67 percent) of its current width and height around the existing center of the spherical body. Preserve that body's center at about x=98,y=54 on a 256x176 full-image coordinate grid, so it does not move across the sky. The new sphere radius should be about32 game pixels instead of48, with all prominence loops scaled proportionally. Keep the exact landscape16:11 canvas, nearly black space, sparse tiny stars, circular shape, red-orange surface texture, original brightness and color. Fill the newly vacated area with matching black space. Do not add objects, text, flare, terrain or UI; do not enlarge or move the star to another region. Main requested change is distinctly smaller size, with more breathing room around it."
+}

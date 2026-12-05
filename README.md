@@ -18,6 +18,10 @@ Exolon in TypeScript and Preact, using Canvas 2D and Web Audio: five worlds, 125
 - 🌓 Split — side-by-side graphics modes
 - 🥽 Exolon VR — a separate Three.js/WebXR diorama in the Remastered style
 
+Remastered shares 35 saved object families across 54 static block IDs and all 125 screens. Its single `objects.png` atlas preserves original colors, transparent openings, native repeating segments and source foreground masks; mines and the moving pump reuse the operations atlas. Original references, generation prompts, masters and the comparison catalog are documented in [the object artwork archive](originals/images/remastered/objects-2026-11-28/README.md).
+
+On a new game at screen 1, Remastered opens with a descending ship and a white beam that materializes the astronaut at the original starting position. Gameplay begins after arrival; pause also freezes the sequence. This works in Split and the compatible build. Verify with `npm run check:browser -- --remastered-arrival-only`.
+
 ## Running and building
 
 Requires Node.js 22.12 or later and npm. From the repository root:
@@ -29,7 +33,11 @@ npm run dev
 
 Open http://127.0.0.1:8091. The dev command first builds unminified bundles, then serves **dist/**. Use `npm run build` for a production build with minified JavaScript or `npm run build -- --dev` for a development build. To deploy, copy the contents of `dist/` to a static HTTP server. Source files in `src/` are not served directly: Rolldown compiles TypeScript/TSX and bundles Preact. The build also copies platform PNGs and creates a compatible ES5 version. It clears only `dist/` and leaves `src/` unchanged.
 
+Normal builds copy saved artwork without image generation or archive inputs. To repack the shared object atlas explicitly, run `node tools/graphics/objects.mjs`; this offline tool reads the preserved masters and requires the installed Playwright Chromium browser. See the [runtime asset layout](src/assets/README.md) for the four required Remastered sprite atlases and optional space artwork.
+
 On HTTPS (or localhost), supporting browsers can offer **Install Exolon** in the address bar or browser menu. On iPhone/iPad, use Safari's Share → Add to Home Screen. The installed app opens in a standalone window at the platform picker. Installation availability is controlled by the browser; this does not add offline play or a Service Worker. The web app manifest and its icons use relative, content-versioned URLs, including deployments under `/exolon/`. Check with `npm run check:browser -- --pwa-only`; Chromium also validates installability through DevTools, while all three engines check metadata, icon decoding and the launch URL. These checks do not exercise an OS installation dialog.
+
+Open a platform directly with `?platform=<name>`: `zx-spectrum` (or `retro`), `c64`, `cpc`, `sharp-mz800`, `amiga`, `atari-st`, `remastered`, `gameboy`, `gameboy-color`, `split` or `vr`. For example, `?platform=c64&level=41` opens the C64 title at screen 41. Without a valid `platform`, the home page shows the platform picker. The former `game` and `graphics` parameters are no longer supported. VR opens only after modern secure-context WebXR and WebGL 2 checks pass; otherwise the picker stays available. Direct links may need a first user action to enable audio. Home → Platforms returns to the picker without immediately reopening the linked platform. Check with `npm run check:browser -- --platform-picker-only`.
 
 The Home button stays at the top-left screen edge on every platform and in both orientations. It opens a compact popup below the button, without a heading or close controls. Navigation actions stay in one horizontal row, scrolling on narrow screens; Platforms comes first and returns to the initial launch screen. Start game, Controls, Scores, Pause/Resume, Restart and Menu appear as applicable. Press Home again, click outside or press Escape/Back to close the popup. Settings contains graphics, audio, CHEAT MODE, display and VR view options. Opening either popup pauses an active game; closing it resumes only the game it paused, unless focus, visibility, tracking or controller loss revoked resumption. Home and Settings never open together. Check with `npm run check:browser -- --home-only` and `npm run check:browser -- --settings-panel-only`.
 

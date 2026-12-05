@@ -74,8 +74,7 @@ export async function checkGamepadHint(browser: Browser, name: string) {
             await prepare(page);
             if (platform === 'vr') await installVrSupport(page);
             try {
-                const query = platform === 'retro' ? '' : `game=${platform}&`;
-                await page.goto(`http://127.0.0.1:8091/?${query}${legacy ? 'legacy=1' : ''}`);
+                await page.goto(`http://127.0.0.1:8091/${legacy ? '?legacy=1' : ''}`);
                 await page.locator('[data-platform="retro"][aria-disabled="false"]').waitFor();
                 if (
                     platform === 'vr' &&

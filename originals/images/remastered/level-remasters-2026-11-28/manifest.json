@@ -1,0 +1,2143 @@
+{
+  "source": "source-map.png",
+  "sourceSha256": "8d93a02e9336d9c3389a8d86350e1c9b6307ec9ca346bcd347ffdc71cf5758e0",
+  "sourceSize": {
+    "width": 6400,
+    "height": 910
+  },
+  "stageCount": 5,
+  "levelsPerStage": 25,
+  "screenSize": {
+    "width": 256,
+    "height": 176
+  },
+  "credit": "Exolon; Map created by Pavero, 2002; http://zx-spectrum.wz.cz",
+  "entries": [
+    {
+      "screen": 1,
+      "stage": 1,
+      "level": 1,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-01.png",
+      "modern": "stage-01/modern/level-01.png",
+      "sourceSha256": "65ab7f5b782ff67157b56ab0916f3a454927c9391e2c53506fb6270a45b7546d",
+      "studyGenerated": true,
+      "rendered": "stage-01/rendered/level-01.png",
+      "renderedSha256": "585ef4444b9f603d63ab4b19c60fd143c9fda1b2b70408336d299cac1558917e"
+    },
+    {
+      "screen": 2,
+      "stage": 1,
+      "level": 2,
+      "rect": {
+        "x": 256,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-02.png",
+      "modern": "stage-01/modern/level-02.png",
+      "sourceSha256": "613d619b17412d9ef4771c2464093422b40606884c9fceb84bf34a3605eda9c7",
+      "studyGenerated": true,
+      "rendered": "stage-01/rendered/level-02.png",
+      "renderedSha256": "2ff542bc10c9e42918d13c1bfd0945e1c0980fe7113dbdcef68e1f53002da563"
+    },
+    {
+      "screen": 3,
+      "stage": 1,
+      "level": 3,
+      "rect": {
+        "x": 512,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-03.png",
+      "modern": "stage-01/modern/level-03.png",
+      "sourceSha256": "d2c0499e5a29bfb994d6058f8aae114f14aa06ba3a833b7c73be2765cd2d4f44",
+      "studyGenerated": true,
+      "rendered": "stage-01/rendered/level-03.png",
+      "renderedSha256": "9b6f14df22cf61b8455a0aeb3b1c5c5fb85339774d13f68e0ff2f0b06e2d53e1"
+    },
+    {
+      "screen": 4,
+      "stage": 1,
+      "level": 4,
+      "rect": {
+        "x": 768,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-04.png",
+      "modern": "stage-01/modern/level-04.png",
+      "sourceSha256": "e7d6a8a6a0ba51b52a5b52ea9922612a596c31b33e7c5d0fa88bbfc6a7e984f3",
+      "studyGenerated": true,
+      "rendered": "stage-01/rendered/level-04.png",
+      "renderedSha256": "9e9715d9bdfe578fecd92b872b7bcbeead400c281052ef67ee0583b6777463a2"
+    },
+    {
+      "screen": 5,
+      "stage": 1,
+      "level": 5,
+      "rect": {
+        "x": 1024,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-05.png",
+      "modern": "stage-01/modern/level-05.png",
+      "sourceSha256": "48f52603ed85c960ff9797b2ea9e06ece3d5e00a5cbd6bb21bd971cffc54b084",
+      "studyGenerated": true,
+      "rendered": "stage-01/rendered/level-05.png",
+      "renderedSha256": "53f0152979259f2e2c81af7163bd86809b1b2e4954f45bb1686e69dd8c0f735e"
+    },
+    {
+      "screen": 6,
+      "stage": 1,
+      "level": 6,
+      "rect": {
+        "x": 1280,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-06.png",
+      "modern": "stage-01/modern/level-06.png",
+      "sourceSha256": "08c4a98930c6f21147313d2ba4e42d1e90783738deffb09e7ed1dc0d6a74c680",
+      "studyGenerated": true,
+      "rendered": "stage-01/rendered/level-06.png",
+      "renderedSha256": "d88334e5554b2beff28f3f4bc4baf12027931fdf3d2f42b75cfac00574ae31ae"
+    },
+    {
+      "screen": 7,
+      "stage": 1,
+      "level": 7,
+      "rect": {
+        "x": 1536,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-07.png",
+      "modern": "stage-01/modern/level-07.png",
+      "sourceSha256": "cc5e675d7d278d6da1243eba87f1e343722584a54d82eeabf99996b25dbde312",
+      "studyGenerated": true,
+      "rendered": "stage-01/rendered/level-07.png",
+      "renderedSha256": "d6362d8d1165a51e6bede212c1bec1a6ba567318bfe06b91a6a6af1e0a6038b6"
+    },
+    {
+      "screen": 8,
+      "stage": 1,
+      "level": 8,
+      "rect": {
+        "x": 1792,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-08.png",
+      "modern": "stage-01/modern/level-08.png",
+      "sourceSha256": "8032e54cb9c48811c31944a4dbaf73f9499e702c5bdc529013a7c9a29a408975",
+      "studyGenerated": true,
+      "rendered": "stage-01/rendered/level-08.png",
+      "renderedSha256": "9a321d96db0c952197d493918cb9375a208443539a02a856db07dde3264da4fc"
+    },
+    {
+      "screen": 9,
+      "stage": 1,
+      "level": 9,
+      "rect": {
+        "x": 2048,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-09.png",
+      "modern": "stage-01/modern/level-09.png",
+      "sourceSha256": "9bd5cf44bf794940bfe889913362be60487f8f089fe646062ffdb42f07cdc989",
+      "studyGenerated": true,
+      "rendered": "stage-01/rendered/level-09.png",
+      "renderedSha256": "343c2c5946f7e3d68445130fa0cfe5c413a2fc6cd69cd81849f76b52e06763d9"
+    },
+    {
+      "screen": 10,
+      "stage": 1,
+      "level": 10,
+      "rect": {
+        "x": 2304,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-10.png",
+      "modern": "stage-01/modern/level-10.png",
+      "sourceSha256": "354cb3f959972020b16c3c15ba13289825d94b9a28f5f1680b29206b3630efdb",
+      "studyGenerated": true,
+      "rendered": "stage-01/rendered/level-10.png",
+      "renderedSha256": "3a5505407d796a3dd46b8ea02e32bf4d3430ee75f4a7f550e6bbbbfca160b9e5"
+    },
+    {
+      "screen": 11,
+      "stage": 1,
+      "level": 11,
+      "rect": {
+        "x": 2560,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-11.png",
+      "modern": "stage-01/modern/level-11.png",
+      "sourceSha256": "f81e3a502f0db66162c8d82b6ef3be0c721a2db442be40df5a7dd0d682c762f1",
+      "studyGenerated": true,
+      "rendered": "stage-01/rendered/level-11.png",
+      "renderedSha256": "8f9179e1587d782ddd0d1d3e24bfaa3919ff3e7ddeed9a04cb0c158b5ac1e493"
+    },
+    {
+      "screen": 12,
+      "stage": 1,
+      "level": 12,
+      "rect": {
+        "x": 2816,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-12.png",
+      "modern": "stage-01/modern/level-12.png",
+      "sourceSha256": "c93a3a5aa5cd9b35eaa41ff3dc4e5a09b129f818d7954efb08ae30d3ac8835bb",
+      "studyGenerated": true,
+      "rendered": "stage-01/rendered/level-12.png",
+      "renderedSha256": "c207d8dc9d6260a3009c7f3b045548cf507b4c4b4852d5abcc9442dcd565ff88"
+    },
+    {
+      "screen": 13,
+      "stage": 1,
+      "level": 13,
+      "rect": {
+        "x": 3072,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-13.png",
+      "modern": "stage-01/modern/level-13.png",
+      "sourceSha256": "424e377567089887d8296b7054871258f476006ef1afbe828d5332180954b8ec",
+      "studyGenerated": false,
+      "rendered": "stage-01/rendered/level-13.png",
+      "renderedSha256": "d6ce5e7e82189c03844579817a8001de60d239430442652284b0fcf044ba3252"
+    },
+    {
+      "screen": 14,
+      "stage": 1,
+      "level": 14,
+      "rect": {
+        "x": 3328,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-14.png",
+      "modern": "stage-01/modern/level-14.png",
+      "sourceSha256": "1a41be1810de621b1138c18fd1a4e1f3dde3b3685f594e8dc0a810bf4610dd9e",
+      "studyGenerated": false,
+      "rendered": "stage-01/rendered/level-14.png",
+      "renderedSha256": "c32e629f30db043678362900cd36bc20a87f51b995f47c771dccd40dd844a9c7"
+    },
+    {
+      "screen": 15,
+      "stage": 1,
+      "level": 15,
+      "rect": {
+        "x": 3584,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-15.png",
+      "modern": "stage-01/modern/level-15.png",
+      "sourceSha256": "689d5090fb8d1e7dcf76d30d9d69caacfa9b11a532922347f17ef5d1162e6940",
+      "studyGenerated": false,
+      "rendered": "stage-01/rendered/level-15.png",
+      "renderedSha256": "0dacdeb9156ee088ed5e78ca6a28d67917f7e8122e922092123ee16deb3a4b61"
+    },
+    {
+      "screen": 16,
+      "stage": 1,
+      "level": 16,
+      "rect": {
+        "x": 3840,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-16.png",
+      "modern": "stage-01/modern/level-16.png",
+      "sourceSha256": "c48f113be19e4fd507766f23a64f450e7dfda52bf96c5018ec872c7c8bcfc33c",
+      "studyGenerated": false,
+      "rendered": "stage-01/rendered/level-16.png",
+      "renderedSha256": "890514ec69464fd0710c43b0385e387b8d99d3a19b8faa94a1f5bb4f7faac99a"
+    },
+    {
+      "screen": 17,
+      "stage": 1,
+      "level": 17,
+      "rect": {
+        "x": 4096,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-17.png",
+      "modern": "stage-01/modern/level-17.png",
+      "sourceSha256": "930b123a806d39fccba19508f97343041d759c48d103790762c3a30dc95ee1b0",
+      "studyGenerated": false,
+      "rendered": "stage-01/rendered/level-17.png",
+      "renderedSha256": "4cfa4028c976bf26be865947369529147fd36d3dca1f6904c27bb7535621c0fe"
+    },
+    {
+      "screen": 18,
+      "stage": 1,
+      "level": 18,
+      "rect": {
+        "x": 4352,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-18.png",
+      "modern": "stage-01/modern/level-18.png",
+      "sourceSha256": "d11e052814a0aeabff72a4ab9a9847a1b23c5965e5017d65e66472e1dfa6544d",
+      "studyGenerated": false,
+      "rendered": "stage-01/rendered/level-18.png",
+      "renderedSha256": "8ac7069c4b16bd71bdb034eed044908790cf761c4911b3cea3fb0a3b12076e57"
+    },
+    {
+      "screen": 19,
+      "stage": 1,
+      "level": 19,
+      "rect": {
+        "x": 4608,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-19.png",
+      "modern": "stage-01/modern/level-19.png",
+      "sourceSha256": "ded539643636be10ed740c994e9a375b8a1a2a5da3f827b42928de952541e811",
+      "studyGenerated": false,
+      "rendered": "stage-01/rendered/level-19.png",
+      "renderedSha256": "dfaf3481f870a057902389272850b1ace4b07631632061f01dd5989f14fe8200"
+    },
+    {
+      "screen": 20,
+      "stage": 1,
+      "level": 20,
+      "rect": {
+        "x": 4864,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-20.png",
+      "modern": "stage-01/modern/level-20.png",
+      "sourceSha256": "69fa76ecb679ceeb21b7658c67d892398e51ff2ce62b437a07b66ab43cedcb02",
+      "studyGenerated": false,
+      "rendered": "stage-01/rendered/level-20.png",
+      "renderedSha256": "f8f34b154539d7e699a0501ed03e4124801bc5daa31cfbd3fb27593019361e5c"
+    },
+    {
+      "screen": 21,
+      "stage": 1,
+      "level": 21,
+      "rect": {
+        "x": 5120,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-21.png",
+      "modern": "stage-01/modern/level-21.png",
+      "sourceSha256": "fc87f79626920f6c6600ed3afa7b86f6a599a3034a03ac3baa0b9d70b69ae2a0",
+      "studyGenerated": false,
+      "rendered": "stage-01/rendered/level-21.png",
+      "renderedSha256": "0e8e1deb3852941535dcfc0a255c9d4b827eb3f0d15d6ac703fb76174e0f8ce6"
+    },
+    {
+      "screen": 22,
+      "stage": 1,
+      "level": 22,
+      "rect": {
+        "x": 5376,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-22.png",
+      "modern": "stage-01/modern/level-22.png",
+      "sourceSha256": "ac4061f10b35350e4030086fc01de8bbc6b960ee9391e17d64a1b90949e5b741",
+      "studyGenerated": false,
+      "rendered": "stage-01/rendered/level-22.png",
+      "renderedSha256": "93904fd735a369ab363822eea99ca2424fdf0a2ff9c0d2d4948b998485f2de1b"
+    },
+    {
+      "screen": 23,
+      "stage": 1,
+      "level": 23,
+      "rect": {
+        "x": 5632,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-23.png",
+      "modern": "stage-01/modern/level-23.png",
+      "sourceSha256": "6ddb4dec7dbe2f8b17929b0e5fb8a64dca2608dc1b28fa01311ea521fb3d225f",
+      "studyGenerated": false,
+      "rendered": "stage-01/rendered/level-23.png",
+      "renderedSha256": "ae782d73469b5a34521a58f49fb1403880c5912071a5fc0ab38b7cc7eb289bfb"
+    },
+    {
+      "screen": 24,
+      "stage": 1,
+      "level": 24,
+      "rect": {
+        "x": 5888,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-24.png",
+      "modern": "stage-01/modern/level-24.png",
+      "sourceSha256": "cab09f4a14ed096ac6be00a7d833ad7adba6e6392f2b9902b31c840c16f797cb",
+      "studyGenerated": false,
+      "rendered": "stage-01/rendered/level-24.png",
+      "renderedSha256": "b49c59183cb995e1bbc79520e538ac7bb99ea5e2f1ac54ff60d26bb093697e1e"
+    },
+    {
+      "screen": 25,
+      "stage": 1,
+      "level": 25,
+      "rect": {
+        "x": 6144,
+        "y": 0,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-01/source/level-25.png",
+      "modern": "stage-01/modern/level-25.png",
+      "sourceSha256": "9e3b15956106fad612a2f34f803e188bed4aea1575a1eff9837615d9aac21009",
+      "studyGenerated": false,
+      "rendered": "stage-01/rendered/level-25.png",
+      "renderedSha256": "46f623358a066fd8125a68bf57817fa4dcc02c9519dea64dc3abc706f075ac47"
+    },
+    {
+      "screen": 26,
+      "stage": 2,
+      "level": 1,
+      "rect": {
+        "x": 0,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-01.png",
+      "modern": "stage-02/modern/level-01.png",
+      "sourceSha256": "ec2f8d9ccca19f66d01844f8e5036608e70c620420a84e751372e98e80e6bd88",
+      "studyGenerated": false,
+      "rendered": "stage-02/rendered/level-01.png",
+      "renderedSha256": "3b5b4e91a21846de0b0a1c24dba3149c7a0309d3f01501efc7b2c0c45c7b104f"
+    },
+    {
+      "screen": 27,
+      "stage": 2,
+      "level": 2,
+      "rect": {
+        "x": 256,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-02.png",
+      "modern": "stage-02/modern/level-02.png",
+      "sourceSha256": "4da14e15270c712b95f2088b241587d391209c5d60ec94a9f493f2d06a60a691",
+      "studyGenerated": false,
+      "rendered": "stage-02/rendered/level-02.png",
+      "renderedSha256": "651e24126d6183f6c1fe882b3b88c828790d33915e6dbc1cd7b1d296bc67221f"
+    },
+    {
+      "screen": 28,
+      "stage": 2,
+      "level": 3,
+      "rect": {
+        "x": 512,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-03.png",
+      "modern": "stage-02/modern/level-03.png",
+      "sourceSha256": "2b66f4ed3d046cab2f8928430d8693304aa88d69205abdab1761c68dc44dde8b",
+      "studyGenerated": false,
+      "rendered": "stage-02/rendered/level-03.png",
+      "renderedSha256": "5b6e1ac26bfe097824d2779e520424f1f3dd394bc4d6caaa95928c848dd17b39"
+    },
+    {
+      "screen": 29,
+      "stage": 2,
+      "level": 4,
+      "rect": {
+        "x": 768,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-04.png",
+      "modern": "stage-02/modern/level-04.png",
+      "sourceSha256": "f4a99f82ae0d9b0ae86d02d17fca2233031e58ad4281f0f8c10317886f22b32d",
+      "studyGenerated": false,
+      "rendered": "stage-02/rendered/level-04.png",
+      "renderedSha256": "fedfa901ca7b9dac6e2b745cb4adb5f995657c58c81cda3645065e69dc6c857c"
+    },
+    {
+      "screen": 30,
+      "stage": 2,
+      "level": 5,
+      "rect": {
+        "x": 1024,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-05.png",
+      "modern": "stage-02/modern/level-05.png",
+      "sourceSha256": "32be717f4f7765ebbe17c8c5ca447c2777c42c5963c955443c49ece6d2618f64",
+      "studyGenerated": false,
+      "rendered": "stage-02/rendered/level-05.png",
+      "renderedSha256": "bf4355f23a53a74a296a25c6210d46537f51ea2745de27b3dc502b817172127d"
+    },
+    {
+      "screen": 31,
+      "stage": 2,
+      "level": 6,
+      "rect": {
+        "x": 1280,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-06.png",
+      "modern": "stage-02/modern/level-06.png",
+      "sourceSha256": "66edf9b364216e7af5998f684c85dc75dc82d085568b14f6622dc342cc555604",
+      "studyGenerated": false,
+      "rendered": "stage-02/rendered/level-06.png",
+      "renderedSha256": "8b2aaa1feb9295dc78d650f5e3257462afe940e7acc02255b6a8a3483b594317"
+    },
+    {
+      "screen": 32,
+      "stage": 2,
+      "level": 7,
+      "rect": {
+        "x": 1536,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-07.png",
+      "modern": "stage-02/modern/level-07.png",
+      "sourceSha256": "b67171be97b8ecf21b0537c4c85b9920b1c4bd01a1d5b697479f0f6d823ab606",
+      "studyGenerated": false,
+      "rendered": "stage-02/rendered/level-07.png",
+      "renderedSha256": "c102bc97fc7fee9f1f913b8261ee3c8aad58ac7e691332997ebf40b10c7800c7"
+    },
+    {
+      "screen": 33,
+      "stage": 2,
+      "level": 8,
+      "rect": {
+        "x": 1792,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-08.png",
+      "modern": "stage-02/modern/level-08.png",
+      "sourceSha256": "114ca59cfb2feff6e6d710e858ad6915b8458f310308c26da9874d4ac7fba70e",
+      "studyGenerated": true,
+      "rendered": "stage-02/rendered/level-08.png",
+      "renderedSha256": "7bd9e77866e236487ba9a3bfd1f3b63cb497090f6ce90755fb4b69c8b8439d3d"
+    },
+    {
+      "screen": 34,
+      "stage": 2,
+      "level": 9,
+      "rect": {
+        "x": 2048,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-09.png",
+      "modern": "stage-02/modern/level-09.png",
+      "sourceSha256": "3d725a5ac4cdf6c8aca904094b5ccfdeb64033b466fc15d6c10480ecdcbad658",
+      "studyGenerated": true,
+      "rendered": "stage-02/rendered/level-09.png",
+      "renderedSha256": "564a3c88d045d7adf5686bc983d6aeccd46908ad3b3dac9f44a51fce5957999d"
+    },
+    {
+      "screen": 35,
+      "stage": 2,
+      "level": 10,
+      "rect": {
+        "x": 2304,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-10.png",
+      "modern": "stage-02/modern/level-10.png",
+      "sourceSha256": "96e7dbe0290dabf67a2d5fa67cdfab32f181c4d534453fc3122390750c450566",
+      "studyGenerated": true,
+      "rendered": "stage-02/rendered/level-10.png",
+      "renderedSha256": "068f6dbd93d3e07a2cd9ca3fdc0929198c9414aa2007a33346e58ebf5793b59a"
+    },
+    {
+      "screen": 36,
+      "stage": 2,
+      "level": 11,
+      "rect": {
+        "x": 2560,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-11.png",
+      "modern": "stage-02/modern/level-11.png",
+      "sourceSha256": "1a3d95628d88a76e6193c8a7096eaf700575d9886609057b36570d62c254bfcd",
+      "studyGenerated": true,
+      "rendered": "stage-02/rendered/level-11.png",
+      "renderedSha256": "3e85c5f0ea0c886c747c6c17cc81125e06e56bf31444e3c968357e786328fdb9"
+    },
+    {
+      "screen": 37,
+      "stage": 2,
+      "level": 12,
+      "rect": {
+        "x": 2816,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-12.png",
+      "modern": "stage-02/modern/level-12.png",
+      "sourceSha256": "be58065021152a7e93cdde99804d7865d4d83ab93b0d5c9700ea6ff89012a7e1",
+      "studyGenerated": true,
+      "rendered": "stage-02/rendered/level-12.png",
+      "renderedSha256": "bd1c28765cb98d84c75a8bddf51c4154c789a8b6ba923fd5a7fd05031c205d0d"
+    },
+    {
+      "screen": 38,
+      "stage": 2,
+      "level": 13,
+      "rect": {
+        "x": 3072,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-13.png",
+      "modern": "stage-02/modern/level-13.png",
+      "sourceSha256": "3473acddc262a2916f6f7b29fae69bd79885ac6c532298b9cdef15882eaca9b1",
+      "studyGenerated": true,
+      "rendered": "stage-02/rendered/level-13.png",
+      "renderedSha256": "d1456d6d2105a06291529a0b3036e722e0e158c28e24c5aa8e7881ef4396c7be"
+    },
+    {
+      "screen": 39,
+      "stage": 2,
+      "level": 14,
+      "rect": {
+        "x": 3328,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-14.png",
+      "modern": "stage-02/modern/level-14.png",
+      "sourceSha256": "a2dd37d71460371a5ae243ea477d63c16a4301ac648ce285de137e8a31660d64",
+      "studyGenerated": true,
+      "rendered": "stage-02/rendered/level-14.png",
+      "renderedSha256": "72d91eb363f4be68eec23d765b4797416572ab549fe9c0b83e6a183287ba758e"
+    },
+    {
+      "screen": 40,
+      "stage": 2,
+      "level": 15,
+      "rect": {
+        "x": 3584,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-15.png",
+      "modern": "stage-02/modern/level-15.png",
+      "sourceSha256": "f15da36d6bbb3d591e01d3d49dda225140b4b9d3de63702f4142004e05521c06",
+      "studyGenerated": true,
+      "rendered": "stage-02/rendered/level-15.png",
+      "renderedSha256": "6f99c49b484ed870ef44c608fd1714f6873ee82e0db72b2863ea5ca87f99ac8c"
+    },
+    {
+      "screen": 41,
+      "stage": 2,
+      "level": 16,
+      "rect": {
+        "x": 3840,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-16.png",
+      "modern": "stage-02/modern/level-16.png",
+      "sourceSha256": "458018f9dc6a05b2278ae59a9118b90b4422c6f4fa76d8db453eb066396f42bf",
+      "studyGenerated": true,
+      "rendered": "stage-02/rendered/level-16.png",
+      "renderedSha256": "f9adbaa05fad3882e3c5dfeae59c4039ae64127edc4fff546caa0a9773ecdd67"
+    },
+    {
+      "screen": 42,
+      "stage": 2,
+      "level": 17,
+      "rect": {
+        "x": 4096,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-17.png",
+      "modern": "stage-02/modern/level-17.png",
+      "sourceSha256": "01fba046126c534fc9394eb2ffdb2d1f2bc561ae5e99d5380b5b1e3208189d23",
+      "studyGenerated": true,
+      "rendered": "stage-02/rendered/level-17.png",
+      "renderedSha256": "2d1ed02ceb08a701b4e208749b01f4c70e06b90baf38d5dc5fafc65db96de926"
+    },
+    {
+      "screen": 43,
+      "stage": 2,
+      "level": 18,
+      "rect": {
+        "x": 4352,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-18.png",
+      "modern": "stage-02/modern/level-18.png",
+      "sourceSha256": "0c47c5947dba354bb6bd9b7c85e31a46ef1c8bf9c2a8273c85f6c6bc2c436fc5",
+      "studyGenerated": false,
+      "rendered": "stage-02/rendered/level-18.png",
+      "renderedSha256": "cc270c7b6a5684029865be5183dee97db453dc8724a82b61dbf37507e979bbec"
+    },
+    {
+      "screen": 44,
+      "stage": 2,
+      "level": 19,
+      "rect": {
+        "x": 4608,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-19.png",
+      "modern": "stage-02/modern/level-19.png",
+      "sourceSha256": "67ed69fb77f0eac87b4cc7e9c396aa93e25047d4eeee91bfd97a092d011b5ee7",
+      "studyGenerated": false,
+      "rendered": "stage-02/rendered/level-19.png",
+      "renderedSha256": "5607bbb2bf501d0ef75af2f7afa006cef301924a1f9d81c6a6105ff8da58175d"
+    },
+    {
+      "screen": 45,
+      "stage": 2,
+      "level": 20,
+      "rect": {
+        "x": 4864,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-20.png",
+      "modern": "stage-02/modern/level-20.png",
+      "sourceSha256": "cb1ac1c0672cb65e277fd83df870183159008fb7ca78bdf60c0648d28be8f18c",
+      "studyGenerated": false,
+      "rendered": "stage-02/rendered/level-20.png",
+      "renderedSha256": "1a0ec9b80dd46de4f3e932cc891bd615724ee3559d631e0359a44ee156848809"
+    },
+    {
+      "screen": 46,
+      "stage": 2,
+      "level": 21,
+      "rect": {
+        "x": 5120,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-21.png",
+      "modern": "stage-02/modern/level-21.png",
+      "sourceSha256": "5024831dc8e9fabcf151cd93b0903d6c6437566819b1ef9c01a3286fe757d383",
+      "studyGenerated": false,
+      "rendered": "stage-02/rendered/level-21.png",
+      "renderedSha256": "445bd60e7a4c29be875ee1953df16dfec5368e21131214eead1830f9fe607472"
+    },
+    {
+      "screen": 47,
+      "stage": 2,
+      "level": 22,
+      "rect": {
+        "x": 5376,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-22.png",
+      "modern": "stage-02/modern/level-22.png",
+      "sourceSha256": "fddf6188d31ddcca1464565c541afe84998817c94be13db07ebb8f89066ce52b",
+      "studyGenerated": false,
+      "rendered": "stage-02/rendered/level-22.png",
+      "renderedSha256": "38834346dbff6c9fdf36245534fa2cdab494079a2602ced2e944ee23278e2efa"
+    },
+    {
+      "screen": 48,
+      "stage": 2,
+      "level": 23,
+      "rect": {
+        "x": 5632,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-23.png",
+      "modern": "stage-02/modern/level-23.png",
+      "sourceSha256": "5af08671cf378ebf55162aa83726aa8f76e4cb9091d33475113cf5d7c37a9412",
+      "studyGenerated": false,
+      "rendered": "stage-02/rendered/level-23.png",
+      "renderedSha256": "6a3c3a24712e5559182e481babe2eea071c96c2a0258e9f873c9632ca7505544"
+    },
+    {
+      "screen": 49,
+      "stage": 2,
+      "level": 24,
+      "rect": {
+        "x": 5888,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-24.png",
+      "modern": "stage-02/modern/level-24.png",
+      "sourceSha256": "667422205a351b19857a4e9905f3dbe6d523128bf5a28b99af3c0cd680e96854",
+      "studyGenerated": false,
+      "rendered": "stage-02/rendered/level-24.png",
+      "renderedSha256": "f0eb6a154874cedea7adf454941999730be45db3b97d8e8cc309b8e038ad6ccf"
+    },
+    {
+      "screen": 50,
+      "stage": 2,
+      "level": 25,
+      "rect": {
+        "x": 6144,
+        "y": 176,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-02/source/level-25.png",
+      "modern": "stage-02/modern/level-25.png",
+      "sourceSha256": "5977cf7a5e97fd13a86801c4223ee517ebf607ba8b16d67c0b750012153164dc",
+      "studyGenerated": false,
+      "rendered": "stage-02/rendered/level-25.png",
+      "renderedSha256": "8e9be7bcbd272d091d5ab3e9305a4494b8c61a8700fb21ca4198b3a53f02c28f"
+    },
+    {
+      "screen": 51,
+      "stage": 3,
+      "level": 1,
+      "rect": {
+        "x": 0,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-01.png",
+      "modern": "stage-03/modern/level-01.png",
+      "sourceSha256": "55fec95c2fa644a2c18378c3b422392e22aeb2c7d1ac268e62836a99ae1f1438",
+      "studyGenerated": false,
+      "rendered": "stage-03/rendered/level-01.png",
+      "renderedSha256": "0d88c33b0d023048f820a75976c538bb922906ac9fb89d441a7630e35a688fca"
+    },
+    {
+      "screen": 52,
+      "stage": 3,
+      "level": 2,
+      "rect": {
+        "x": 256,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-02.png",
+      "modern": "stage-03/modern/level-02.png",
+      "sourceSha256": "9b4b91718de66c42d2431262085b4c88638e3cfbe3ef63cbf30c9415181814fa",
+      "studyGenerated": false,
+      "rendered": "stage-03/rendered/level-02.png",
+      "renderedSha256": "cd2c51d1db9355354ddbef78c73c3e6e1e52408125d1867f421bbf4ffb60140b"
+    },
+    {
+      "screen": 53,
+      "stage": 3,
+      "level": 3,
+      "rect": {
+        "x": 512,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-03.png",
+      "modern": "stage-03/modern/level-03.png",
+      "sourceSha256": "6fe6c8986802ce6990edaa16b877c942fbe202ae331cf7142bfc9b518804b66b",
+      "studyGenerated": false,
+      "rendered": "stage-03/rendered/level-03.png",
+      "renderedSha256": "dafc2ed5d73d7173a28072817d92165c08714d14b56b09f8de3bc27eee53bedd"
+    },
+    {
+      "screen": 54,
+      "stage": 3,
+      "level": 4,
+      "rect": {
+        "x": 768,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-04.png",
+      "modern": "stage-03/modern/level-04.png",
+      "sourceSha256": "a69fdc465e68cdc82371f6c5e54e11e20fa8ca15c991aa04ed8e9fa1e07b76b0",
+      "studyGenerated": false,
+      "rendered": "stage-03/rendered/level-04.png",
+      "renderedSha256": "0fad59a05a9288a61d8c11674a59c3c2d3e9edb109838d61e7a9e95e097d6d34"
+    },
+    {
+      "screen": 55,
+      "stage": 3,
+      "level": 5,
+      "rect": {
+        "x": 1024,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-05.png",
+      "modern": "stage-03/modern/level-05.png",
+      "sourceSha256": "fdffcc4147c5dc044d774b069591c4229e9e8aaee83a6b828edb716ea5c5d92f",
+      "studyGenerated": false,
+      "rendered": "stage-03/rendered/level-05.png",
+      "renderedSha256": "a8f1589ac2d7d45b97417f922b95d8629c32539ad6d8362d538379ea223a8243"
+    },
+    {
+      "screen": 56,
+      "stage": 3,
+      "level": 6,
+      "rect": {
+        "x": 1280,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-06.png",
+      "modern": "stage-03/modern/level-06.png",
+      "sourceSha256": "f2a631ccd1c23701f71de269bf0d4113b9509c08438b0089b9f1249d2b16d3f1",
+      "studyGenerated": false,
+      "rendered": "stage-03/rendered/level-06.png",
+      "renderedSha256": "5b2e31786b3f8ef4c68f4d6c7e00e89d809eb5e6227d9e1f1b2f8a74bd772641"
+    },
+    {
+      "screen": 57,
+      "stage": 3,
+      "level": 7,
+      "rect": {
+        "x": 1536,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-07.png",
+      "modern": "stage-03/modern/level-07.png",
+      "sourceSha256": "a2132780ef43b326165f390e37c73e9c68652c40d49be07a196c1730c8dad170",
+      "studyGenerated": false,
+      "rendered": "stage-03/rendered/level-07.png",
+      "renderedSha256": "3e68ce5dc69db29d7a3439ec8a3e8aeb30d4802302173cbeb95f259a460e8125"
+    },
+    {
+      "screen": 58,
+      "stage": 3,
+      "level": 8,
+      "rect": {
+        "x": 1792,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-08.png",
+      "modern": "stage-03/modern/level-08.png",
+      "sourceSha256": "df8412d39a09366a61d59ff0b922700d14665afefc69a53e059a35ad69f6dccb",
+      "studyGenerated": false,
+      "rendered": "stage-03/rendered/level-08.png",
+      "renderedSha256": "8055c6a7c5e526f59b158d0cdd85ec68e4a66032119c70e39d181889da2c269c"
+    },
+    {
+      "screen": 59,
+      "stage": 3,
+      "level": 9,
+      "rect": {
+        "x": 2048,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-09.png",
+      "modern": "stage-03/modern/level-09.png",
+      "sourceSha256": "c2b5a2cc19ef7f5eaf7700d654b9b3f2820de2416d6b7dcdfda10f3d09959625",
+      "studyGenerated": false,
+      "rendered": "stage-03/rendered/level-09.png",
+      "renderedSha256": "ec69fc8b31f6e6e8cd05a9ea20d85374b8051b3bd4307d1620052112a6ee6535"
+    },
+    {
+      "screen": 60,
+      "stage": 3,
+      "level": 10,
+      "rect": {
+        "x": 2304,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-10.png",
+      "modern": "stage-03/modern/level-10.png",
+      "sourceSha256": "0c1c1359ff2a63a889041a9fb4189ae5fcf64b4d6008f91a468614d8a9a37ff2",
+      "studyGenerated": false,
+      "rendered": "stage-03/rendered/level-10.png",
+      "renderedSha256": "6733d323370e66a6a4697506a6a27123856040b365e8f8b8460b7b475c28ba99"
+    },
+    {
+      "screen": 61,
+      "stage": 3,
+      "level": 11,
+      "rect": {
+        "x": 2560,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-11.png",
+      "modern": "stage-03/modern/level-11.png",
+      "sourceSha256": "6ee0fb2646a72c613b0cac685791cc088dbe5615e0f1545aa289886654871599",
+      "studyGenerated": false,
+      "rendered": "stage-03/rendered/level-11.png",
+      "renderedSha256": "55a39a3900823e697832ece552b3dbff0fcf6373a9bc2dc0423b8eb8b32ddd60"
+    },
+    {
+      "screen": 62,
+      "stage": 3,
+      "level": 12,
+      "rect": {
+        "x": 2816,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-12.png",
+      "modern": "stage-03/modern/level-12.png",
+      "sourceSha256": "7e55dcc9d3102364f1539696e3b2fe4fa1c23f51e4374754f30f394e7bc18bf1",
+      "studyGenerated": false,
+      "rendered": "stage-03/rendered/level-12.png",
+      "renderedSha256": "c449b79b4a3e51b3e65e932760dc66cf96609af91805fd2dac54beb3c0eccd9b"
+    },
+    {
+      "screen": 63,
+      "stage": 3,
+      "level": 13,
+      "rect": {
+        "x": 3072,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-13.png",
+      "modern": "stage-03/modern/level-13.png",
+      "sourceSha256": "5d85527dbc654ecbe1f982f2370604e1010c0c932c892facbfd1ec6150a575e4",
+      "studyGenerated": false,
+      "rendered": "stage-03/rendered/level-13.png",
+      "renderedSha256": "e26ac197e3fb43ae9968ccf5f246a2cb13cfbc8b749a0063888c2fb13757e964"
+    },
+    {
+      "screen": 64,
+      "stage": 3,
+      "level": 14,
+      "rect": {
+        "x": 3328,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-14.png",
+      "modern": "stage-03/modern/level-14.png",
+      "sourceSha256": "9da592fdd878c6ff459665b5ca5e4b9ebbaaf58594c28bd657ccf11567f7d34b",
+      "studyGenerated": false,
+      "rendered": "stage-03/rendered/level-14.png",
+      "renderedSha256": "496a5e6a9afb909e533330920e995ea8dd6c672189922f3eb4751cc928e6dcf8"
+    },
+    {
+      "screen": 65,
+      "stage": 3,
+      "level": 15,
+      "rect": {
+        "x": 3584,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-15.png",
+      "modern": "stage-03/modern/level-15.png",
+      "sourceSha256": "4fc67e7e24a6a4f4bc3f8b98664e48c197b18d9ba288c190cad677b93365f895",
+      "studyGenerated": true,
+      "rendered": "stage-03/rendered/level-15.png",
+      "renderedSha256": "2a47a3a272b2b5c75ae9f992af9043f44794fcb93728b672e7556375452b3caf"
+    },
+    {
+      "screen": 66,
+      "stage": 3,
+      "level": 16,
+      "rect": {
+        "x": 3840,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-16.png",
+      "modern": "stage-03/modern/level-16.png",
+      "sourceSha256": "47cfa00621d16b821e541d20cac04bf1b455ac55c477252360aea35b0c08d726",
+      "studyGenerated": true,
+      "rendered": "stage-03/rendered/level-16.png",
+      "renderedSha256": "d23e67796200a7e0ada3160ce89d4cef8eb8c00dc41de1c06645c3e2f80f664b"
+    },
+    {
+      "screen": 67,
+      "stage": 3,
+      "level": 17,
+      "rect": {
+        "x": 4096,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-17.png",
+      "modern": "stage-03/modern/level-17.png",
+      "sourceSha256": "f6a0ef43313caca3fd0d77d4b43d35f600e608fcc0d53294c9923f4cd1bfb31a",
+      "studyGenerated": true,
+      "rendered": "stage-03/rendered/level-17.png",
+      "renderedSha256": "9ee595a039c7ec976f3f56b1638513c40be9ac29d452480eabc546c31136b390"
+    },
+    {
+      "screen": 68,
+      "stage": 3,
+      "level": 18,
+      "rect": {
+        "x": 4352,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-18.png",
+      "modern": "stage-03/modern/level-18.png",
+      "sourceSha256": "e483ad71a9c0d1f3d499b1340f34e1d2db344f3579fd756fbe3e36081c930f2b",
+      "studyGenerated": true,
+      "rendered": "stage-03/rendered/level-18.png",
+      "renderedSha256": "91736193f41d857b31c16fe16c3539fa58cba5cc90a8eefad9120abb87d4be7a"
+    },
+    {
+      "screen": 69,
+      "stage": 3,
+      "level": 19,
+      "rect": {
+        "x": 4608,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-19.png",
+      "modern": "stage-03/modern/level-19.png",
+      "sourceSha256": "83b8779604633e327ad5493858ca6e68eee5820469bef412c870c02a787f6cf4",
+      "studyGenerated": true,
+      "rendered": "stage-03/rendered/level-19.png",
+      "renderedSha256": "7b1070a8fba6c7feebcae6703de6999d1c5f5d8111ac6d3fb01508e6c01fa104"
+    },
+    {
+      "screen": 70,
+      "stage": 3,
+      "level": 20,
+      "rect": {
+        "x": 4864,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-20.png",
+      "modern": "stage-03/modern/level-20.png",
+      "sourceSha256": "a2779675e01f6f13c5e233db5f742f476258d72f5a765994ef20f65e96724103",
+      "studyGenerated": true,
+      "rendered": "stage-03/rendered/level-20.png",
+      "renderedSha256": "ec20380f20a18722225f21b322fdcaeeb07c378fec48a108e9016230dcf1838b"
+    },
+    {
+      "screen": 71,
+      "stage": 3,
+      "level": 21,
+      "rect": {
+        "x": 5120,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-21.png",
+      "modern": "stage-03/modern/level-21.png",
+      "sourceSha256": "19140355056ddc9c790d70bd035b4ccb528eca0b6056319a14d233ca5394ffb8",
+      "studyGenerated": true,
+      "rendered": "stage-03/rendered/level-21.png",
+      "renderedSha256": "459f2634ea0b5df8161dcb2f740eb84da0946313781e1b4f6d41b14a106c682a"
+    },
+    {
+      "screen": 72,
+      "stage": 3,
+      "level": 22,
+      "rect": {
+        "x": 5376,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-22.png",
+      "modern": "stage-03/modern/level-22.png",
+      "sourceSha256": "8d0153173350d7f3b95820ecd9efe48176694d01388308acac62144b118ff0cc",
+      "studyGenerated": true,
+      "rendered": "stage-03/rendered/level-22.png",
+      "renderedSha256": "df6987193fa74302614610824bf4029f432e985636de7cd587f52e0ec2ab4573"
+    },
+    {
+      "screen": 73,
+      "stage": 3,
+      "level": 23,
+      "rect": {
+        "x": 5632,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-23.png",
+      "modern": "stage-03/modern/level-23.png",
+      "sourceSha256": "a9cf7ad45aed80bd75613a5d882b24d587b08259ce77ce7752296f21fa8e10b0",
+      "studyGenerated": true,
+      "rendered": "stage-03/rendered/level-23.png",
+      "renderedSha256": "111b802371cbb0466772fe09d05e5ba15ad311b5cf78b59fc6bceb6d0cc39d1c"
+    },
+    {
+      "screen": 74,
+      "stage": 3,
+      "level": 24,
+      "rect": {
+        "x": 5888,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-24.png",
+      "modern": "stage-03/modern/level-24.png",
+      "sourceSha256": "55c66575b0e57489440b8db8a4cf9e0cf0a2a325bfc0e8dab7735149107a4fb7",
+      "studyGenerated": true,
+      "rendered": "stage-03/rendered/level-24.png",
+      "renderedSha256": "8fe56d7d0c61b28f75eb178e6b815c6a09110d739e250d46b745dbc518a51a50"
+    },
+    {
+      "screen": 75,
+      "stage": 3,
+      "level": 25,
+      "rect": {
+        "x": 6144,
+        "y": 352,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-03/source/level-25.png",
+      "modern": "stage-03/modern/level-25.png",
+      "sourceSha256": "2aafd27e1dfb216988edd0350b6709e4acd80132377e29f1436af807a7cbd760",
+      "studyGenerated": true,
+      "rendered": "stage-03/rendered/level-25.png",
+      "renderedSha256": "ac58d20526db684e3f6effca97eafc5ecbd95c633e7a1ba4181b2a6e371bef8b"
+    },
+    {
+      "screen": 76,
+      "stage": 4,
+      "level": 1,
+      "rect": {
+        "x": 0,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-01.png",
+      "modern": "stage-04/modern/level-01.png",
+      "sourceSha256": "b9a04990f4513c6f1e0945dd54f3302974ac9487640960cb0b8e2177dd550e0e",
+      "studyGenerated": false,
+      "rendered": "stage-04/rendered/level-01.png",
+      "renderedSha256": "751990b28e99ba4015ef9848b5fa28ad70994225da4a721183da1846fc96260b"
+    },
+    {
+      "screen": 77,
+      "stage": 4,
+      "level": 2,
+      "rect": {
+        "x": 256,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-02.png",
+      "modern": "stage-04/modern/level-02.png",
+      "sourceSha256": "463c3dce27b8c57f68b0bf2fcde7b7550648776b1542ec5f5222e957e6f59296",
+      "studyGenerated": false,
+      "rendered": "stage-04/rendered/level-02.png",
+      "renderedSha256": "d995210a784508001b8c1c0ad99b48c23c475507dee22d413f91e0e4a2fcdee0"
+    },
+    {
+      "screen": 78,
+      "stage": 4,
+      "level": 3,
+      "rect": {
+        "x": 512,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-03.png",
+      "modern": "stage-04/modern/level-03.png",
+      "sourceSha256": "08cee8a66928824d86342674dd03ff95b5096db8aacec1d81742163eca59d9de",
+      "studyGenerated": false,
+      "rendered": "stage-04/rendered/level-03.png",
+      "renderedSha256": "ca6c97b1a94c59b2fc0f4604628f844a2126a593a3c4661903d68cc1bca1680a"
+    },
+    {
+      "screen": 79,
+      "stage": 4,
+      "level": 4,
+      "rect": {
+        "x": 768,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-04.png",
+      "modern": "stage-04/modern/level-04.png",
+      "sourceSha256": "a2a2b12436d24d8aa7a453af13928865b5446238ddadf0ff538f547ce42512f1",
+      "studyGenerated": false,
+      "rendered": "stage-04/rendered/level-04.png",
+      "renderedSha256": "00117bf4f86cd4d9e155e41721d1eeb7ac9b80b8f3f4f49a84a96d9b51aa366f"
+    },
+    {
+      "screen": 80,
+      "stage": 4,
+      "level": 5,
+      "rect": {
+        "x": 1024,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-05.png",
+      "modern": "stage-04/modern/level-05.png",
+      "sourceSha256": "bd0efd7f6bc9588b5ce5eee25b479d785f33cf8609a4e5e6966da8013dd183ef",
+      "studyGenerated": false,
+      "rendered": "stage-04/rendered/level-05.png",
+      "renderedSha256": "706799775d2da878399c9369ec5377c961011f8af205cbcee6665f79818e0ea2"
+    },
+    {
+      "screen": 81,
+      "stage": 4,
+      "level": 6,
+      "rect": {
+        "x": 1280,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-06.png",
+      "modern": "stage-04/modern/level-06.png",
+      "sourceSha256": "04717a67f416bf7702a0edd6be05c1a3b6b774c7de879e16334f8b5fa78b0a88",
+      "studyGenerated": false,
+      "rendered": "stage-04/rendered/level-06.png",
+      "renderedSha256": "ec855cd36a5bf22191b4c7f172691ca2df389ce6f9401fffdd910a8d48bf01ad"
+    },
+    {
+      "screen": 82,
+      "stage": 4,
+      "level": 7,
+      "rect": {
+        "x": 1536,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-07.png",
+      "modern": "stage-04/modern/level-07.png",
+      "sourceSha256": "af62966ebb04487b15dc06f6a87687004c6d6099087aea6780b22f8d9ad59786",
+      "studyGenerated": false,
+      "rendered": "stage-04/rendered/level-07.png",
+      "renderedSha256": "c42d46b166eba0e6a4b4ce7afffd022b2aeca6ba507f44be1cd1fe2ed0255332"
+    },
+    {
+      "screen": 83,
+      "stage": 4,
+      "level": 8,
+      "rect": {
+        "x": 1792,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-08.png",
+      "modern": "stage-04/modern/level-08.png",
+      "sourceSha256": "e36082327f84b6d909385d101ab4fbbc7f85c6a37df4ef3ac4b1c925426d8df6",
+      "studyGenerated": false,
+      "rendered": "stage-04/rendered/level-08.png",
+      "renderedSha256": "d1d170af73bd97bdf34210c8a6108f003caf5b6efc063bc7182d19072cd3592f"
+    },
+    {
+      "screen": 84,
+      "stage": 4,
+      "level": 9,
+      "rect": {
+        "x": 2048,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-09.png",
+      "modern": "stage-04/modern/level-09.png",
+      "sourceSha256": "5c7b8659e8c35dd850a85ffe5ce14ddae68891a976e663bf04bf433f96807287",
+      "studyGenerated": false,
+      "rendered": "stage-04/rendered/level-09.png",
+      "renderedSha256": "6455d27de3ea1fede5128113d6dac589793a614c829b828a5382542c255dc68f"
+    },
+    {
+      "screen": 85,
+      "stage": 4,
+      "level": 10,
+      "rect": {
+        "x": 2304,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-10.png",
+      "modern": "stage-04/modern/level-10.png",
+      "sourceSha256": "c0d36d72690560ff58ee3a75b84082015e62e5b557f76d55cf5f4496112f4115",
+      "studyGenerated": false,
+      "rendered": "stage-04/rendered/level-10.png",
+      "renderedSha256": "d2d16aeb5f57c58acfa0941508a64efcaede7fc30fcbdc9bd094d2af6ec9a122"
+    },
+    {
+      "screen": 86,
+      "stage": 4,
+      "level": 11,
+      "rect": {
+        "x": 2560,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-11.png",
+      "modern": "stage-04/modern/level-11.png",
+      "sourceSha256": "4fdef08853905319813169c19548c8c78be5cf8902fd9b46a86c9a7ff061216b",
+      "studyGenerated": false,
+      "rendered": "stage-04/rendered/level-11.png",
+      "renderedSha256": "0a20860c68e28b73e286f385638cdadded7206fcdf15ba467f323cc384591ff3"
+    },
+    {
+      "screen": 87,
+      "stage": 4,
+      "level": 12,
+      "rect": {
+        "x": 2816,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-12.png",
+      "modern": "stage-04/modern/level-12.png",
+      "sourceSha256": "1a3eae50d1150b95da84a09a3fac7e8c9e7f69f26e8fbb1c7360177c12d3dccc",
+      "studyGenerated": false,
+      "rendered": "stage-04/rendered/level-12.png",
+      "renderedSha256": "ab804388d7d891f9ef3355a3a6c686da1255d6c94b9568186c2cb745e974ef76"
+    },
+    {
+      "screen": 88,
+      "stage": 4,
+      "level": 13,
+      "rect": {
+        "x": 3072,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-13.png",
+      "modern": "stage-04/modern/level-13.png",
+      "sourceSha256": "104642f788a7a1cdbaba8e50314c3085abf432e32d7ba1964dcf7802424e9c37",
+      "studyGenerated": false,
+      "rendered": "stage-04/rendered/level-13.png",
+      "renderedSha256": "24ed541250ecd91eaf6994876ea1becc1ad027be2be24bfbaba7e506257b6ed3"
+    },
+    {
+      "screen": 89,
+      "stage": 4,
+      "level": 14,
+      "rect": {
+        "x": 3328,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-14.png",
+      "modern": "stage-04/modern/level-14.png",
+      "sourceSha256": "bb98783afd8ed831928cf8c54d9bdd05aff74d76bd82b536f872788a42e7c745",
+      "studyGenerated": false,
+      "rendered": "stage-04/rendered/level-14.png",
+      "renderedSha256": "b4fc26d829678b0f832a06073f3ee64ffca5a4ab9db41a3a8e5e295006fda1e4"
+    },
+    {
+      "screen": 90,
+      "stage": 4,
+      "level": 15,
+      "rect": {
+        "x": 3584,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-15.png",
+      "modern": "stage-04/modern/level-15.png",
+      "sourceSha256": "ca215955eb349dd35246b6f0eba7da9166c69c4be884205deb466a0bcee0a0c8",
+      "studyGenerated": false,
+      "rendered": "stage-04/rendered/level-15.png",
+      "renderedSha256": "7121444eefe64803adcda6b6d4e730ceefc84b206e44d14b4313db054012ebe1"
+    },
+    {
+      "screen": 91,
+      "stage": 4,
+      "level": 16,
+      "rect": {
+        "x": 3840,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-16.png",
+      "modern": "stage-04/modern/level-16.png",
+      "sourceSha256": "b5a79eb7720bcb4f9fdaa0fb75e930876235aedeb374a8be460dad2fc74292d3",
+      "studyGenerated": false,
+      "rendered": "stage-04/rendered/level-16.png",
+      "renderedSha256": "c737a486f6a94d4c06a688b35533f1d83f23e55b3eafb8fab3c035e4eaa62b98"
+    },
+    {
+      "screen": 92,
+      "stage": 4,
+      "level": 17,
+      "rect": {
+        "x": 4096,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-17.png",
+      "modern": "stage-04/modern/level-17.png",
+      "sourceSha256": "bd62adefee82ae2b9d493aa3727efee08ac33e42f4727af7ba3eabefbb16fbef",
+      "studyGenerated": false,
+      "rendered": "stage-04/rendered/level-17.png",
+      "renderedSha256": "9b707a5b57c4cbda9da166fe833df70ca171b3e5f9b4d870f308ac49f33f949c"
+    },
+    {
+      "screen": 93,
+      "stage": 4,
+      "level": 18,
+      "rect": {
+        "x": 4352,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-18.png",
+      "modern": "stage-04/modern/level-18.png",
+      "sourceSha256": "c3081740928368702ae1e809ae79307779de66fa33e4525e47d471edd7bfcfc3",
+      "studyGenerated": false,
+      "rendered": "stage-04/rendered/level-18.png",
+      "renderedSha256": "3f9e7f9c4448db695e232768e497f1657e5824f1ce5e73972b15c3b319376ecb"
+    },
+    {
+      "screen": 94,
+      "stage": 4,
+      "level": 19,
+      "rect": {
+        "x": 4608,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-19.png",
+      "modern": "stage-04/modern/level-19.png",
+      "sourceSha256": "ff3429c69b76578128199b0e15c027a89b3c10df94ddcc20a1f7861d72504030",
+      "studyGenerated": false,
+      "rendered": "stage-04/rendered/level-19.png",
+      "renderedSha256": "1bd091dc172be603364a19e24650478ce78162e932bf247ab97e41f17f48a5f6"
+    },
+    {
+      "screen": 95,
+      "stage": 4,
+      "level": 20,
+      "rect": {
+        "x": 4864,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-20.png",
+      "modern": "stage-04/modern/level-20.png",
+      "sourceSha256": "343743eb41d4b997fefcd896dd1c8b8da3b1834485c8291d5d1eee4fbbe77c31",
+      "studyGenerated": false,
+      "rendered": "stage-04/rendered/level-20.png",
+      "renderedSha256": "0b95c588ef4556b316e5be698c2ec1958ea5f01eb579217e0de8c9f5f661578a"
+    },
+    {
+      "screen": 96,
+      "stage": 4,
+      "level": 21,
+      "rect": {
+        "x": 5120,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-21.png",
+      "modern": "stage-04/modern/level-21.png",
+      "sourceSha256": "a3a0b35e79fc08c5e6e85b75affb1e8be1019f204b9151dbb079cda3514b2f95",
+      "studyGenerated": false,
+      "rendered": "stage-04/rendered/level-21.png",
+      "renderedSha256": "4ce078f07da07a55c8565a0168d728de6404f0b3298ad6801fe7d1b9a57467ec"
+    },
+    {
+      "screen": 97,
+      "stage": 4,
+      "level": 22,
+      "rect": {
+        "x": 5376,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-22.png",
+      "modern": "stage-04/modern/level-22.png",
+      "sourceSha256": "9e574bb9e03449ec84d338abc6dfe1d183c22b461a9df0bfb18881dbe5433d31",
+      "studyGenerated": true,
+      "rendered": "stage-04/rendered/level-22.png",
+      "renderedSha256": "d692aef2a63b3596f53ee24ca20bf2371fa12bdd426a7d312c45392bff3dc2be"
+    },
+    {
+      "screen": 98,
+      "stage": 4,
+      "level": 23,
+      "rect": {
+        "x": 5632,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-23.png",
+      "modern": "stage-04/modern/level-23.png",
+      "sourceSha256": "90c01c1da57fb3b49f2642d0e239eae695971895dfb6393aa0ac6cde8d5663e4",
+      "studyGenerated": true,
+      "rendered": "stage-04/rendered/level-23.png",
+      "renderedSha256": "6c2a5ad180bdd394e2480ca2bd374245eba26470644b63161b371547314c2e7d"
+    },
+    {
+      "screen": 99,
+      "stage": 4,
+      "level": 24,
+      "rect": {
+        "x": 5888,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-24.png",
+      "modern": "stage-04/modern/level-24.png",
+      "sourceSha256": "e96b3c2288d95cefa7828a7f60b862b31deb95078bc23a5753a9d5c8a92912b2",
+      "studyGenerated": true,
+      "rendered": "stage-04/rendered/level-24.png",
+      "renderedSha256": "2f7d632a4a6388c236fc9119a88af8f87f95f1f9bd1417bb5793bfe780f1d1d0"
+    },
+    {
+      "screen": 100,
+      "stage": 4,
+      "level": 25,
+      "rect": {
+        "x": 6144,
+        "y": 528,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-04/source/level-25.png",
+      "modern": "stage-04/modern/level-25.png",
+      "sourceSha256": "b7ddbcf01589a09bff90651ca5c34a4047d62a03895ca8bb9aee89e821ca35c3",
+      "studyGenerated": true,
+      "rendered": "stage-04/rendered/level-25.png",
+      "renderedSha256": "786138f8364e7006a0a5d005173347e6d99f2f6a0758b8b23a1a0c238cf2196f"
+    },
+    {
+      "screen": 101,
+      "stage": 5,
+      "level": 1,
+      "rect": {
+        "x": 0,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-01.png",
+      "modern": "stage-05/modern/level-01.png",
+      "sourceSha256": "a6daa74989e1f1d561e4163dddbec482d7d55ea1f68620b298c215b011acc95c",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-01.png",
+      "renderedSha256": "39df45dc6eaa902b5de398140f53796cf87dc9bb2a70c6f470dc0e4aebb252d6"
+    },
+    {
+      "screen": 102,
+      "stage": 5,
+      "level": 2,
+      "rect": {
+        "x": 256,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-02.png",
+      "modern": "stage-05/modern/level-02.png",
+      "sourceSha256": "2e97034e3cd6975e1a374e0c0508107000510df762a2b618bd9111d226a56b82",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-02.png",
+      "renderedSha256": "491df09c28a83ad23efc556d9d824f5f815c3f4b63975583d5c9d04bc90d4d0f"
+    },
+    {
+      "screen": 103,
+      "stage": 5,
+      "level": 3,
+      "rect": {
+        "x": 512,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-03.png",
+      "modern": "stage-05/modern/level-03.png",
+      "sourceSha256": "d0e77e95e863edc2eeb09c2fa0a6216fc4a61e21eb65256025ec7000824e8702",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-03.png",
+      "renderedSha256": "b874e2b2402d7c5297e5a1aafb5b2bb318f158bb58ec6385b35a731286d71893"
+    },
+    {
+      "screen": 104,
+      "stage": 5,
+      "level": 4,
+      "rect": {
+        "x": 768,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-04.png",
+      "modern": "stage-05/modern/level-04.png",
+      "sourceSha256": "3e9794a9ae77c4cb4a2dccbe23a78444a7d5f21264dd06df803c62504d554e9d",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-04.png",
+      "renderedSha256": "7e7f09456a1ba264bc5a778152fccb1001ac5cf89b9ec89d681fbe0ba9eeccd3"
+    },
+    {
+      "screen": 105,
+      "stage": 5,
+      "level": 5,
+      "rect": {
+        "x": 1024,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-05.png",
+      "modern": "stage-05/modern/level-05.png",
+      "sourceSha256": "a53d1063adc749c4b854a7ad935528a32e67058c09fe11682bb51fffca6637c8",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-05.png",
+      "renderedSha256": "8224c7900567c98bf1dced34374e40e399e14d8b7e6bad7cbd4bd8d6ec036990"
+    },
+    {
+      "screen": 106,
+      "stage": 5,
+      "level": 6,
+      "rect": {
+        "x": 1280,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-06.png",
+      "modern": "stage-05/modern/level-06.png",
+      "sourceSha256": "1229a91af4d71d0f9f2f49f2dc535aba5384a7bc036a477ed0a6eb84f227a826",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-06.png",
+      "renderedSha256": "37606f94986d71c0bc5c85e5491b3975c01de6f2fb2293b932aa497d4841386b"
+    },
+    {
+      "screen": 107,
+      "stage": 5,
+      "level": 7,
+      "rect": {
+        "x": 1536,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-07.png",
+      "modern": "stage-05/modern/level-07.png",
+      "sourceSha256": "f64e63f61cc4bd7c8a28db6c784d52c7d35e54a68e89ffa4ba5fc1d31eb26a48",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-07.png",
+      "renderedSha256": "d43995eb8a01e29f8a02be8f98e82f0f7434575a4012378244260f3dcd7c6048"
+    },
+    {
+      "screen": 108,
+      "stage": 5,
+      "level": 8,
+      "rect": {
+        "x": 1792,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-08.png",
+      "modern": "stage-05/modern/level-08.png",
+      "sourceSha256": "82363590d9606e009254ee26d5d90bf0069721cdc42e890493de7395c7add6f1",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-08.png",
+      "renderedSha256": "141f8d6ebb2b341740075078b64b40fed25678ece7a42b4e83992897f245c284"
+    },
+    {
+      "screen": 109,
+      "stage": 5,
+      "level": 9,
+      "rect": {
+        "x": 2048,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-09.png",
+      "modern": "stage-05/modern/level-09.png",
+      "sourceSha256": "5b1e15bc9bb430b6d168170a7ed5ec0063bc5006615d900ce0e699d5d7478b7d",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-09.png",
+      "renderedSha256": "1b80177b019fae0bc7d9569e5d3ef522bfefe299eff65c08d85221459ffa9096"
+    },
+    {
+      "screen": 110,
+      "stage": 5,
+      "level": 10,
+      "rect": {
+        "x": 2304,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-10.png",
+      "modern": "stage-05/modern/level-10.png",
+      "sourceSha256": "ef619134c1e7fb297a370d2dd07ebb448024302c08609f0b2e6ccbaa8054e5ad",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-10.png",
+      "renderedSha256": "3df78f075687449fb0207de28b35b07594efa48d1b0b54914851aaf6b33ea560"
+    },
+    {
+      "screen": 111,
+      "stage": 5,
+      "level": 11,
+      "rect": {
+        "x": 2560,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-11.png",
+      "modern": "stage-05/modern/level-11.png",
+      "sourceSha256": "84836c9e53d1704d4e09b9f3445b83adca35856e50f3f59102445ecfbe32dab5",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-11.png",
+      "renderedSha256": "910373767e0fadfef4161e6963010a8aa2a122168044ff5fb1812622200bfba1"
+    },
+    {
+      "screen": 112,
+      "stage": 5,
+      "level": 12,
+      "rect": {
+        "x": 2816,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-12.png",
+      "modern": "stage-05/modern/level-12.png",
+      "sourceSha256": "0fecc9aca80836421a1d58dd857fd1ae514ce72ce110d8a8d8a1b632fe04a982",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-12.png",
+      "renderedSha256": "1382d4de7b16b5d97472aa140df37c944c6e3f952a8b47ce1a3020d42e42b025"
+    },
+    {
+      "screen": 113,
+      "stage": 5,
+      "level": 13,
+      "rect": {
+        "x": 3072,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-13.png",
+      "modern": "stage-05/modern/level-13.png",
+      "sourceSha256": "7a3d2ad75c83bc0163d4d3d61b1bb5f69ecc869a64270215c2eb8f693d83b25c",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-13.png",
+      "renderedSha256": "111a8ea6b3f329e1d932ea8f301be229d0aee728807b05d218167a644436da18"
+    },
+    {
+      "screen": 114,
+      "stage": 5,
+      "level": 14,
+      "rect": {
+        "x": 3328,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-14.png",
+      "modern": "stage-05/modern/level-14.png",
+      "sourceSha256": "633a920955ab946e002649fe469d48f23ec80b86b5b8fc67db2750e60cddf6cd",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-14.png",
+      "renderedSha256": "7f275f1cc6e0728c5db341cb45a49fc085c102425e0434080b81a09f70690cb0"
+    },
+    {
+      "screen": 115,
+      "stage": 5,
+      "level": 15,
+      "rect": {
+        "x": 3584,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-15.png",
+      "modern": "stage-05/modern/level-15.png",
+      "sourceSha256": "ec7cc4babd8cbe7b8406cdb3b7967417814f9b4862c86bc0d37f0e8aec3f45a1",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-15.png",
+      "renderedSha256": "3a921de7d943a65d92b27e25c4fe0474b89866008c8c3d619eb6bf51fea4c59b"
+    },
+    {
+      "screen": 116,
+      "stage": 5,
+      "level": 16,
+      "rect": {
+        "x": 3840,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-16.png",
+      "modern": "stage-05/modern/level-16.png",
+      "sourceSha256": "2ff2d79b47de0659a48f001409ca2dba4fe76d47e6c93ae15a3b2116f41dcd71",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-16.png",
+      "renderedSha256": "d24ffa177196eaf817cb2618e50146e2919f53e96be7f00f5ab9c372ea5a90a6"
+    },
+    {
+      "screen": 117,
+      "stage": 5,
+      "level": 17,
+      "rect": {
+        "x": 4096,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-17.png",
+      "modern": "stage-05/modern/level-17.png",
+      "sourceSha256": "cf8e9ab12fbcc3b5c0bd86aa19c2701daf04e564f6b7b8e6ed200e80ce6cf488",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-17.png",
+      "renderedSha256": "c7081ea89c8dd1c83237d2fb9d060bf038b4b6608d83289e77b4009cbe9d967b"
+    },
+    {
+      "screen": 118,
+      "stage": 5,
+      "level": 18,
+      "rect": {
+        "x": 4352,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-18.png",
+      "modern": "stage-05/modern/level-18.png",
+      "sourceSha256": "68dc6d237f22885379e1b1b9468e3d56b734352e631f2ffbdb17eb3b0f06af7f",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-18.png",
+      "renderedSha256": "c146a08ecee280749537f243a580e964a702dc2b73e6c29299f22540364e0dc2"
+    },
+    {
+      "screen": 119,
+      "stage": 5,
+      "level": 19,
+      "rect": {
+        "x": 4608,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-19.png",
+      "modern": "stage-05/modern/level-19.png",
+      "sourceSha256": "6b5982af9049af1bea5faf91a44eab3b10405680a4bf3c590cb2648b4f9e1422",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-19.png",
+      "renderedSha256": "6e7099eca3bcb9e673d05399526404107c3aa95793935c714fd7a93475310527"
+    },
+    {
+      "screen": 120,
+      "stage": 5,
+      "level": 20,
+      "rect": {
+        "x": 4864,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-20.png",
+      "modern": "stage-05/modern/level-20.png",
+      "sourceSha256": "fd7c069eb89bbf9123759a5d07c76132cdde5c8f717b22d10b5b9bb6e1653259",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-20.png",
+      "renderedSha256": "e970ae43598e1c760edd4b384b31aa300129dbeea6823ed5c30c6540d2647862"
+    },
+    {
+      "screen": 121,
+      "stage": 5,
+      "level": 21,
+      "rect": {
+        "x": 5120,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-21.png",
+      "modern": "stage-05/modern/level-21.png",
+      "sourceSha256": "9f53903af3fe188ea4d8f9fb041c7bc5c6627c8f7049cf742d8e31847d89a2dd",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-21.png",
+      "renderedSha256": "839de255f7b53512e7fecd6564e5f798d2f274d7770ae54224dfc76366b5767c"
+    },
+    {
+      "screen": 122,
+      "stage": 5,
+      "level": 22,
+      "rect": {
+        "x": 5376,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-22.png",
+      "modern": "stage-05/modern/level-22.png",
+      "sourceSha256": "609093c0c6f8b939988b7bab3ddbe6d5ad5eee8b50798489a8323e5223c3c3c1",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-22.png",
+      "renderedSha256": "4537ed2aa7e962e6c250248d137d6757bcef40291581a3273efade7b6b02bf41"
+    },
+    {
+      "screen": 123,
+      "stage": 5,
+      "level": 23,
+      "rect": {
+        "x": 5632,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-23.png",
+      "modern": "stage-05/modern/level-23.png",
+      "sourceSha256": "43ace474d103d68a2b7e440729302997ff32a706648144ed9988813bf51bfe18",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-23.png",
+      "renderedSha256": "0c909605d7dcc8d6a8a1e411429efe88029ae919194c2309091e26c87b26f8af"
+    },
+    {
+      "screen": 124,
+      "stage": 5,
+      "level": 24,
+      "rect": {
+        "x": 5888,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-24.png",
+      "modern": "stage-05/modern/level-24.png",
+      "sourceSha256": "6d72b054cffbec10fff07428226d8c81a45642604ecdefb0b61a761fa2834bff",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-24.png",
+      "renderedSha256": "1256cf198b11fcef5b81be8e488c23f1ce1995f0a3021e0fef1ad30094473d74"
+    },
+    {
+      "screen": 125,
+      "stage": 5,
+      "level": 25,
+      "rect": {
+        "x": 6144,
+        "y": 704,
+        "width": 256,
+        "height": 176
+      },
+      "source": "stage-05/source/level-25.png",
+      "modern": "stage-05/modern/level-25.png",
+      "sourceSha256": "fcbe193a8258e1b7c037604f7aa5b95544674d874dc4847bc423096bd2b1ec00",
+      "studyGenerated": false,
+      "rendered": "stage-05/rendered/level-25.png",
+      "renderedSha256": "4b9e45c1b8bf20cd3736cf5004e465a26d7539dc0d4b98647b5c8ddeda14871b"
+    }
+  ],
+  "note": "125 source crops preserved. Per-screen generation was superseded by the user request to integrate shared unique sprites into all Remastered levels. Generated scenes are retained only as style studies; runtime uses shared atlases and original world layout."
+}

@@ -1,5 +1,6 @@
 import type { Page } from 'playwright';
 import { readLaunchOptions } from '../../src/utils/settings.ts';
+import { readLaunchPlatform } from '../../src/utils/game-launch.ts';
 
 export async function openHome(page: Page) {
     if (await page.locator('#home-panel').isHidden()) {
@@ -27,9 +28,13 @@ export async function closeSettings(page: Page) {
     }
 }
 
-// Existing game scenarios explicitly enter through the new first screen.
-// The dedicated picker suite tests the entrance itself without this fixture.
+// Enter through the picker unless the URL already launches a platform directly.
 export async function enterGame(page: Page, expandSettings = true) {
+    if (readLaunchPlatform(new URL(page.url()).search)) {
+        await page.locator('#new-game:not([disabled])').waitFor({ state: 'attached' });
+        if (expandSettings) await openSettings(page);
+        return;
+    }
     await page.locator('#platform-picker').waitFor({ state: 'attached' });
     if (!(await page.locator('#platform-picker').isVisible())) return;
     await page.locator('[data-platform="retro"][aria-disabled="false"]').waitFor();

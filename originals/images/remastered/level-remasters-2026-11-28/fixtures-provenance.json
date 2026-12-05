@@ -1,0 +1,24 @@
+{
+  "origin": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-d9b0ec22-5deb-49ac-a6ee-2009e5f68ba3.png",
+  "prompt": "Create a shared transparent SPRITE ATLAS for a modern 2.5D side-scrolling Exolon game. FIRST image is a 3x3 grid of original silhouettes to remaster; retain those exact object families, color identities, and construction. SECOND and THIRD images are STYLE REFERENCES only for modern detailed enamel metal materials, bevels, seams, bolts, soft highlights and crisp 3D finish. Do not copy the whole scenes. Output a square 1536x1536 transparent RGBA atlas, exact 3 columns x3 rows of 512x512 cells. ONE isolated object per cell, centered with at least48pixels transparent padding; no text, labels, grid, scenery, ground, drop shadow planes, stars or backdrop. Strict side elevation/front-facing orthographic geometry following source, NOT isometric. Fill each cell proportionally to original object aspect ratio. Row1 col1: double horizontal missile launcher, exactly TWO short parallel white tubes with green sleeves/muzzles pointing LEFT, yellow rounded end at RIGHT, yellow short ladder-like mounting beneath, source ratio32x24. Row1 col2: green spherical beacon head with white/silver radial antenna rods above and small silver side fittings, ratio32x32, NO magenta pedestal. Row1 col3: magenta upright beacon pedestal with broad splayed feet and small silver pointed support above, ratio32x40, NO sphere or antenna. Row2 col1: green wide hopper bin holding RED crystals, tapering lower bowl and white/silver feet, ratio32x40. Row2 col2: SILVER low horizontal cannon receiver and cyan right breech cap on low green wedge, ratio48x16. IMPORTANT REMOVE the yellow firing barrel from LEFT THIRD of cell: the game will draw a separate moving barrel there, so leftmost third of object's48x16 logical box must be transparent. Row2 col3: GREEN low horizontal cannon receiver on yellow ribbed horizontal rails, cyan cap on RIGHT, ratio48x16. Again leave LEFT THIRD transparent with NO firing barrel; separately animated in game. Row3 col1: Exolon suit changing chamber, magenta domed canopy, magenta narrow CENTRAL vertical front post, white/silver slender side support rods, broad magenta platform and lower plinth, ratio40x56. Both large spaces either side of central post must be truly TRANSPARENT open air, no black panel, glass or haze. Row3 col2: narrow YELLOW segmented structural column with four square metal sections and dark triangular inset braces, ratio8x32, not cyan. Row3 col3: REPLACE the old thin green platform reference with ONE horizontal strip of interlocking CYAN and bright GREEN crystalline rocks, ratio64x16, top and bottom edges nearly flat so tiles can repeat horizontally. No yellow edging attached. Treat as reusable rock terrain texture. All nine unique sprites on genuine alpha; everything outside solid object geometry including antenna gaps and chamber openings is transparent. Match style references, polished modern game assets, no duplicate copies of the same object.",
+  "sha256": "cce51ff6e1be2269441b4fe7588703ce5022144f53fa7c7667513c5cf50f32a3",
+  "width": 1254,
+  "height": 1254,
+  "tool": "built-in image_gen",
+  "inputs": [
+    {
+      "path": "unique-fixtures-source.png",
+      "sha256": "397f7a95f9b12c2617dee8316d6ed2424145fd155373ee3b4bbecfaf6e2dc669"
+    },
+    {
+      "path": "stage-03/modern/level-16.png",
+      "sha256": "058e45e44ff8ca2845b522b0110397a5da743207c38ec7ea47bb33deeba0ba50"
+    },
+    {
+      "path": "stage-03/modern/level-21.png",
+      "sha256": "79489479dbed334604f58674acc07bb8fc652cb75cad620adaaa0475aeec1b5f"
+    }
+  ],
+  "activeOutput": "src/assets/images/remastered/art/fixtures.png",
+  "originalOutput": "generated-fixtures.png"
+}

@@ -1,0 +1,222 @@
+{
+  "atlas": {
+    "file": "src/assets/images/remastered/art/enemies.png",
+    "width": 640,
+    "height": 64,
+    "sha256": "99ebb742a0c57861ccf9effb08745adbc619de3dc543398067f5db06f96e646d"
+  },
+  "sourceGraphicsSha256": "3ca4dd80ac0e18f8f1dc62c3493fba2b0e2d84b7cd46c1de8d727e1d587016fd",
+  "resampling": "Chromium Canvas2D high; HSV value neutralization for shared source-ink tint cache",
+  "cells": [
+    {
+      "name": "crescent",
+      "id": 1,
+      "index": 0,
+      "source": {
+        "x": 13,
+        "y": 11,
+        "w": 1191,
+        "h": 1231
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "logical": 16,
+      "sha256": "a958d9bac7539426e5176e6a32c630d2b9f569fde07a29e98aafcb1d9be183ea",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "name": "orb",
+      "id": 16,
+      "index": 1,
+      "source": {
+        "x": 24,
+        "y": 24,
+        "w": 1204,
+        "h": 1209
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "logical": 16,
+      "sha256": "4ebe337038237378eae58ec25f6ea923cedecc7818a71e909ef1b2816504bab4",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "name": "collar",
+      "id": 20,
+      "index": 2,
+      "source": {
+        "x": 231,
+        "y": 170,
+        "w": 819,
+        "h": 886
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "logical": 16,
+      "sha256": "938f04668264d6f0b69d177f962617f731532842432048f6c5c5529f91c74bf0",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "name": "dart",
+      "id": 24,
+      "index": 3,
+      "source": {
+        "x": 97,
+        "y": 80,
+        "w": 1358,
+        "h": 880
+      },
+      "target": {
+        "x": 0,
+        "y": 4,
+        "w": 64,
+        "h": 60
+      },
+      "logical": 16,
+      "sha256": "45fc3e8a18e1f1de8e7f42d6ce2c1f420113376071f8b748bcf6921691c68e6e",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "name": "box-core",
+      "id": 37,
+      "index": 4,
+      "source": {
+        "x": 194,
+        "y": 52,
+        "w": 1172,
+        "h": 938
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "logical": 16,
+      "sha256": "85caf7185fd0a6c265f39fddfa938a8f59831118b9702c12db4872e737d0e052",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "name": "open-frame",
+      "id": 41,
+      "index": 5,
+      "source": {
+        "x": 197,
+        "y": 15,
+        "w": 1153,
+        "h": 995
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "logical": 16,
+      "sha256": "410b8f8b3f299d2f09ba8673dc0c69a96add668d9ac5d6bf47c0612a51b8b066",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "name": "pursuer",
+      "id": 36,
+      "index": 6,
+      "source": {
+        "x": 151,
+        "y": 32,
+        "w": 1114,
+        "h": 1024
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "logical": 16,
+      "sha256": "26b5f14d48e37d64a3cee937746a50ab7b919bf543174385a69f625aedc6b39c",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "name": "bolt",
+      "id": -1,
+      "index": 7,
+      "source": {
+        "x": 178,
+        "y": 295,
+        "w": 1095,
+        "h": 457
+      },
+      "target": {
+        "x": 0,
+        "y": 16,
+        "w": 64,
+        "h": 24
+      },
+      "logical": 8,
+      "sha256": "5256fd1a539c1bd263c18542ccbe259712a1f3f076b3c8820e8e30b806fb4b3f",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "name": "homing-closed",
+      "id": 10,
+      "index": 8,
+      "source": {
+        "x": 57,
+        "y": 164,
+        "w": 1668,
+        "h": 586
+      },
+      "target": {
+        "x": 0,
+        "y": 16,
+        "w": 64,
+        "h": 28
+      },
+      "logical": 16,
+      "sha256": "f0f152da925135958a633c72f7a6053dcaee7a7aa144851ff8bbf4b1c7caad76",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "name": "homing-open",
+      "id": 11,
+      "index": 9,
+      "source": {
+        "x": 60,
+        "y": 38,
+        "w": 1417,
+        "h": 953
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 60
+      },
+      "logical": 16,
+      "sha256": "0b408dbfa3c446c9d9fad71588047cf83708f47bdab0bc8051934d869f47ebb2",
+      "width": 1536,
+      "height": 1024
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import type { GameState, GameScreen, Tile, ScreenObject } from '../types/game.ts';
+import type { GameState, ScreenObject } from '../types/game.ts';
 import type {
     Graphics,
     MenuOptions,
@@ -15,31 +15,23 @@ import { spectrumPalette, dominantAttribute } from './palette.ts';
 import { drawSpacecraft, drawSpacecraftEngines } from './spacecraft.ts';
 import { drawRemasteredMachinery } from './remastered-machinery.ts';
 import type { RemasteredLayerCache } from './remastered-cache.ts';
+import type { RemasteredArt } from './remastered-art.ts';
+import { getRemasteredLayout } from './remastered-layout.ts';
+import { drawRemasteredJunctions } from './remastered-junctions.ts';
+import { drawRemasteredSpaceEffects, getRemasteredSpaceReservation } from './remastered-space.ts';
+import { drawRemasteredBlackHole } from './remastered-black-hole.ts';
+import { drawRemasteredScoreFlight } from './remastered-score-flight.ts';
+import type {
+    RemasteredLayoutItem as RemasteredInstance,
+    RemasteredPositionedTile as PositionedTile,
+} from './remastered-layout.ts';
 
 const TAU = Math.PI * 2;
 const PLANETS = new Set([3, 4, 30, 35, 36, 37]);
 const GROUND = new Set([6, 7, 8, 9, 10, 14, 23, 33, 38, 41, 52, 54, 55, 56, 57, 58, 59, 60, 61]);
 const COLUMNS = new Set([24, 25, 27, 34, 47, 50, 53]);
-const SUPPORTS = new Set([
-    0, 1, 5, 11, 13, 15, 16, 26, 28, 31, 32, 40, 42, 43, 44, 45, 46, 48, 49, 51,
-]);
-const LAMP_COLORS = [
-    [255, 203, 80],
-    [255, 98, 117],
-    [141, 255, 181],
-    [141, 235, 255],
-];
-type PositionedTile = Tile & Point;
-interface TileGroup {
-    block: number;
-    instance?: number;
-    tiles: PositionedTile[];
-}
-interface RemasteredInstance extends TileGroup, Rectangle {
-    palette: Palette;
-    materials: { palette: Palette; tiles: PositionedTile[] }[];
-}
-const instanceCache = new WeakMap<GameScreen, { key: string; items: RemasteredInstance[] }>();
+const instances = getRemasteredLayout;
+const masks = new WeakMap<Point[], Rectangle[]>();
 const hash = (value: number) => {
     value = Math.imul(value ^ (value >>> 16), 0x7feb352d);
     value = Math.imul(value ^ (value >>> 15), 0x846ca68b);
@@ -134,7 +126,7 @@ function text(
     c.fillText(String(value), x, y);
 }
 
-// Deterministic births, growth and disappearance; no model or wall clock access.
+// Fixed stars with independent, overlapping brightness rhythms on the paused visual clock.
 function stars(
     c: CanvasRenderingContext2D,
     time: number,
@@ -144,8 +136,7 @@ function stars(
 ) {
     for (let id = 0; id < 102; id++) {
         const random = hash(seed * 811 + id * 197 + 1);
-        const age = time / (2200 + (random % 2300)) + (random >>> 19) / 8192;
-        const position = hash(random + Math.floor(age) * 1597);
+        const position = hash(random);
         const x = (position % 255) + 0.5,
             y = ((position >>> 9) % height) + 0.5;
         if (
@@ -156,43 +147,31 @@ function stars(
             y < reserved[3] + 5
         )
             continue;
-        const phase = ((age % 1) + 1) % 1;
-        const brightness = Math.sin(phase * Math.PI) ** 3;
-        if (brightness < 0.1) continue;
-        const tint = ['#b4daff', '#f5e8ff', '#bfffee', '#ffdfb7'][random & 3];
-        c.globalAlpha = 0.2 + brightness * 0.75;
-        oval(c, x, y, 0.2 + brightness * 0.3, 0.2 + brightness * 0.3, tint);
-        if (id % 13 === 0 && brightness > 0.55) {
-            const size = (brightness - 0.5) * 4;
-            glow(c, x, y, size * 2.5, '#9edfff33');
-            line(
-                c,
-                [
-                    [x - size, y],
-                    [x + size, y],
-                ],
-                tint,
-                0.25,
-            );
-            line(
-                c,
-                [
-                    [x, y - size],
-                    [x, y + size],
-                ],
-                tint,
-                0.25,
-            );
-        }
+        const phase = ((random >>> 19) / 8192) * TAU;
+        const brightness =
+            0.72 +
+            0.2 * Math.sin(time / (230 + (random % 370)) + phase) +
+            0.06 * Math.sin(time / (83 + ((random >>> 8) % 167)) + phase * 2.3) +
+            0.02 * Math.sin(time / (43 + ((random >>> 16) % 83)) + phase * 4.7);
+        const tint = ['#83cfff', '#ffffff', '#ff32e8', '#ffe45b', '#ff392d'][random % 5];
+        c.globalAlpha = (0.45 + (random >>> 24) / 510) * brightness;
+        const radius = 0.3 + ((random >>> 12) & 255) / 1275;
+        oval(c, x, y, radius, radius, tint);
+        if (id % 13 === 0) glow(c, x, y, 1.8, '#9edfff26');
     }
     c.globalAlpha = 1;
 }
 
 function spaceBackground(c: CanvasRenderingContext2D, height = 176) {
-    c.fillStyle = gradient(c, 0, 0, 90, height, ['#02040c', '#081126', '#081120']);
+    c.fillStyle = gradient(c, 0, 0, 90, height, ['#000104', '#010207', '#000102']);
     c.fillRect(0, 0, 256, height);
-    glow(c, 204, 30, 110, '#17265320');
-    glow(c, 36, 126, 96, '#40124b17');
+    // Faint diagonal dust clouds leave the playable silhouettes on a black sky.
+    for (let index = 0; index < 45; index++) {
+        const random = hash(index * 173 + 529);
+        const x = (random % 300) - 22;
+        const y = (((height - x * 0.58 + ((random >>> 9) % 42)) % height) + height) % height;
+        glow(c, x, y, 7 + (random & 15), index & 1 ? '#173b7326' : '#4b14602c');
+    }
 }
 
 function space(
@@ -323,57 +302,48 @@ function contourPath(c: CanvasRenderingContext2D, tiles: PositionedTile[], conto
         }
 }
 
-function instances(state: GameState) {
-    const groups = new Map<number | undefined, TileGroup>(),
-        destroyed = new Set(state.destroyed || []);
-    const inactive = new Set(
-        (state.objects || [])
-            .filter((object) => !object.active && [7, 8].includes(object.type))
-            .map((object) => object.instance),
-    );
-    const key = `${[...destroyed].join(',')}:${[...inactive].join(',')}`;
-    const cached = instanceCache.get(state.screen);
-    if (cached?.key === key) return cached.items;
-    for (const [index, source] of (state.screen.tiles || []).entries()) {
-        if (
-            !source ||
-            index >= 704 ||
-            destroyed.has(source.instance!) ||
-            inactive.has(source.instance) ||
-            !source.ink
-        )
-            continue;
-        let item = groups.get(source.instance);
-        if (!item) {
-            item = { block: source.block, instance: source.instance, tiles: [] };
-            groups.set(source.instance, item);
+/** Final source ownership limits a shared sprite without changing its full bounds. */
+function maskedItem(c: CanvasRenderingContext2D, cells: Point[], draw: () => void) {
+    if (!cells.length) return;
+    let rectangles = masks.get(cells);
+    if (!rectangles) {
+        rectangles = [];
+        const rows = new Map<number, number[]>();
+        for (const { x, y } of cells) {
+            if (!rows.has(y)) rows.set(y, []);
+            rows.get(y)!.push(x);
         }
-        item.tiles.push({ ...source, x: index % 32, y: index >> 5 });
+        let previous = new Map<string, Rectangle>();
+        for (const [y, columns] of [...rows].sort(([a], [b]) => a - b)) {
+            columns.sort((a, b) => a - b);
+            const current = new Map<string, Rectangle>();
+            for (let index = 0; index < columns.length;) {
+                const first = columns[index++];
+                let last = first;
+                while (index < columns.length && columns[index] === last + 1)
+                    last = columns[index++];
+                const key = `${first}:${last}`;
+                let rectangle = previous.get(key);
+                if (rectangle && rectangle.y + rectangle.h === y * 8) rectangle.h += 8;
+                else {
+                    rectangle = { x: first * 8, y: y * 8, w: (last + 1 - first) * 8, h: 8 };
+                    rectangles.push(rectangle);
+                }
+                current.set(key, rectangle);
+            }
+            previous = current;
+        }
+        masks.set(cells, rectangles);
     }
-    const items = [...groups.values()].map((item) => {
-        const x = Math.min(...item.tiles.map((tile) => tile.x * 8)),
-            y = Math.min(...item.tiles.map((tile) => tile.y * 8));
-        const materials = new Map<number, PositionedTile[]>();
-        for (const tile of item.tiles) {
-            const attribute = tile.color! & 71;
-            if (!materials.has(attribute)) materials.set(attribute, []);
-            materials.get(attribute)!.push(tile);
-        }
-        return {
-            ...item,
-            x,
-            y,
-            w: Math.max(...item.tiles.map((tile) => tile.x * 8 + 8)) - x,
-            h: Math.max(...item.tiles.map((tile) => tile.y * 8 + 8)) - y,
-            palette: spectrumPalette(dominantAttribute(item.tiles)),
-            materials: [...materials].map(([attribute, tiles]) => ({
-                palette: spectrumPalette(attribute),
-                tiles,
-            })),
-        };
-    });
-    instanceCache.set(state.screen, { key, items });
-    return items;
+    c.save();
+    c.beginPath();
+    for (const { x, y, w, h } of rectangles) c.rect(x, y, w, h);
+    c.clip();
+    try {
+        draw();
+    } finally {
+        c.restore();
+    }
 }
 
 function surface(c: CanvasRenderingContext2D, item: RemasteredInstance, contours: Contours) {
@@ -981,7 +951,19 @@ function sphereChamber(
     c: CanvasRenderingContext2D,
     item: RemasteredInstance,
     foregroundOnly = false,
+    art?: RemasteredArt,
 ) {
+    if (art) {
+        c.save();
+        if (foregroundOnly) {
+            c.beginPath();
+            c.rect(item.x, item.y + (item.h * 2) / 3, item.w, item.h / 3);
+            c.clip();
+        }
+        art.draw(c, 'generator', item);
+        c.restore();
+        return;
+    }
     // Source block21 is a 32×32 cyan enclosure above a 16px yellow
     // triangular pedestal. Its red contents belong to the moving sprite layer.
     const cyan = spectrumPalette(69),
@@ -1077,8 +1059,18 @@ function sphereChamber(
     c.restore();
 }
 
-function redrawnSurface(c: CanvasRenderingContext2D, item: RemasteredInstance) {
+function redrawnSurface(
+    c: CanvasRenderingContext2D,
+    item: RemasteredInstance,
+    art?: RemasteredArt,
+) {
     const { x, y, w, h, block, palette: p } = item;
+    if (art) {
+        // All visible static source blocks share one saved bitmap dispatcher.
+        // Marker blocks keep their existing dynamic operations pass.
+        art.drawObject(c, block, item);
+        return true;
+    }
     if (drawRemasteredMachinery(c, item)) return true;
     if (GROUND.has(block)) {
         deck(c, item);
@@ -1128,7 +1120,7 @@ function redrawnSurface(c: CanvasRenderingContext2D, item: RemasteredInstance) {
         return true;
     }
     if (block === 21) {
-        sphereChamber(c, item);
+        sphereChamber(c, item, false, art);
         return true;
     }
     if ([0, 1, 28, 43, 46, 51].includes(block)) {
@@ -1168,7 +1160,11 @@ function redrawnSurface(c: CanvasRenderingContext2D, item: RemasteredInstance) {
     return block === 22;
 }
 
-function supply(c: CanvasRenderingContext2D, item: RemasteredInstance) {
+function supply(c: CanvasRenderingContext2D, item: RemasteredInstance, art?: RemasteredArt) {
+    if (art) {
+        art.draw(c, item.block === 20 ? 'yellowCrate' : 'whiteCrate', item);
+        return;
+    }
     const rocket = item.block === 20,
         p = spectrumPalette(rocket ? 70 : 71);
     c.save();
@@ -1298,7 +1294,9 @@ function suitChamber(
     c: CanvasRenderingContext2D,
     item: RemasteredInstance,
     foregroundOnly = false,
+    art?: RemasteredArt,
 ) {
+    if (art?.draw(c, 'suitChamber', item)) return;
     const p = spectrumPalette(67),
         white = spectrumPalette(71);
     c.save();
@@ -1407,27 +1405,58 @@ function chamber(
     time: number,
     changing = false,
     foregroundOnly = false,
+    art?: RemasteredArt,
 ) {
     if (changing) {
-        suitChamber(c, item, foregroundOnly);
+        suitChamber(c, item, foregroundOnly, art);
         return;
     }
     const { x, y, w, h } = item,
         p = spectrumPalette(69);
-    // A clear opening makes the original walkable chamber legible at a glance.
-    if (!foregroundOnly) {
-        box(c, x + 1, y + 1, w - 2, h - 2, '#07141e', 4);
-        box(c, x + 4, y + 4, w - 8, h - 8, gradient(c, x, y, w, h, [p.deep, '#07111b', p.deep]), 3);
-    }
-    for (const side of [x + 1, x + w - 6]) {
-        box(c, side, y + 3, 5, h - 5, gradient(c, side, y, 5, 0, [p.light, p.base, p.deep]), 1.6);
-        for (let yy = y + 8; yy < y + h - 3; yy += 7) {
-            box(c, side + 1.3, yy, 2.3, 1.3, p.highlight, 0.4);
-            glow(c, side + 2.5, yy + 0.5, 3, `${p.base}55`);
+    maskedItem(c, foregroundOnly ? item.foregroundCells : item.backgroundCells, () => {
+        if (art) {
+            art.draw(c, 'portal', item);
+        } else {
+            // A clear opening makes the original walkable chamber legible at a glance.
+            if (!foregroundOnly) {
+                box(c, x + 1, y + 1, w - 2, h - 2, '#07141e', 4);
+                box(
+                    c,
+                    x + 4,
+                    y + 4,
+                    w - 8,
+                    h - 8,
+                    gradient(c, x, y, w, h, [p.deep, '#07111b', p.deep]),
+                    3,
+                );
+            }
+            for (const side of [x + 1, x + w - 6]) {
+                box(
+                    c,
+                    side,
+                    y + 3,
+                    5,
+                    h - 5,
+                    gradient(c, side, y, 5, 0, [p.light, p.base, p.deep]),
+                    1.6,
+                );
+                for (let yy = y + 8; yy < y + h - 3; yy += 7) {
+                    box(c, side + 1.3, yy, 2.3, 1.3, p.highlight, 0.4);
+                    glow(c, side + 2.5, yy + 0.5, 3, `${p.base}55`);
+                }
+            }
+            box(
+                c,
+                x + 3,
+                y + 1,
+                w - 6,
+                5,
+                gradient(c, x, y, 0, 5, [p.highlight, p.base, p.deep]),
+                2,
+            );
+            box(c, x + 3, y + h - 4, w - 6, 3, p.base, 0.6);
         }
-    }
-    box(c, x + 3, y + 1, w - 6, 5, gradient(c, x, y, 0, 5, [p.highlight, p.base, p.deep]), 2);
-    box(c, x + 3, y + h - 4, w - 6, 3, p.base, 0.6);
+    });
     if (foregroundOnly) return;
     c.save();
     c.beginPath();
@@ -1458,30 +1487,53 @@ function chamber(
     c.restore();
 }
 
-function lamp(c: CanvasRenderingContext2D, object: ScreenObject, time: number) {
+function lamp(
+    c: CanvasRenderingContext2D,
+    object: ScreenObject,
+    state: GameState,
+    art?: RemasteredArt,
+    time = 0,
+) {
     const x = object.x * 8,
-        y = object.y * 8;
-    const phase = (((time / 900) % 4) + 4) % 4,
-        index = Math.floor(phase),
-        part = phase - index;
-    const blend = part * part * (3 - 2 * part);
-    const color =
-        '#' +
-        LAMP_COLORS[index]
-            .map((channel, i) =>
-                Math.round(channel + (LAMP_COLORS[(index + 1) % 4][i] - channel) * blend)
-                    .toString(16)
-                    .padStart(2, '0'),
-            )
-            .join('');
+        y = object.y * 8,
+        ink = (state.tick & 7) | 64;
+    if (art) {
+        const portal =
+            object.block === 17
+                ? instances(state).find(
+                      (item) => item.block === 17 && item.instance === object.instance,
+                  )
+                : undefined;
+        if (portal) {
+            art.drawPortalLamp(c, portal, { x, y }, time);
+            return;
+        }
+        const shape = state.screen.tiles[object.y * 32 + object.x]?.shape;
+        const operation =
+            shape === 89
+                ? 'lampCeiling'
+                : shape === 214
+                  ? 'lampPanel'
+                  : shape === 383
+                    ? 'lampWide'
+                    : 'lamp';
+        art.drawOperation(c, operation, { x, y, w: 8, h: 8 }, ink);
+        return;
+    }
+    const color = (ink & 7) === 0 ? '#000000' : spectrumPalette(ink).base;
     box(c, x + 2, y + 5, 4, 2.5, '#4f5136', 0.6);
     oval(c, x + 4, y + 3.5, 2.2, 2.3, '#29362e');
     oval(c, x + 4, y + 3.3, 1.5, 1.6, color);
-    glow(c, x + 4, y + 3.3, 5, `${color}77`);
+    if (ink & 7) glow(c, x + 4, y + 3.3, 5, `${color}77`);
     oval(c, x + 3.6, y + 2.8, 0.45, 0.5, '#fffbe2');
 }
 
-function machines(c: CanvasRenderingContext2D, state: GameState, time: number) {
+function machines(
+    c: CanvasRenderingContext2D,
+    state: GameState,
+    time: number,
+    art?: RemasteredArt,
+) {
     const destroyed = new Set(state.destroyed || []);
     const inactive = new Set(
         (state.objects || []).filter((object) => !object.active).map((object) => object.instance),
@@ -1490,7 +1542,10 @@ function machines(c: CanvasRenderingContext2D, state: GameState, time: number) {
         if (destroyed.has(object.instance!)) continue;
         const x = object.x * 8,
             y = object.y * 8;
-        if (object.type === 5) {
+        if (object.type === 5 && art) {
+            // The mine replaces two floor glyphs in this row, not the row above.
+            art.drawOperation(c, 'mine', { x, y, w: 16, h: 8 });
+        } else if (object.type === 5) {
             // The object row marks the floor surface: only the base is buried.
             box(c, x + 0.5, y - 4, 15, 4, '#42361a', 1);
             box(
@@ -1522,10 +1577,24 @@ function machines(c: CanvasRenderingContext2D, state: GameState, time: number) {
             // a narrow ribbed shaft and eight one-pixel recoil positions.
             const recoil = [0, 1, 2, 3, 4, 5, 6, 7, 0][(object.phase || 1) - 1] ?? 0,
                 bx = x + recoil;
+            if (art && object.block === 5) {
+                const item = instances(state).find(
+                    (item) => item.instance === object.instance && item.block === 5,
+                );
+                if (item) {
+                    art.drawTurretBarrel(c, item, recoil);
+                    continue;
+                }
+            }
             c.save();
             c.beginPath();
             c.rect(x, y, 16, 8);
             c.clip();
+            if (art && object.block === 44) {
+                art.drawOperation(c, 'barrel', { x: bx, y, w: 16, h: 8 });
+                c.restore();
+                continue;
+            }
             box(
                 c,
                 bx + 5.8,
@@ -1568,7 +1637,7 @@ function machines(c: CanvasRenderingContext2D, state: GameState, time: number) {
             );
             c.restore();
         } else if (object.type === 4) {
-            lamp(c, object, time);
+            lamp(c, object, state, art, time);
         } else if (object.type === 10) {
             const py = (object.y + (object.yOffset || 0)) * 8;
             // Original foreground masks hide the whole 8×8 cell, including
@@ -1594,6 +1663,11 @@ function machines(c: CanvasRenderingContext2D, state: GameState, time: number) {
                 }
             }
             c.clip();
+            if (art) {
+                art.drawOperation(c, 'pump', { x, y: py, w: 24, h: 32 });
+                c.restore();
+                continue;
+            }
             box(
                 c,
                 x + 8.5,
@@ -1635,6 +1709,15 @@ function machines(c: CanvasRenderingContext2D, state: GameState, time: number) {
                 );
             c.restore();
         } else if (object.type === 15) {
+            if (art) {
+                const phase = hash(state.tick * 7919 + object.id + 1);
+                c.save();
+                c.translate(x, y + (phase & 1 ? 16 : 0));
+                c.scale(1, phase & 1 ? -1 : 1);
+                art.drawOperation(c, 'arc', { x: 0, y: 0, w: 32, h: 16 }, ((phase >> 8) & 7) | 64);
+                c.restore();
+                continue;
+            }
             for (let n = 0; n < 8; n++) {
                 const px = x + 2 + n * 3.8,
                     py = y + 7 + Math.sin(time * 0.008 + n * 2.3) * 5;
@@ -1656,6 +1739,11 @@ function machines(c: CanvasRenderingContext2D, state: GameState, time: number) {
             const pulse = 0.7 + Math.sin(time * 0.024 + object.id) * 0.3;
             c.save();
             c.globalAlpha *= 1 - hits / 25;
+            if (art) {
+                art.drawOperation(c, 'beam', { x, y: by, w: 8, h: height }, (state.tick & 7) | 64);
+                c.restore();
+                continue;
+            }
             const beam = c.createLinearGradient(x, 0, x + 8, 0);
             beam.addColorStop(0, '#ee25ff00');
             beam.addColorStop(0.25, '#ed44f077');
@@ -1671,6 +1759,13 @@ function machines(c: CanvasRenderingContext2D, state: GameState, time: number) {
             glow(c, x + 4, by + height, 6, '#d474ff88');
             c.restore();
         } else if (object.type === 2 && object.block !== 2) {
+            if (art) {
+                c.save();
+                c.globalAlpha *= 0.94 + Math.sin(time * 0.028 + object.id) * 0.06;
+                art.drawOperation(c, 'exhaust', { x, y: y + 8, w: 8, h: 16 });
+                c.restore();
+                continue;
+            }
             const pulse = Math.sin(time * 0.016 + object.id),
                 length = 12 + pulse * 2;
             const fire = gradient(c, x, y + 8, 0, length, [
@@ -1690,9 +1785,18 @@ function machines(c: CanvasRenderingContext2D, state: GameState, time: number) {
     }
 }
 
-function stationaryItem(c: CanvasRenderingContext2D, item: RemasteredInstance, contours: Contours) {
+function stationaryItem(
+    c: CanvasRenderingContext2D,
+    item: RemasteredInstance,
+    contours: Contours,
+    art?: RemasteredArt,
+) {
     if (PLANETS.has(item.block) || item.block === 12) return;
     if (item.block === 2) {
+        if (art) {
+            art.draw(c, 'ship', item);
+            return;
+        }
         c.save();
         c.translate(item.x, item.y);
         drawSpacecraft(c, {
@@ -1702,9 +1806,9 @@ function stationaryItem(c: CanvasRenderingContext2D, item: RemasteredInstance, c
             red: spectrumPalette(66),
         });
         c.restore();
-    } else if ([18, 19, 20].includes(item.block)) supply(c, item);
-    else if (item.block === 29) chamber(c, item, 0, true);
-    else if (!redrawnSurface(c, item)) surface(c, item, contours);
+    } else if ([18, 19, 20].includes(item.block)) supply(c, item, art);
+    else if (item.block === 29) chamber(c, item, 0, true, false, art);
+    else if (!redrawnSurface(c, item, art)) surface(c, item, contours);
 }
 
 /** Draws scenery only. Physics, moving actors and the HUD belong to the caller. */
@@ -1714,6 +1818,8 @@ export function drawRemasteredScene(
     _graphics: Graphics,
     visualTimeMs = 0,
     cache?: RemasteredLayerCache,
+    art?: RemasteredArt,
+    shipOffsetY = 0,
 ) {
     const time = Number.isFinite(visualTimeMs) ? visualTimeMs : 0;
     const items = instances(state),
@@ -1730,20 +1836,43 @@ export function drawRemasteredScene(
         c.clip();
         c.lineJoin = 'round';
         c.lineCap = 'round';
-        paint(0, (context) => spaceBackground(context));
-        stars(c, time, (state.screenIndex || 0) + 1);
+        const screenIndex = state.screenIndex || 0;
+        const paintedSpace = art?.hasSpace(screenIndex);
+        function backdrop(context: CanvasRenderingContext2D) {
+            if (!art?.drawSpace(context, screenIndex)) spaceBackground(context);
+        }
+        paint(0, backdrop);
+        stars(
+            c,
+            time,
+            screenIndex + 1,
+            176,
+            paintedSpace ? getRemasteredSpaceReservation(screenIndex) : null,
+        );
+        if (paintedSpace) drawRemasteredSpaceEffects(c, screenIndex, time);
         paint(1, (context) => {
             for (const item of items)
-                if (PLANETS.has(item.block)) {
-                    planet(
-                        context,
-                        item.x + item.w / 2,
-                        item.y + item.h / 2,
-                        Math.min(item.w, item.h) / 2 - 0.4,
-                        dominantAttribute(item.tiles),
-                        item.block * 97 + item.instance!,
-                    );
+                if (!paintedSpace && PLANETS.has(item.block)) {
+                    maskedItem(context, item.backgroundCells, () => {
+                        if (art)
+                            art.draw(
+                                context,
+                                'planet',
+                                item,
+                                [4, 36].includes(item.block) ? 67 : dominantAttribute(item.tiles),
+                            );
+                        else
+                            planet(
+                                context,
+                                item.x + item.w / 2,
+                                item.y + item.h / 2,
+                                Math.min(item.w, item.h) / 2 - 0.4,
+                                dominantAttribute(item.tiles),
+                                item.block * 97 + item.instance,
+                            );
+                    });
                 }
+            drawRemasteredJunctions(context, items);
         });
         let first = 0,
             layer = 2;
@@ -1751,8 +1880,13 @@ export function drawRemasteredScene(
             if (first === end) return;
             const start = first;
             paint(layer++, (context) => {
-                for (let index = start; index < end; index++)
-                    stationaryItem(context, items[index], contours);
+                for (let index = start; index < end; index++) {
+                    const item = items[index];
+                    if (state.screenIndex === 0 && item.block === 2) continue;
+                    maskedItem(context, item.backgroundCells, () =>
+                        stationaryItem(context, item, contours, art),
+                    );
+                }
             });
             first = end;
         }
@@ -1760,17 +1894,32 @@ export function drawRemasteredScene(
             if (item.block === 2) {
                 stationaryRange(index + 1);
                 c.save();
-                c.translate(item.x, item.y);
-                drawSpacecraftEngines(c, time, item.instance);
+                if (state.screenIndex === 0) {
+                    c.translate(0, shipOffsetY);
+                    paint(-2, (context) =>
+                        maskedItem(context, item.backgroundCells, () =>
+                            stationaryItem(context, item, contours, art),
+                        ),
+                    );
+                }
+                if (art) art.drawShipEngines(c, item, time, item.instance);
+                else {
+                    c.save();
+                    c.translate(item.x, item.y);
+                    drawSpacecraftEngines(c, time, item.instance);
+                    c.restore();
+                }
                 c.restore();
             } else if (item.block === 17) {
                 stationaryRange(index);
-                chamber(c, item, time);
+                // The frame follows source ownership; its live scan also crosses
+                // the intentionally empty opening behind moving actors.
+                chamber(c, item, time, false, false, art);
                 first = index + 1;
             }
         }
         stationaryRange(items.length);
-        machines(c, state, time);
+        machines(c, state, time, art);
     } finally {
         c.restore();
     }
@@ -1782,6 +1931,8 @@ export function drawRemasteredForeground(
     state: GameState,
     visualTimeMs = 0,
     cache?: RemasteredLayerCache,
+    art?: RemasteredArt,
+    shipOffsetY = 0,
 ) {
     const items = instances(state);
     cache?.prepare(items, state.world.contours);
@@ -1792,35 +1943,47 @@ export function drawRemasteredForeground(
     c.lineJoin = 'round';
     c.lineCap = 'round';
     function stationaryForeground(context: CanvasRenderingContext2D) {
+        drawRemasteredJunctions(context, items);
         for (const item of items) {
-            if (item.block === 29) suitChamber(context, item, true);
-            else if (item.block === 17) {
-                chamber(context, item, 0, false, true);
-            } else if (item.tiles.some((tile) => tile.overlay === 0)) {
-                if ([18, 19, 20].includes(item.block)) supply(context, item);
-                else if (item.block === 21) sphereChamber(context, item, true);
-                else if (COLUMNS.has(item.block) || SUPPORTS.has(item.block)) {
-                    redrawnSurface(context, item);
-                }
-            }
+            if (state.screenIndex === 0 && item.block === 2) continue;
+            maskedItem(context, item.foregroundCells, () => {
+                if (item.block === 29) suitChamber(context, item, true, art);
+                else if (item.block === 17) {
+                    chamber(context, item, 0, false, true, art);
+                } else if (item.block === 21) sphereChamber(context, item, true, art);
+                // The source mask, rather than the artwork family, determines
+                // which panels, hulls and supports cover 24×32/16×16 actors.
+                else stationaryItem(context, item, state.world.contours || [], art);
+            });
         }
     }
+    if (state.screenIndex === 0)
+        for (const item of items) {
+            if (item.block !== 2) continue;
+            c.save();
+            c.translate(0, shipOffsetY);
+            function hull(context: CanvasRenderingContext2D) {
+                maskedItem(context, item.foregroundCells, () =>
+                    stationaryItem(context, item, state.world.contours || [], art),
+                );
+            }
+            if (cache) cache.draw(c, -3, hull);
+            else hull(c);
+            c.restore();
+        }
     if (cache) cache.draw(c, -1, stationaryForeground);
     else stationaryForeground(c);
-    const supports = new Set(
+    const supports = new Map(
         items
-            .filter(
-                (item) =>
-                    item.block === 17 ||
-                    ((COLUMNS.has(item.block) || SUPPORTS.has(item.block)) &&
-                        item.tiles.some((tile) => tile.overlay === 0)),
-            )
-            .map((item) => item.instance),
+            .filter((item) => item.block === 17 || item.foregroundCells.length > 0)
+            .map((item) => [item.instance, item] as const),
     );
     // These fixtures belong to the foreground supports, above their metalwork.
-    for (const object of state.objects || [])
-        if (object.type === 4 && object.active && supports.has(object.instance))
-            lamp(c, object, visualTimeMs);
+    for (const object of state.objects || []) {
+        const support = supports.get(object.instance ?? -1);
+        if (object.type === 4 && object.active && support)
+            maskedItem(c, support.foregroundCells, () => lamp(c, object, state, art, visualTimeMs));
+    }
     c.restore();
 }
 
@@ -1901,13 +2064,22 @@ const GLYPHS: Record<string, VectorPath[]> = {
     ],
 };
 
-function logo(c: CanvasRenderingContext2D, y: number, scale = 1) {
+function logo(
+    c: CanvasRenderingContext2D,
+    y: number,
+    scale = 1,
+    art?: RemasteredArt,
+    time = 0,
+    waveTimeMs = 0,
+) {
+    const waveProgress = Math.min(1, waveTimeMs / 800);
+    const waveAmplitude = 2 * waveProgress * waveProgress * (3 - 2 * waveProgress);
     c.save();
     c.translate(128 - 94 * scale, y);
     c.scale(scale, scale);
     for (const [index, letter] of [...'EXOLON'].entries()) {
         c.save();
-        c.translate(index * 32, 0);
+        c.translate(index * 32, Math.sin((waveTimeMs * TAU) / 3200 - index * 0.65) * waveAmplitude);
         c.beginPath();
         for (const points of GLYPHS[letter]) {
             points.forEach(([x, yy], n) => (n ? c.lineTo(x, yy) : c.moveTo(x, yy)));
@@ -1920,24 +2092,57 @@ function logo(c: CanvasRenderingContext2D, y: number, scale = 1) {
         c.stroke();
         c.save();
         c.clip('evenodd');
-        c.fillStyle = '#07162699';
-        c.fillRect(0, 15.3, 28, 1);
-        line(
-            c,
-            [
-                [0, 30.8],
-                [28, 30.8],
-            ],
-            '#11374e',
-            1.4,
-        );
+        if (!art?.drawTitle(c, time, index * 32)) {
+            c.fillStyle = '#07162699';
+            c.fillRect(0, 15.3, 28, 1);
+            line(
+                c,
+                [
+                    [0, 30.8],
+                    [28, 30.8],
+                ],
+                '#11374e',
+                1.4,
+            );
+        }
         c.restore();
         c.restore();
     }
     c.restore();
 }
 
-function menuPlanets(c: CanvasRenderingContext2D, compact = false) {
+function revealLogo(
+    c: CanvasRenderingContext2D,
+    art: RemasteredArt | undefined,
+    time: number,
+    elapsed: number,
+) {
+    const progress = Math.max(0, Math.min(1, elapsed / 1400));
+    const rise = progress * progress * (3 - 2 * progress);
+    c.save();
+    c.beginPath();
+    c.rect(0, 0, 256, 154);
+    c.clip();
+    const waveTimeMs = Number.isFinite(elapsed) ? Math.max(0, elapsed - 1400) : 0;
+    if (progress > 0) logo(c, 154 - 41 * rise, 1.05, art, time, waveTimeMs);
+    c.restore();
+    const opacity = 1 - Math.max(0, Math.min(1, (elapsed - 1400) / 500));
+    if (opacity <= 0) return;
+    c.save();
+    c.globalAlpha *= opacity;
+    line(
+        c,
+        [
+            [29, 154],
+            [227, 154],
+        ],
+        '#7ab9c86b',
+        0.4,
+    );
+    c.restore();
+}
+
+function menuPlanets(c: CanvasRenderingContext2D, compact = false, art?: RemasteredArt, time = 0) {
     const orbs = compact
         ? [
               [13, 36, 16, 66],
@@ -1964,11 +2169,65 @@ function menuPlanets(c: CanvasRenderingContext2D, compact = false) {
               [232, 164, 19, 69],
               [126, 181, 10, 67],
           ];
-    orbs.forEach(([x, y, r, attribute], id) => planet(c, x, y, r, attribute, id + 11, id === 4));
+    // One elapsed clock controls the entire scene, including repeatable previews
+    // and reduced motion. Regenerate the field slowly between feeding cycles.
+    const cycle = Math.max(0, time) % 44000;
+    const reappear = Math.max(0, Math.min(1, (cycle - 34000) / 10000));
+    orbs.forEach(([x, y, r, attribute], id) => {
+        const progress =
+            compact || cycle >= 34000 ? 0 : Math.max(0, Math.min(1, cycle / (9000 + id * 1100)));
+        if (progress >= 1) return;
+        const distance = Math.pow(1 - progress, 1.45);
+        const turn = progress * progress * TAU * 0.85;
+        const dx = x - 128;
+        const dy = y - 63;
+        const px = 128 + (dx * Math.cos(turn) - dy * Math.sin(turn)) * distance;
+        const py = 63 + (dx * Math.sin(turn) + dy * Math.cos(turn)) * distance;
+        const radius = r * Math.pow(1 - progress, 0.8);
+        c.save();
+        c.globalAlpha = compact ? 1 : cycle >= 34000 ? reappear : Math.min(1, (1 - progress) * 5);
+        c.translate(px, py);
+        // The final approach stretches the surface along its inward trajectory.
+        const stretch = 1 + progress * progress * 1.6;
+        if (progress > 0) c.rotate((Math.atan2(-dy, -dx) + turn) * progress);
+        c.scale(stretch, 1 / stretch);
+        if (art)
+            art.draw(
+                c,
+                'planet',
+                { x: -radius, y: -radius, w: radius * 2, h: radius * 2 },
+                attribute,
+            );
+        else planet(c, 0, 0, radius, attribute, id + 11, id === 4);
+        c.restore();
+    });
 }
 
-function card(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) {
-    box(c, x, y, w, h, gradient(c, x, y, w, h, ['#142b40ee', '#081323f5', '#101d32f5']), 5);
+function card(
+    c: CanvasRenderingContext2D,
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+    backdrop?: HTMLCanvasElement,
+) {
+    if (backdrop) {
+        // Downsample the scenery before drawing text, including on legacy Canvas
+        // implementations without filters. Reuse the renderer-owned small buffer.
+        const source = backdrop.getContext('2d')!;
+        source.imageSmoothingEnabled = true;
+        source.drawImage(c.canvas, 0, 0, backdrop.width, backdrop.height);
+        c.save();
+        box(c, x, y, w, h, 'transparent', 5);
+        c.clip();
+        c.imageSmoothingEnabled = true;
+        c.drawImage(backdrop, 0, 0, 256, 192);
+        c.restore();
+    }
+    const colors = backdrop
+        ? ['#142b4040', '#08132340', '#101d3240']
+        : ['#142b40ee', '#081323f5', '#101d32f5'];
+    box(c, x, y, w, h, gradient(c, x, y, w, h, colors), 5);
     line(
         c,
         [
@@ -1995,6 +2254,10 @@ export function drawRemasteredMenu(
     _graphics: Graphics,
     visualTimeMs = 0,
     options: MenuOptions = {},
+    art?: RemasteredArt,
+    titleTimeMs = visualTimeMs,
+    scoresBackdrop?: HTMLCanvasElement,
+    titleRevealTimeMs = titleTimeMs,
 ) {
     const time = Number.isFinite(visualTimeMs) ? visualTimeMs : 0;
     const {
@@ -2029,30 +2292,26 @@ export function drawRemasteredMenu(
             text(c, 'PRESS ESC FOR MENU', 128, 119, 6.5, '#acbdd1');
             return;
         }
-        const reserved = kind === 'scores' ? [42, 32, 214, 192] : null;
-        space(c, time, 87, 192, reserved);
-        menuPlanets(c, kind !== 'title');
+        space(c, time, 87, 192);
+        const titleTime = Number.isFinite(titleTimeMs) ? titleTimeMs : 0;
+        if (kind === 'scores') drawRemasteredScoreFlight(c, titleTimeMs, art);
+        else menuPlanets(c, kind !== 'title', art, titleTime);
         if (kind === 'title') {
-            glow(c, 128, 90, 105, '#278aac26');
-            text(c, 'REMASTERED', 128, 65, 7.2, '#b5dfe9');
-            logo(c, 76, 1.05);
-            line(
-                c,
-                [
-                    [44, 117],
-                    [212, 117],
-                ],
-                '#7ab9c86b',
-                0.4,
-            );
+            glow(c, 128, 128, 90, '#278aac26');
+            drawRemasteredBlackHole(c, titleTime);
+            revealLogo(c, art, titleTime, Number.isNaN(titleRevealTimeMs) ? 0 : titleRevealTimeMs);
+            c.save();
+            c.translate(235, 129.8);
+            c.rotate(Math.PI / 2);
+            text(c, 'REMASTERED', 0, 0, 5.4, '#80959e');
+            c.restore();
             const opacity = 0.65 + Math.sin(time * 0.003) * 0.25;
             c.globalAlpha = opacity;
-            text(c, 'PRESS FIRE TO BEGIN', 128, 155, 8, '#ffffff');
+            text(c, 'PRESS FIRE TO BEGIN', 128, 177, 8, '#ffffff');
             c.globalAlpha = 1;
         } else if (kind === 'scores') {
-            logo(c, 3, 0.45);
-            text(c, 'HALL OF FAME', 128, 26, 6.5, '#c1eefa');
-            card(c, 43, 32, 170, 163);
+            logo(c, 8, 0.45);
+            card(c, 43, 32, 170, 163, scoresBackdrop);
             c.save();
             c.beginPath();
             c.rect(48, 36, 160, 156);
@@ -2086,7 +2345,6 @@ export function drawRemasteredMenu(
                 9,
                 '#ffe4a1',
             );
-            text(c, 'HALL OF FAME', 128, 92, 7, '#87dbed');
             text(c, 'ENTER YOUR NAME', 128, 109, 6, '#a7bed5');
             const name = Array.from(String(playerName || '').toUpperCase()).slice(0, 8);
             for (let index = 0; index < 8; index++) {

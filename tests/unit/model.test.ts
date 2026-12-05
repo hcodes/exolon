@@ -444,6 +444,28 @@ test('rocket keeps its last descending phase and accelerates only below original
     assert.deepEqual([state.grenade!.x, state.grenade!.y, state.grenade!.phase], [33, 23, 1]);
 });
 
+test('player rocket explosions identify the weapon at walls, ground and map edges', () => {
+    for (const [x, y] of [
+        [68, 80],
+        [60, 167],
+        [124, 80],
+    ]) {
+        const map = screen();
+        map.tiles[10 * 32 + 18] = { collision: 1, block: 24 };
+        const state = createState(map);
+        state.grenade = { x, y, dx: 1, phase: 1 };
+        const result = step(state, {});
+        assert.equal(result.state.grenade, null, `Flight ends at ${x},${y}`);
+        assert.deepEqual(
+            result.events
+                .filter((event) => event.type === 'explosion')
+                .map((event) => event.weapon),
+            ['rocket'],
+            `The flight-end sound can identify the rocket at ${x},${y}`,
+        );
+    }
+});
+
 test('powered rocket follows the complete original opening arc before horizontal acceleration', () => {
     let state = createState(screen());
     state.grenade = { x: 30, y: 80, dx: 1, phase: 32 };

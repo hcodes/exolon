@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-28",
+  "atlasSha256": "65e16fe5e6d0827e2f64c06f94e1ab1fed01c99bdf785d1a6cd545ae4f71cf37",
+  "families": 35,
+  "staticBlockIds": 54,
+  "catalogBlocks": 55,
+  "catalogPngs": 59,
+  "excludedActorAndEffectAssetsUnchanged": [
+    "hero.png",
+    "enemies.png",
+    "operations.png"
+  ],
+  "checks": {
+    "npmTest": {
+      "passed": true,
+      "tests": 630
+    },
+    "productionBuild": true,
+    "finalTypecheck": true,
+    "artworkBrowsers": [
+      "Chromium",
+      "Firefox",
+      "WebKit"
+    ],
+    "legacyFixedProductionSnapshot": [
+      "Chromium",
+      "Firefox",
+      "WebKit"
+    ],
+    "originalLayouts": 125,
+    "textureFamilies": 35,
+    "inkCells": 27271,
+    "actorMaskSamples": 61778,
+    "portalPlacements": 70,
+    "shipNozzleSamples": 192,
+    "columnPlacements": 23,
+    "columnScaleCacheSamples": 92,
+    "independentReview": "No actionable correctness findings"
+  },
+  "limits": "The artwork and legacy logs cover the finished object atlas on the saved production build, before concurrent optional-space expansion. Browser checks do not establish physical-device performance."
+}

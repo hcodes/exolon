@@ -31,7 +31,7 @@ test('invalid public levels use the ordinary first screen', () => {
     }
 });
 
-test('graphics query selects every supported mode, with ZX Spectrum naming and case normalization', () => {
+test('platform query selects every supported mode, with ZX Spectrum naming and case normalization', () => {
     for (const mode of [
         'retro',
         'remastered',
@@ -42,14 +42,14 @@ test('graphics query selects every supported mode, with ZX Spectrum naming and c
         'gameboy-color',
         'split',
     ]) {
-        assert.equal(readLaunchOptions('?graphics=' + mode, 'retro').graphicsMode, mode);
+        assert.equal(readLaunchOptions('?platform=' + mode, 'retro').graphicsMode, mode);
     }
-    assert.equal(readLaunchOptions('?graphics=zx-spectrum', 'remastered').graphicsMode, 'retro');
-    assert.equal(readLaunchOptions('?graphics=Remastered', 'c64').graphicsMode, 'remastered');
+    assert.equal(readLaunchOptions('?platform=zx-spectrum', 'remastered').graphicsMode, 'retro');
+    assert.equal(readLaunchOptions('?platform=Remastered', 'c64').graphicsMode, 'remastered');
 });
 
 test('absent or invalid graphics preserve the saved preference, with a safe default for invalid storage', () => {
-    for (const query of ['', '?graphics=', '?graphics=unknown', '?graphics=%3Cscript%3E']) {
+    for (const query of ['', '?platform=', '?platform=unknown', '?platform=%3Cscript%3E']) {
         assert.equal(readLaunchOptions(query, 'gameboy-color').graphicsMode, 'gameboy-color');
         assert.equal(readLaunchOptions(query, null).graphicsMode, 'retro');
     }
@@ -60,8 +60,12 @@ test('existing zero-based debug screen links retain their semantics and valid le
     assert.equal(readLaunchOptions('?screen=25', 'retro').screenIndex, 0);
     assert.equal(readLaunchOptions('?level=41&debug=1&screen=25', 'retro').screenIndex, 40);
     assert.equal(readLaunchOptions('?debug=1&screen=999', 'retro').screenIndex, 124);
-    assert.deepEqual(readLaunchOptions('?level=125&graphics=cpc', 'c64'), {
+    assert.deepEqual(readLaunchOptions('?level=125&platform=cpc', 'c64'), {
         screenIndex: 124,
         graphicsMode: 'cpc',
     });
+});
+
+test('removed game and graphics parameters do not select a platform', () => {
+    assert.equal(readLaunchOptions('?game=amiga&graphics=cpc', 'c64').graphicsMode, 'c64');
 });

@@ -1,0 +1,3 @@
+PASS: Chromium generated operations sprites: 13 source-bound projectile and deterministic FX frames.
+PASS: Firefox generated operations sprites: 13 source-bound projectile and deterministic FX frames.
+PASS: WebKit generated operations sprites: 13 source-bound projectile and deterministic FX frames.

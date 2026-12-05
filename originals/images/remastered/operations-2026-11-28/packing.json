@@ -1,0 +1,465 @@
+{
+  "created": "2026-11-28",
+  "atlas": "operations.png",
+  "width": 768,
+  "height": 512,
+  "sha256": "b108253a55f5156ff38c0fe35392b01f1dd1fef11b67aae0576bdd2e2081a391",
+  "cells": [
+    {
+      "name": "sphere",
+      "index": 0,
+      "sha256": "c6c51771d2bea4d1af32e5cbd4c6c90811eaa3281b598348cb778f4ae2f4500c",
+      "width": 1254,
+      "height": 1254,
+      "source": {
+        "x": 352,
+        "y": 347,
+        "w": 526,
+        "h": 531
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      }
+    },
+    {
+      "name": "playerRocket",
+      "index": 1,
+      "sha256": "08ba1d01561e23e6acbb4c59ace58da19c3d78b0f51500681da41f74832c26b3",
+      "width": 1774,
+      "height": 887,
+      "source": {
+        "x": 311,
+        "y": 101,
+        "w": 1105,
+        "h": 688
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      }
+    },
+    {
+      "name": "blaster",
+      "index": 2,
+      "sha256": "31bec616f47a36d13239b063d68824c24292e6bc3d03306513fa33f6b117c02e",
+      "width": 2172,
+      "height": 724,
+      "source": {
+        "x": 103,
+        "y": 296,
+        "w": 1944,
+        "h": 132
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      }
+    },
+    {
+      "name": "enemyShot",
+      "index": 3,
+      "sha256": "5f6b0b9b7d1c5d92d9d1552679a195a15935473382cb35d406e73f7ee4fb0a60",
+      "width": 1536,
+      "height": 1024,
+      "source": {
+        "x": 589,
+        "y": 339,
+        "w": 357,
+        "h": 347
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      }
+    },
+    {
+      "name": "barrel",
+      "index": 4,
+      "sha256": "08817a5ff1ebd82257107ce490b9d6497c29a1bfa270627c3d3bd1d30822ee4f",
+      "width": 2172,
+      "height": 724,
+      "source": {
+        "x": 40,
+        "y": 143,
+        "w": 2092,
+        "h": 419
+      },
+      "target": {
+        "x": 0,
+        "y": 8,
+        "w": 128,
+        "h": 80
+      }
+    },
+    {
+      "name": "exhaust",
+      "index": 5,
+      "sha256": "498d4cd67c4191ed06be1dc381e711f35999e7d7c95dd916b49812c20cfefeb7",
+      "width": 887,
+      "height": 1774,
+      "source": {
+        "x": 47,
+        "y": 0,
+        "w": 791,
+        "h": 1513
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      }
+    },
+    {
+      "name": "mineFire",
+      "index": 6,
+      "sha256": "054e982bbb7afda7813182ba09bdaec8f28f7ab6a60a213074009437a112d7f5",
+      "width": 1774,
+      "height": 887,
+      "source": {
+        "x": 50,
+        "y": 271,
+        "w": 1668,
+        "h": 356
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      }
+    },
+    {
+      "name": "arc",
+      "index": 7,
+      "sha256": "b5faf68fd7d99b9e1c9ca865c1f8fa129698580c3f0f774968593117b0697eab",
+      "width": 1774,
+      "height": 887,
+      "source": {
+        "x": 9,
+        "y": 92,
+        "w": 1755,
+        "h": 681
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      }
+    },
+    {
+      "name": "beam",
+      "index": 8,
+      "sha256": "75af47146df44bffd5dc68ff8264d8943c7c19aed7e493ddff098ad52cee75ad",
+      "width": 887,
+      "height": 1774,
+      "source": {
+        "x": 276,
+        "y": 0,
+        "w": 336,
+        "h": 1774
+      },
+      "target": {
+        "x": 24,
+        "y": 0,
+        "w": 80,
+        "h": 128
+      }
+    },
+    {
+      "name": "pump",
+      "index": 9,
+      "sha256": "16f5f8c8ad64b6b4165f78da05e638d06036a1977d99c60db5fecce230cac342",
+      "width": 1086,
+      "height": 1448,
+      "source": {
+        "x": 68,
+        "y": 14,
+        "w": 951,
+        "h": 1406
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      }
+    },
+    {
+      "name": "lamp",
+      "index": 10,
+      "sha256": "dfee651219d019e74f2134cc348328e3864ff132e4c997ef7c4c784a2ca6cff6",
+      "width": 1774,
+      "height": 887,
+      "source": {
+        "x": 283,
+        "y": 219,
+        "w": 1208,
+        "h": 569
+      },
+      "target": {
+        "x": 32,
+        "y": 96,
+        "w": 64,
+        "h": 32
+      }
+    },
+    {
+      "name": "blastIgnite",
+      "index": 11,
+      "sha256": "f8cfc4eb22945af8685a2ab79fdb0ee969efcd12585e3617729969c52d4af8a3",
+      "width": 1254,
+      "height": 1254,
+      "source": {
+        "x": 175,
+        "y": 203,
+        "w": 802,
+        "h": 770
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      }
+    },
+    {
+      "name": "blastBloom",
+      "index": 12,
+      "sha256": "3c39baf3a0b5786e0bb6b8b38a9b16fb6f0c9871402d00607cc88ce07beadc89",
+      "width": 1254,
+      "height": 1254,
+      "source": {
+        "x": 21,
+        "y": 37,
+        "w": 1204,
+        "h": 1137
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      }
+    },
+    {
+      "name": "blastRing",
+      "index": 13,
+      "sha256": "bf0a2ca74f65cab81ff3f49afafce6685f1a92e9b5f925dd08854e487a9fa384",
+      "width": 1254,
+      "height": 1254,
+      "source": {
+        "x": 58,
+        "y": 46,
+        "w": 1116,
+        "h": 1104
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      }
+    },
+    {
+      "name": "teleport",
+      "index": 14,
+      "sha256": "66e70956497dce77c4e86e5645c763cf413d03d65e8933fde0c9eea261c5195b",
+      "width": 992,
+      "height": 1586,
+      "source": {
+        "x": 247,
+        "y": 46,
+        "w": 500,
+        "h": 1471
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      }
+    },
+    {
+      "name": "pickup",
+      "index": 15,
+      "sha256": "947322cc258bb4307277d76eaa88964dfb69844eaad480d64912ef6a88faaf3d",
+      "width": 1254,
+      "height": 1254,
+      "source": {
+        "x": 169,
+        "y": 131,
+        "w": 876,
+        "h": 854
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      }
+    },
+    {
+      "name": "smoke",
+      "index": 16,
+      "sha256": "68f9cc5416a4a48e7c2f32c9d2e2abe14d910df38179466fd6b08e01849767bf",
+      "width": 1254,
+      "height": 1254,
+      "source": {
+        "x": 160,
+        "y": 121,
+        "w": 921,
+        "h": 909
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      }
+    },
+    {
+      "name": "shard",
+      "index": 17,
+      "sha256": "b5259acdd5e6aa78fbb42591bfe237df0ad423b3ab3f866d10f6a1e5900f55d2",
+      "width": 887,
+      "height": 1774,
+      "source": {
+        "x": 30,
+        "y": 178,
+        "w": 833,
+        "h": 1271
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      }
+    },
+    {
+      "name": "muzzle",
+      "index": 18,
+      "sha256": "009f9ebb049d46755a74f25759ad7e172457e237b6f9da1dc9a99ce1b0783932",
+      "width": 1536,
+      "height": 1024,
+      "source": {
+        "x": 225,
+        "y": 115,
+        "w": 1083,
+        "h": 703
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      }
+    },
+    {
+      "name": "impact",
+      "index": 19,
+      "sha256": "1becb62aafe557818315ade81826616e4b701944cf8e35c10f8b67d28a87c190",
+      "width": 1254,
+      "height": 1254,
+      "source": {
+        "x": 271,
+        "y": 232,
+        "w": 636,
+        "h": 647
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      }
+    },
+    {
+      "name": "mine",
+      "index": 20,
+      "sha256": "335bd89d1b1ed744ea1c184cff2da93532b919868f7128a24192e2d04c9472a9",
+      "width": 1774,
+      "height": 887,
+      "source": {
+        "x": 78,
+        "y": 180,
+        "w": 1617,
+        "h": 541
+      },
+      "target": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      }
+    },
+    {
+      "name": "lampCeiling",
+      "index": 21,
+      "sha256": "6fd58dc003d6b6a54e4279bb65f167bd863692738aa51f2d8d5491b54539a2b2",
+      "width": 1774,
+      "height": 887,
+      "source": {
+        "x": 223,
+        "y": 153,
+        "w": 1329,
+        "h": 547
+      },
+      "target": {
+        "x": 32,
+        "y": 16,
+        "w": 64,
+        "h": 32
+      }
+    },
+    {
+      "name": "lampPanel",
+      "index": 22,
+      "sha256": "d399aaeeef133b985dd1010276da5ace9075a12cd1545d8bd24bd288abb688ac",
+      "width": 1024,
+      "height": 1536,
+      "source": {
+        "x": 207,
+        "y": 145,
+        "w": 611,
+        "h": 1246
+      },
+      "target": {
+        "x": 32,
+        "y": 16,
+        "w": 64,
+        "h": 96
+      }
+    },
+    {
+      "name": "lampWide",
+      "index": 23,
+      "sha256": "0de1a464e564039a807c0c7c3288608b8dcb8775e74c3184e60638e07835057c",
+      "width": 1254,
+      "height": 1254,
+      "source": {
+        "x": 74,
+        "y": 73,
+        "w": 1107,
+        "h": 1107
+      },
+      "target": {
+        "x": 16,
+        "y": 16,
+        "w": 96,
+        "h": 96
+      }
+    }
+  ]
+}

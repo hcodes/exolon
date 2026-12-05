@@ -4,11 +4,11 @@ import type { Browser } from 'playwright';
 
 export async function checkLaunchOptions(browser: Browser, name: string) {
     const cases = [
-        { query: 'level=41&graphics=c64', screen: 41, mode: 'c64', retry: true },
-        { query: 'level=125&graphics=cpc', screen: 125, mode: 'cpc' },
-        { query: 'level=26&graphics=zx-spectrum', screen: 26, mode: 'retro' },
-        { query: 'level=2&graphics=split', screen: 2, mode: 'split' },
-        { query: 'level=126&graphics=unknown', screen: 1, mode: 'gameboy-color' },
+        { query: 'level=41&platform=c64', screen: 41, mode: 'c64', retry: true },
+        { query: 'level=125&platform=cpc', screen: 125, mode: 'cpc' },
+        { query: 'level=26&platform=zx-spectrum', screen: 26, mode: 'retro' },
+        { query: 'level=2&platform=split', screen: 2, mode: 'split' },
+        { query: 'level=126&platform=unknown', screen: 1, mode: 'gameboy-color' },
         { query: '', screen: 1, mode: 'gameboy-color' },
     ];
     for (const legacy of [false, true])
@@ -88,7 +88,7 @@ export async function checkLaunchOptions(browser: Browser, name: string) {
         await missing.route('**/assets/graphics/c64/c64-graphics.json*', (route) =>
             route.abort('failed'),
         );
-        await openGame(missing, 'http://127.0.0.1:8091/?level=41&graphics=c64');
+        await openGame(missing, 'http://127.0.0.1:8091/?level=41&platform=c64');
         await missing.locator('#new-game:not([disabled])').waitFor({ state: 'attached' });
         assert.equal(await missing.locator('#graphics-mode').inputValue(), 'retro');
         await openHome(missing);

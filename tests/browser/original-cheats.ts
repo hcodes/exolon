@@ -81,7 +81,7 @@ export async function checkZxGameOver(browser: Browser, name: string) {
             await route.fulfill({ response, json: world });
         });
         try {
-            await page.goto(`http://127.0.0.1:8091/?graphics=retro${legacy ? '&legacy=1' : ''}`);
+            await page.goto(`http://127.0.0.1:8091/${legacy ? '?legacy=1' : ''}`);
             await page.locator('[data-platform="retro"][aria-disabled="false"]').focus();
             await page.keyboard.press('Enter');
             await page.locator('#new-game:not([disabled])').waitFor({ state: 'attached' });
@@ -126,9 +126,7 @@ export async function checkOriginalCheats(browser: Browser, name: string) {
                 localStorage.setItem('exolon-cheats', JSON.stringify({ infiniteAmmo: true })),
             );
             try {
-                await page.goto(
-                    `http://127.0.0.1:8091/?graphics=${platform}${legacy ? '&legacy=1' : ''}`,
-                );
+                await page.goto(`http://127.0.0.1:8091/${legacy ? '?legacy=1' : ''}`);
                 const banner = ['gameboy', 'split'].includes(platform) ? 'retro' : platform;
                 await page.locator(`[data-platform="${banner}"][aria-disabled="false"]`).focus();
                 await page.keyboard.press('Enter');
@@ -253,7 +251,7 @@ export async function checkOriginalCheats(browser: Browser, name: string) {
         await route.continue();
     });
     try {
-        await latePage.goto('http://127.0.0.1:8091/?graphics=retro');
+        await latePage.goto('http://127.0.0.1:8091/');
         await latePage.locator('[data-platform="retro"][aria-disabled="false"]').focus();
         await latePage.keyboard.press('Enter');
         await latePage.locator('#new-game:not([disabled])').waitFor({ state: 'attached' });
@@ -292,7 +290,7 @@ export async function checkOriginalCheats(browser: Browser, name: string) {
             }),
         );
         try {
-            await page.goto(`http://127.0.0.1:8091/?game=${platform}`);
+            await page.goto(`http://127.0.0.1:8091/`);
             await page.locator(`[data-platform="${platform}"][aria-disabled="false"]`).focus();
             await page.keyboard.press('Enter');
             await page.locator('#new-game:not([disabled])').waitFor({ state: 'attached' });

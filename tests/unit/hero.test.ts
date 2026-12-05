@@ -211,6 +211,39 @@ test('walk cycle closes continuously and crouch lowers the whole upper body', ()
     assert.equal(getHeroPose('crouch').body.y - getHeroPose('idle').body.y, 5);
 });
 
+test('Remastered uses a longer planted stride without changing the shared VR gait', () => {
+    for (const phase of [0, 0.06, 0.18, 0.3, 0.42, 0.49]) {
+        const leg = near(getHeroPose('walk', phase, 1, 'remastered'));
+        assert.ok(sampledSoleY(leg) <= 16 + 1e-7);
+        assert.ok(sampledSoleY(leg) >= 16 - 1e-4);
+    }
+    const world = (phase: number, x: number, y: number) =>
+        solePoint(near(getHeroPose('walk', phase, 1, 'remastered')), x, y).x + 32 * phase;
+    assert.ok(Math.abs(world(0, -1.9, 1.65) - world(0.06, -1.9, 1.65)) < 1e-7);
+    assert.ok(Math.abs(world(0.18, 0.5, 1.8) - world(0.35, 0.5, 1.8)) < 1e-7);
+    assert.ok(Math.abs(world(0.42, 3.05, 1.35) - world(0.49, 3.05, 1.35)) < 1e-7);
+    const standing = near(getHeroPose('idle', 0, 1, 'remastered'));
+    assert.ok(standing.hip.y >= 0.5 && standing.hip.y <= 2, 'Hips attach inside the drawn pelvis');
+    assert.ok(kneeFlex(standing) < 30, 'Idle stands tall');
+    assert.equal(near(getHeroPose('idle')).hip.y, 0.95, 'Shared VR proportions remain unchanged');
+});
+
+test('Remastered bends the recovery knee and lifts the boot instead of swinging a straight leg', () => {
+    const contact = near(getHeroPose('walk', 0, 1, 'remastered'));
+    const recovery = near(getHeroPose('walk', 0.75, 1, 'remastered'));
+    assert.ok(kneeFlex(recovery) > 70, 'The recovery knee folds visibly');
+    assert.ok(kneeFlex(recovery) > kneeFlex(contact) + 35);
+    const sole = sampledSoleY(recovery);
+    assert.ok(
+        sole >= 13 && sole <= 14,
+        'The recovery boot clears the ground without a high marching step',
+    );
+    for (let phase = 0; phase < 1; phase += 0.005) {
+        for (const leg of getHeroPose('walk', phase, 1, 'remastered').legs)
+            assert.ok(sampledSoleY(leg) <= 16 + 1e-7, 'No phase crosses the collision floor');
+    }
+});
+
 test('idle, blocked and turn-only ticks cannot animate a walk from stale input', () => {
     const motion = createHeroMotion();
     assert.equal(motion.sample(state(0), 0).blend, 0);
@@ -249,6 +282,25 @@ test('jumping, falling and death use separate poses despite horizontal momentum'
         const pose = motion.sample(next, 1000 / 30);
         assert.equal(pose.kind, kind);
         assert.equal(pose.phase, 0);
+    }
+});
+
+test('Remastered hit pose folds both knees to the right with both boots raised', () => {
+    for (const phase of [0, 0.25, 0.5, 0.75]) {
+        const pose = getHeroPose('death', phase, 1, 'remastered');
+        for (const leg of pose.legs) {
+            assert.ok(
+                kneeFlex(leg) > 60,
+                'Both knees fold visibly instead of leaving one straight',
+            );
+            assert.ok(leg.knee.x > leg.hip.x + 2, 'Both thighs bend towards the right');
+            assert.ok(leg.knee.x > leg.ankle.x + 2, 'Both calves fold behind their knees');
+            assert.ok(sampledSoleY(leg) < 15, 'Both boots lift in the hit pose');
+        }
+        assert.ok(
+            Math.abs(pose.legs[0].ankle.x - pose.legs[1].ankle.x) > 4,
+            'The two boots remain distinct',
+        );
     }
 });
 

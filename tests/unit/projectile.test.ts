@@ -150,6 +150,97 @@ test('projectile poses depend on logical snapshots and fraction rather than rend
     assert.deepEqual(sparse.sample(frames.at(-1)!, 0.45), frequent.sample(frames.at(-1)!, 0.45));
 });
 
+test('Remastered player turns never overshoot or reverse when the measured arc changes', () => {
+    for (const direction of [1, -1]) {
+        const smooth = createProjectileMotion(true);
+        const original = createProjectileMotion();
+        const frames = [
+            state(1, grenade(50, 100, 31, 1, direction)),
+            state(2, grenade(50 + direction, 96, 30, 1, direction)),
+            state(3, grenade(50 + direction * 2, 94, 29, 1, direction)),
+            state(4, grenade(50 + direction * 3, 94, 28, 1, direction)),
+            state(5, grenade(50 + direction * 4, 96, 27, 1, direction)),
+        ];
+        for (const [index, frame] of frames.entries()) {
+            smooth.observe(frame);
+            original.observe(frame);
+            if (index < 2) continue;
+            const start = smooth.sample(frame, 0).grenade!.angle;
+            const end = smooth.sample(frame, 1).grenade!.angle;
+            const turn = Math.atan2(Math.sin(end - start), Math.cos(end - start));
+            for (const fraction of [0, 1]) {
+                const heading = original.sample(frame, fraction).grenade!.angle;
+                const smoothed = smooth.sample(frame, fraction).grenade!.angle;
+                close(Math.cos(smoothed), Math.cos(heading));
+                close(Math.sin(smoothed), Math.sin(heading));
+            }
+            assert.ok(Math.abs(smooth.sample(frame, 0.0001).grenade!.angle - start) < 1e-6);
+            assert.ok(Math.abs(smooth.sample(frame, 0.9999).grenade!.angle - end) < 1e-6);
+            let previous = 0;
+            for (let step = 0; step <= 32; step++) {
+                const fraction = step / 32;
+                const pose = smooth.sample(frame, fraction).grenade!;
+                const source = original.sample(frame, fraction).grenade!;
+                assert.deepEqual(
+                    [pose.x, pose.y, pose.dx, pose.dy],
+                    [source.x, source.y, source.dx, source.dy],
+                    'rotation must preserve the existing position and velocity',
+                );
+                const turned =
+                    Math.atan2(Math.sin(pose.angle - start), Math.cos(pose.angle - start)) / turn;
+                assert.ok(turned >= previous - 1e-8, 'the nose must not turn back');
+                assert.ok(turned <= 1 + 1e-8, 'the nose must not overshoot its next heading');
+                previous = turned;
+            }
+        }
+    }
+});
+
+test('smooth player rotation retains frozen headings and clears them for replacements and resets', () => {
+    const motion = createProjectileMotion(true);
+    motion.observe(state(1, grenade(50, 100, 31, 1, -1)), [{ type: 'grenade', x: 94, y: 104 }]);
+    motion.observe(state(2, grenade(49, 96, 30, 1, -1)));
+    const turning = state(3, grenade(48, 94, 29, 1, -1));
+    motion.observe(turning);
+    const frozen = motion.sample(turning, 0.4);
+    for (const fraction of [0.9, 0.2, 0.4, 0.4]) motion.sample(turning, fraction);
+    assert.deepEqual(motion.sample(turning, 0.4), frozen, 'rendering cannot advance rotation');
+    const dead = state(4, grenade(48, 94, 29, 1, -1), [], { death: 46 });
+    motion.observe(dead);
+    for (const fraction of [0, 0.5, 1])
+        close(motion.sample(dead, fraction).grenade!.angle, Math.atan2(-2, -2));
+    const replacement = state(5, grenade(30, 80, 31, 2));
+    motion.observe(replacement, [{ type: 'grenade', x: 50, y: 84 }]);
+    close(motion.sample(replacement, 0.4).grenade!.angle, Math.atan2(-4, 2));
+    motion.reset();
+    const reset = state(0, grenade(50, 80, 20, 3, -1));
+    motion.observe(reset);
+    close(motion.sample(reset, 0.5).grenade!.angle, Math.PI);
+});
+
+test('smooth player rotation leaves hostile rockets and render-frequency independence intact', () => {
+    const smooth = createProjectileMotion(true);
+    const original = createProjectileMotion();
+    for (let tick = 1; tick <= 3; tick++) {
+        const frame = state(tick, grenade(50 + tick, 100 - tick * tick, 32 - tick), [
+            rocket(80 - tick, 50 + tick * tick, 2, { kind: 'homing', dx: -1 }),
+        ]);
+        const before = JSON.stringify(frame);
+        smooth.observe(frame);
+        original.observe(frame);
+        const expected = smooth.sample(frame, 0.45);
+        for (let step = 0; step <= 32; step++) {
+            const fraction = step / 32;
+            assert.deepEqual(
+                smooth.sample(frame, fraction).rockets,
+                original.sample(frame, fraction).rockets,
+            );
+        }
+        assert.deepEqual(smooth.sample(frame, 0.45), expected);
+        assert.equal(JSON.stringify(frame), before);
+    }
+});
+
 test('disappearing projectiles and a replacement launch never use the old trajectory', () => {
     const motion = createProjectileMotion();
     motion.observe(state(1, grenade(21, 108, 31)));

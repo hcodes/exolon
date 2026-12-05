@@ -1,0 +1,37 @@
+[
+  {
+    "file": "scenery.png",
+    "sha256": "38f3d1518dbaa56c7f8d2e6aa0262139f0566148ee4d0fe77b73020b3920fde8",
+    "archived": true
+  },
+  {
+    "file": "machinery.png",
+    "sha256": "429ab29fd8270a6794b515c8cd58190b40c5b67dce61a78ab83d0c550b109c23",
+    "archived": true
+  },
+  {
+    "file": "fixtures.png",
+    "sha256": "6fcea77fc0775d9bafda6056196d90358a8918d1fc3b47041cf52753ca2a554a",
+    "archived": true
+  },
+  {
+    "file": "hero.png",
+    "sha256": "b9ceb980571716bb078b19b9e22fba9a40e9a1858fe8e244643e352fc965dce7",
+    "archived": false
+  },
+  {
+    "file": "enemies.png",
+    "sha256": "99ebb742a0c57861ccf9effb08745adbc619de3dc543398067f5db06f96e646d",
+    "archived": false
+  },
+  {
+    "file": "operations.png",
+    "sha256": "8a720a6c632f6349b7a07f0a545346972e9a42f7f23ad9a0421b2a9de90458e1",
+    "archived": false
+  },
+  {
+    "file": "space.jpg",
+    "sha256": "7f1b9ce57935e2afe7b7a38c5025bfcf8cd1b8da28264319b107eb2593b757dc",
+    "archived": false
+  }
+]

@@ -1,0 +1,71 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "atlas": {
+    "file": "src/assets/images/remastered/art/space.jpg",
+    "width": 1536,
+    "height": 2112,
+    "columns": 2,
+    "panelWidth": 768,
+    "panelHeight": 528,
+    "bytes": 196580,
+    "sha256": "b200e248cfff810b9ce9a4ab17d647e759c21c6105f0f90aec9d4febb32994fd"
+  },
+  "sources": [
+    {
+      "file": "moon.png",
+      "screen": 1,
+      "column": 0,
+      "row": 0,
+      "sha256": "cde41b53c2a3e0418c9c3e21a312448bbda120694c70b444dcd901d867ebd024"
+    },
+    {
+      "file": "gas-giant.png",
+      "screen": 26,
+      "column": 1,
+      "row": 0,
+      "sha256": "3e461f3bfe48c38b20a7e5ff8f84bb769b023643bd604c2da83d97da5fad1c19"
+    },
+    {
+      "file": "rings.png",
+      "screen": 51,
+      "column": 0,
+      "row": 1,
+      "sha256": "04c7223857c2dbc968698ff187e02faa163e05bb87f3350c69dd3f0f2c52198f"
+    },
+    {
+      "file": "ocean.png",
+      "screen": 76,
+      "column": 1,
+      "row": 1,
+      "sha256": "010b70a66287b934fa230f99518ee98df2975f97ae335557d2e3a7ae4529301e"
+    },
+    {
+      "file": "twins.png",
+      "screen": 101,
+      "column": 0,
+      "row": 2,
+      "sha256": "a48788f7bb36f1b35395e3cc4916a9a2316410a5bcc934157258e68373b6d6b4"
+    },
+    {
+      "file": "black-hole-small.png",
+      "screen": 2,
+      "column": 1,
+      "row": 2,
+      "sha256": "5fdebe2744e91acd58454a7f0a916a0e4511a1dca5151a4d44187467354adcf6"
+    },
+    {
+      "file": "milky-way.png",
+      "screen": 3,
+      "column": 0,
+      "row": 3,
+      "sha256": "98167408c819d292da663eaa380d87dff0476455a7b9642af987b5977080766e"
+    },
+    {
+      "file": "andromeda.png",
+      "screen": 4,
+      "column": 1,
+      "row": 3,
+      "sha256": "0c97f098e06561a5c80490b059c799bca3f6ac5c8d23a87a511e026b628d1139"
+    }
+  ]
+}

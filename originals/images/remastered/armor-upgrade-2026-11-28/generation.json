@@ -1,0 +1,47 @@
+{
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-28",
+  "transparentBackground": true,
+  "records": [
+    {
+      "name": "armor",
+      "path": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-c3a7f9cf-b59b-4be1-b5fa-380e096aebe8.png",
+      "sha256": "9a29f4288cd7d71a96e3049a855b66425d6e50b44aa67c19b3ac9212c197de7f",
+      "prompt": "Use case: precise-object-edit. High-resolution Exolon Remastered game sprite. Edit the attached white-suit reference into its visibly upgraded exoskeleton counterpart. SAME human astronaut and familiar Exolon silhouette, saturated EMERALD/GREEN enamel hard armor with substantial GOLD reinforcement plates, charcoal flexible joints, restrained cyan electronic lights, glossy opaque black visor. Clear saturated green/gold upgrade, not all-silver steel, not camouflage, not a robot. Match the existing detailed painted 2.5D sprite material: beveled plates, restrained small highlights, subtle wear, dark recesses. RIGHT-facing orthographic side-scroller view. TRUE transparent alpha in all empty areas: remove the reference's gray haze and matte entirely. No background, glow, floor, text or labels. One isolated component only, fully in frame. UPPER BODY ONLY from helmet top to pelvis/crotch: no legs. Keep recognizable backpack, antenna, two arms and gloved hands. Replace the single rifle with a clearly OVER/UNDER DOUBLE-BARREL Exolon blaster held toward RIGHT. TWO thin horizontal barrels ending at exactly the same rightmost x coordinate, with a large clear TRANSPARENT gap between their front halves. Never one wide barrel with two decorative dots. The compact rear receiver joins both barrels and both gloves hold it. LAYOUT is critical for native shot alignment: overall artwork canvas roughly20.8units wide and22units tall; top of helmet at y0, bottom of pelvis at y18.2 (83%height), UPPER muzzle center at y13.2 (60%height), LOWER muzzle center at y19.2 (87%height), exactly6units vertical separation. Thus lower barrel sits just below hip level. No solid plate fills the space between front barrel tips. Muzzle tips reach x20.8. Keep upper body positioned above pelvis and retain normal human proportions. Gold shoulder plates, green helmet/chest/forearms/hip guards, cyan chest inset. Tight framing; upper helmet and rightmost muzzles define canvas edges, no extra margin.",
+      "reference": "reference-armor.png",
+      "file": "armor-initial.png"
+    },
+    {
+      "name": "death",
+      "path": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-3bc5562c-e990-45f8-b8e1-0e2945a4060d.png",
+      "sha256": "86cf4e14467817ef3f1bf566e6e47a39236ad7dc858ab784aa0f3598087027e2",
+      "prompt": "Use case: precise-object-edit. High-resolution Exolon Remastered game sprite. Edit the attached white-suit reference into its visibly upgraded exoskeleton counterpart. SAME human astronaut and familiar Exolon silhouette, saturated EMERALD/GREEN enamel hard armor with substantial GOLD reinforcement plates, charcoal flexible joints, restrained cyan electronic lights, glossy opaque black visor. Clear saturated green/gold upgrade, not all-silver steel, not camouflage, not a robot. Match the existing detailed painted 2.5D sprite material: beveled plates, restrained small highlights, subtle wear, dark recesses. RIGHT-facing orthographic side-scroller view. TRUE transparent alpha in all empty areas: remove the reference's gray haze and matte entirely. No background, glow, floor, text or labels. One isolated component only, fully in frame. UPPER BODY HIT/DEATH POSE ONLY, matching reference: both raised arms and hands visible above shoulders, helmet, backpack and pelvis/crotch; NO rifle, no legs. Preserve exact pose, silhouette and human joint placements so the same leg rig attaches. Green helmet, green forearm and pelvic armor, substantial gold shoulder/chest plates. Keep glossy black visor opaque. Cutout with transparent gaps around fingers, arms, torso and outside.",
+      "reference": "reference-death.png",
+      "file": "death-master.png"
+    },
+    {
+      "name": "thigh",
+      "path": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-2f1de7a8-ed83-446e-8eb3-b08faf8a2d28.png",
+      "sha256": "fa699e7cc2b5c3b912e5f3b5032325bd6b232861368eda843935fc560b1745d4",
+      "prompt": "Use case: precise-object-edit. High-resolution Exolon Remastered game sprite. Edit the attached white-suit reference into its visibly upgraded exoskeleton counterpart. SAME human astronaut and familiar Exolon silhouette, saturated EMERALD/GREEN enamel hard armor with substantial GOLD reinforcement plates, charcoal flexible joints, restrained cyan electronic lights, glossy opaque black visor. Clear saturated green/gold upgrade, not all-silver steel, not camouflage, not a robot. Match the existing detailed painted 2.5D sprite material: beveled plates, restrained small highlights, subtle wear, dark recesses. RIGHT-facing orthographic side-scroller view. TRUE transparent alpha in all empty areas: remove the reference's gray haze and matte entirely. No background, glow, floor, text or labels. One isolated component only, fully in frame. ONE upright independent THIGH segment with knee cap only, no torso, no shin, no foot. Preserve the reference's exact silhouette, vertical long axis, joint centers and segmentation. Emerald green thigh armor, gold knee reinforcement and trim, charcoal ribbed joint material. Hip at top, knee at bottom, no protruding new spikes or silhouette enlargement. True transparent exterior, no haze.",
+      "reference": "reference-thigh.png",
+      "file": "thigh-master.png"
+    },
+    {
+      "name": "shin",
+      "path": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-47838b9c-f8a5-469c-ae08-b6389bf24aca.png",
+      "sha256": "5b59920b32b4275d390e1f6444616ea750dfc032b6201d24e00c5e8b5617080f",
+      "prompt": "Use case: precise-object-edit. High-resolution Exolon Remastered game sprite. Edit the attached white-suit reference into its visibly upgraded exoskeleton counterpart. SAME human astronaut and familiar Exolon silhouette, saturated EMERALD/GREEN enamel hard armor with substantial GOLD reinforcement plates, charcoal flexible joints, restrained cyan electronic lights, glossy opaque black visor. Clear saturated green/gold upgrade, not all-silver steel, not camouflage, not a robot. Match the existing detailed painted 2.5D sprite material: beveled plates, restrained small highlights, subtle wear, dark recesses. RIGHT-facing orthographic side-scroller view. TRUE transparent alpha in all empty areas: remove the reference's gray haze and matte entirely. No background, glow, floor, text or labels. One isolated component only, fully in frame. ONE upright independent LOWER LEG/SHIN segment only. Preserve exact reference shape, vertical long axis and attachment positions: knee joint top, ribbed ankle joint bottom, no thigh or foot. Emerald green shin plates with gold knee cap/ankle bands and charcoal inner liner, no new protrusions. Detailed painted material. True transparent exterior, no haze.",
+      "reference": "reference-shin.png",
+      "file": "shin-master.png"
+    },
+    {
+      "name": "boot",
+      "path": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-2764c3de-4815-455e-80f9-2ada261d3369.png",
+      "sha256": "6c388df40d15477f24ee06f6d9016e89df589558b7cb77ff008e9cf906155a96",
+      "prompt": "Use case: precise-object-edit. High-resolution Exolon Remastered game sprite. Edit the attached white-suit reference into its visibly upgraded exoskeleton counterpart. SAME human astronaut and familiar Exolon silhouette, saturated EMERALD/GREEN enamel hard armor with substantial GOLD reinforcement plates, charcoal flexible joints, restrained cyan electronic lights, glossy opaque black visor. Clear saturated green/gold upgrade, not all-silver steel, not camouflage, not a robot. Match the existing detailed painted 2.5D sprite material: beveled plates, restrained small highlights, subtle wear, dark recesses. RIGHT-facing orthographic side-scroller view. TRUE transparent alpha in all empty areas: remove the reference's gray haze and matte entirely. No background, glow, floor, text or labels. One isolated component only, fully in frame. ONE separate astronaut BOOT, toe pointing RIGHT. Preserve the EXACT reference outline, proportions and flat dark outsole/toe curve so existing foot-contact animation remains valid. Emerald green protective toe/heel armor, gold ankle reinforcement and small gold trims, charcoal ribbed ankle cuff, dark sole. No shin or leg, no other objects. True transparent exterior, no haze.",
+      "reference": "reference-boot.png",
+      "file": "boot-master.png"
+    }
+  ]
+}

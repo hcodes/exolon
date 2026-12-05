@@ -1,0 +1,13 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "edits": [
+    {
+      "file": "comet-positioned.png",
+      "prompt": "Edit this comet game background only to adjust the composition around existing gameplay objects. Move the comet nucleus to 88 percent of frame width and 16 percent of frame height (upper-right). Keep its current small size, balanced brightness, soft coma and the two distinct dusty ivory and narrow blue tails. Both tails still extend elegantly towards the left, staying entirely in the upper half and tapering into darkness. The core must now be noticeably farther right and a little higher than before. Preserve the same dark cinematic palette, faint stars, detail and nearly-black lower 40 percent. Do not add any planets, ships, new subjects, text or flare. Landscape 16:11."
+    },
+    {
+      "file": "eclipse-positioned.png",
+      "prompt": "Edit this solar-eclipse game background only to reposition its single subject around existing gameplay objects. Move the centre of the entire eclipse to 82 percent of frame width and 15 percent of frame height, near the upper right. Keep the current small scale (black disk radius about 7.5 percent of frame width), perfectly circular silhouette, exact current balanced corona brightness, delicate wisps and tiny rose prominences. The circular black disk must fit completely inside the frame, its lower edge above 27 percent of frame height; soft outer corona may fade near the top edge. Preserve the nearly-black surrounding space and entire lower half. No planets, galaxies, extra moons, bright flares, text, UI or any other celestial subjects. Landscape 16:11."
+    }
+  ]
+}

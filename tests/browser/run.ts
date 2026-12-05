@@ -10,7 +10,9 @@ import { checkVrImmersive } from './vr-immersive.ts';
 import { checkVrPanels } from './vr-panels.ts';
 import { checkVrSupport } from './vr-support.ts';
 import { checkRocketTrail } from './rocket-trail.ts';
+import { checkRocketTurn } from './rocket-turn.ts';
 import { checkRocketCommand } from './rocket-command.ts';
+import { checkRemasteredRocketAudio } from './remastered-rocket-audio.ts';
 import { checkNativePacing } from './native-pacing.ts';
 import { checkControlMenu } from './control-menu.ts';
 import { checkOriginalCheats, checkZxGameOver } from './original-cheats.ts';
@@ -37,6 +39,14 @@ import assert from 'node:assert/strict';
 import { chromium, firefox, webkit } from 'playwright';
 import { checkRemasteredMachinery } from './remastered-machinery.ts';
 import { checkRemasteredCache } from './remastered-cache.ts';
+import { checkRemasteredArtwork } from './remastered-artwork.ts';
+import { checkRemasteredOcclusion } from './remastered-occlusion.ts';
+import { checkRemasteredSpace } from './remastered-space.ts';
+import { checkRemasteredHeroMotion } from './remastered-hero-motion.ts';
+import { checkRemasteredDeath } from './remastered-death.ts';
+import { checkRemasteredMuzzle } from './remastered-muzzle.ts';
+import { checkRemasteredTitle } from './remastered-title.ts';
+import { checkRemasteredArrival } from './remastered-arrival.ts';
 import { checkSplitRenderer, checkSplitControl } from './split.ts';
 import { checkC64 } from './c64.ts';
 import { checkCPC } from './cpc.ts';
@@ -1523,6 +1533,7 @@ async function checkGamepad(session: Browser, name: string) {
     }
 }
 async function checkEffects(session: Browser, name: string) {
+    await checkRemasteredRocketAudio(session, name);
     const touch = name === 'WebKit';
     const page = await session.newPage({
         viewport: { width: 1100, height: 1000 },
@@ -3774,14 +3785,16 @@ async function checkGraphicsModes(session: Browser, name: string) {
         await waitForPlaying(page);
         await openSettings(page);
         await page.locator('#graphics-mode').selectOption('retro');
+        await closeSettings(page);
         await padFrames(page);
         assert.equal(
             await overlayOpen(page),
             false,
-            'Live switching must keep the mission running',
+            'Closing Settings after a live switch resumes the same mission',
         );
         await openSettings(page);
         await page.locator('#graphics-mode').selectOption('remastered');
+        await closeSettings(page);
         await padFrames(page);
         assert.equal(await overlayOpen(page), false);
         await page.keyboard.press('ArrowRight');
@@ -4423,6 +4436,25 @@ if (process.argv.includes('--preact-only')) {
     }
     process.exit(0);
 }
+if (process.argv.includes('--rocket-turn-only')) {
+    try {
+        await checkRocketTurn(browser, 'Chromium');
+        for (const [engine, name] of [
+            [firefox, 'Firefox'],
+            [webkit, 'WebKit'],
+        ] as const) {
+            const session = await engine.launch({ headless: true });
+            try {
+                await checkRocketTurn(session, name);
+            } finally {
+                await session.close();
+            }
+        }
+    } finally {
+        await browser.close();
+    }
+    process.exit(0);
+}
 if (process.argv.includes('--rocket-trail-only')) {
     try {
         await checkRocketTrail(browser, 'Chromium');
@@ -4732,6 +4764,97 @@ if (process.argv.includes('--legacy-only')) {
         const session = await engine.launch({ headless: true });
         try {
             await checkLegacy(session, name);
+        } finally {
+            await session.close();
+        }
+    }
+    process.exit(0);
+}
+if (
+    process.argv.includes('--remastered-motion-only') ||
+    process.argv.includes('--remastered-death-only') ||
+    process.argv.includes('--remastered-muzzle-only') ||
+    process.argv.includes('--remastered-title-only') ||
+    process.argv.includes('--remastered-arrival-only')
+) {
+    const check = process.argv.includes('--remastered-arrival-only')
+        ? checkRemasteredArrival
+        : process.argv.includes('--remastered-death-only')
+          ? checkRemasteredDeath
+          : process.argv.includes('--remastered-title-only')
+            ? checkRemasteredTitle
+            : process.argv.includes('--remastered-muzzle-only')
+              ? checkRemasteredMuzzle
+              : checkRemasteredHeroMotion;
+    try {
+        await check(browser, 'Chromium');
+    } finally {
+        await browser.close();
+    }
+    for (const [name, engine] of [
+        ['Firefox', firefox],
+        ['WebKit', webkit],
+    ] as const) {
+        const session = await engine.launch({ headless: true });
+        try {
+            await check(session, name);
+        } finally {
+            await session.close();
+        }
+    }
+    process.exit(0);
+}
+if (process.argv.includes('--remastered-space-only')) {
+    try {
+        await checkRemasteredSpace(browser, 'Chromium');
+    } finally {
+        await browser.close();
+    }
+    for (const [name, engine] of [
+        ['Firefox', firefox],
+        ['WebKit', webkit],
+    ] as const) {
+        const session = await engine.launch({ headless: true });
+        try {
+            await checkRemasteredSpace(session, name);
+        } finally {
+            await session.close();
+        }
+    }
+    process.exit(0);
+}
+if (process.argv.includes('--remastered-occlusion-only')) {
+    try {
+        await checkRemasteredOcclusion(browser, 'Chromium');
+    } finally {
+        await browser.close();
+    }
+    for (const [name, engine] of [
+        ['Firefox', firefox],
+        ['WebKit', webkit],
+    ] as const) {
+        const session = await engine.launch({ headless: true });
+        try {
+            await checkRemasteredOcclusion(session, name);
+        } finally {
+            await session.close();
+        }
+    }
+    process.exit(0);
+}
+if (process.argv.includes('--remastered-artwork-only')) {
+    try {
+        await checkRemasteredArtwork(browser, 'Chromium');
+    } finally {
+        await browser.close();
+    }
+    for (const [name, engine] of [
+        ['Firefox', firefox],
+        ['WebKit', webkit],
+    ] as const) {
+        const session = await engine.launch({ headless: true });
+        try {
+            await checkRemasteredArtwork(session, name);
         } finally {
             await session.close();
         }
@@ -5100,9 +5223,12 @@ if (process.argv.includes('--audio-only')) {
     assert.deepEqual(errors, []);
     process.exit(0);
 }
-if (process.argv.includes('--effects-only')) {
+if (process.argv.includes('--effects-only') || process.argv.includes('--rocket-audio-only')) {
+    const check = process.argv.includes('--rocket-audio-only')
+        ? checkRemasteredRocketAudio
+        : checkEffects;
     try {
-        if (!process.argv.includes('--webkit-only')) await checkEffects(browser, 'Chromium');
+        if (!process.argv.includes('--webkit-only')) await check(browser, 'Chromium');
     } finally {
         await browser.close();
     }
@@ -5114,7 +5240,7 @@ if (process.argv.includes('--effects-only')) {
     ).filter(([name]) => !process.argv.includes('--webkit-only') || name === 'WebKit')) {
         const session = await engine.launch({ headless: true });
         try {
-            await checkEffects(session, name);
+            await check(session, name);
         } finally {
             await session.close();
         }

@@ -1,0 +1,13 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "images": [
+    {
+      "file": "black-hole-small.png",
+      "prompt": "Edit this game background. Reduce the complete black hole phenomenon (circular dark shadow, photon ring, lensed arch and accretion disk) to TWO THIRDS of its current linear size, keeping its centre at the same location, about 63 percent of frame width and 29 percent of frame height. The hole and its entire disk must look clearly smaller and farther away. Fill the revealed area seamlessly with the same nearly black navy space and very faint diffuse dust. Preserve the CURRENT balanced muted copper/amber luminosity, disk texture, tilt, shadow, overall palette and surrounding composition; do not make the ring brighter or darker. Preserve the canvas dimensions and lower black negative space. The disk should now extend approximately from 37 to 90 percent of frame width, rather than spanning the frame. Do not add stars, planets, text, ships or UI."
+    },
+    {
+      "file": "milky-way.png",
+      "prompt": "Use case: stylized-concept. Asset type: finished painted space backdrop for screen 3 of Exolon Remastered, a side-view science fiction action game, landscape 16:11 composition. The Milky Way seen from INSIDE the galaxy, a long softly luminous diagonal band of countless tiny distant stars and interstellar dust, with intricate branching dark dust lanes splitting the band. The band rises from left at 48 percent frame height towards right at 6 percent height, a slightly richer central region at 60 percent width and 26 percent height. Cool indigo-blue edges, muted silver/ivory star clouds, a few restrained dusty violet and amber regions. Dark cinematic astronomy painting with delicate natural texture and lots of black navy space; moderate background brightness, neither glaring nor nearly invisible. Fine pinprick stars concentrated in the band, no large bright stars or lens flares. The lower 38 percent of image is almost black negative space for gameplay. No giant glowing white core, no external spiral galaxy viewed from above, no planets, suns, black holes, ground, buildings, spacecraft, people, text, borders or UI. Must remain readable behind small colourful game sprites without competing with them."
+    }
+  ]
+}

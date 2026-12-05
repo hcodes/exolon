@@ -15,6 +15,7 @@ export interface TitleRecording {
 export interface AudioEvent {
     type: string;
     supply?: string;
+    weapon?: 'bullet' | 'rocket';
 }
 type SoundMode = 'c64' | 'cpc' | 'gameboy' | 'sharp-mz800' | 'retro' | 'remastered';
 
@@ -115,6 +116,7 @@ export function createAudio({
         pendingEffects = 0;
     let cheatGeneration = 0;
     let cheatSound: AudioBufferSourceNode | undefined;
+    let rocketLaunch: AudioBufferSourceNode | undefined;
 
     async function decode(bytes: ArrayBuffer, currentContext = context): Promise<AudioBuffer> {
         return new Promise<AudioBuffer>((resolve, reject) => {
@@ -190,7 +192,8 @@ export function createAudio({
             'refill-ammo',
             'refill-grenades',
         ];
-        if (graphicsMode === 'remastered') names.push('turret', 'mine', 'death', 'suit');
+        if (graphicsMode === 'remastered')
+            names.push('turret', 'mine', 'death', 'suit', 'rocket-impact');
         for (const name of names) {
             const pcm =
                 graphicsMode === 'remastered'
@@ -271,6 +274,7 @@ export function createAudio({
             nodes.delete(source);
             source.disconnect();
             if (music === source) music = undefined;
+            if (rocketLaunch === source) rocketLaunch = undefined;
         };
         nodes.add(source);
         source.start();
@@ -297,6 +301,7 @@ export function createAudio({
         stopCheatConfirmation();
         stopMusic();
         for (const source of nodes) stopSource(source);
+        rocketLaunch = undefined;
     }
 
     function stopCheatConfirmation() {
@@ -423,12 +428,27 @@ export function createAudio({
         playCheatConfirmation,
         handle(events: readonly AudioEvent[]) {
             for (const event of events) {
-                const name = event.type === 'refill' ? `refill-${event.supply}` : event.type;
+                const rocketImpact =
+                    graphicsMode === 'remastered' &&
+                    event.type === 'explosion' &&
+                    event.weapon === 'rocket';
+                const name =
+                    event.type === 'refill'
+                        ? `refill-${event.supply}`
+                        : rocketImpact
+                          ? 'rocket-impact'
+                          : event.type;
+                if (rocketImpact && rocketLaunch) {
+                    stopSource(rocketLaunch);
+                    rocketLaunch = undefined;
+                }
                 const buffer = effects.get(graphicsMode)?.get(name);
                 const bank =
                     graphicsMode === 'retro' ? ZX_BEEPER_AUDIO : RECORDED_BANKS[graphicsMode];
-                if (buffer) play(buffer);
-                else if (
+                if (buffer) {
+                    const source = play(buffer);
+                    if (graphicsMode === 'remastered' && name === 'grenade') rocketLaunch = source;
+                } else if (
                     bank &&
                     (graphicsMode === 'retro' || effectLoading.has(graphicsMode)) &&
                     context?.state === 'running' &&

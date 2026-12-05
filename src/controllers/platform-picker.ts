@@ -79,17 +79,7 @@ export function createPlatformPicker({
     }
     for (const [index, link] of links.entries()) {
         const url = new URL(window.location.href);
-        if (
-            LAUNCH_CHOICES[index].mode === 'amiga' ||
-            LAUNCH_CHOICES[index].mode === 'atari-st' ||
-            LAUNCH_CHOICES[index].mode === 'vr'
-        ) {
-            url.searchParams.delete('graphics');
-            url.searchParams.set('game', LAUNCH_CHOICES[index].mode);
-        } else {
-            url.searchParams.delete('game');
-            url.searchParams.set('graphics', LAUNCH_CHOICES[index].query);
-        }
+        url.searchParams.set('platform', LAUNCH_CHOICES[index].query);
         urls[index] = url.pathname + url.search + url.hash;
         link.href = urls[index];
         function handleLinkFocus() {

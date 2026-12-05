@@ -130,7 +130,7 @@ async function checkPreview(browser: Browser, name: string): Promise<boolean> {
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('request', (request) => requests.push(request.url()));
     try {
-        await page.goto(origin + '?game=vr&graphics=c64&level=1&test=keep');
+        await page.goto(origin + '?level=1&test=keep');
         await page.locator('[data-platform="retro"][aria-disabled="false"]').waitFor();
         const webgl = await page.evaluate(() =>
             Boolean(document.createElement('canvas').getContext('webgl2')),
@@ -161,7 +161,7 @@ async function checkPreview(browser: Browser, name: string): Promise<boolean> {
         await choose(page);
         await ready(page);
         await mode(page, 'title');
-        assert.equal(new URL(page.url()).searchParams.get('game'), 'vr');
+        assert.equal(new URL(page.url()).searchParams.get('platform'), 'vr');
         assert.equal(new URL(page.url()).searchParams.get('graphics'), null);
         assert.equal(new URL(page.url()).searchParams.get('test'), 'keep');
         const entryRequest = requests.find((address) => vrEngine.test(address));
@@ -287,7 +287,7 @@ async function checkMissingWebGl(browser: Browser) {
         });
     });
     try {
-        await page.goto(origin + '?game=vr');
+        await page.goto(origin + '?platform=vr');
         await page.locator('[data-platform="retro"][aria-disabled="false"]').waitFor();
         await page.waitForFunction(() =>
             /WebGL 2/i.test(
@@ -398,7 +398,7 @@ async function checkCancelledImport(browser: Browser, reject: boolean, leave: bo
         assert.equal(await page.locator('#game[data-game="vr"]').count(), 0);
         if (leave) assert.equal(await page.locator('#game').count(), 0);
         else {
-            assert.equal(new URL(page.url()).searchParams.get('game'), null);
+            assert.equal(new URL(page.url()).searchParams.get('platform'), 'retro');
             assert.equal(await page.locator('#game').getAttribute('data-graphics'), 'retro');
         }
         await page.waitForFunction(() => window.__vrAudio.contexts[0].state === 'closed');

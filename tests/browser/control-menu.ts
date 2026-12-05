@@ -89,7 +89,7 @@ export async function checkControlMenu(browser: Browser, name: string) {
             await frame();
         };
         try {
-            await page.goto(`http://127.0.0.1:8091/?graphics=retro${legacy ? '&legacy=1' : ''}`);
+            await page.goto(`http://127.0.0.1:8091/${legacy ? '?legacy=1' : ''}`);
             await page.locator('[data-platform="retro"][aria-disabled="false"]').focus();
             await page.keyboard.press('Enter');
             await page.locator('#new-game:not([disabled])').waitFor({ state: 'attached' });

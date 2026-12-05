@@ -1,0 +1,190 @@
+{
+  "created": "2026-11-28",
+  "description": "Original source sprites, selected colored masters and current runtime downsampled rendering",
+  "records": [
+    {
+      "name": "crescent",
+      "label": "Crescent shield",
+      "source": "small1",
+      "color": 69,
+      "master": "crescent-color-master.png",
+      "comparison": "crescent.png",
+      "game": "crescent-game.png"
+    },
+    {
+      "name": "orb",
+      "label": "Energy sphere",
+      "source": "small16",
+      "color": 67,
+      "master": "orb-color-master.png",
+      "comparison": "orb.png",
+      "game": "orb-game.png"
+    },
+    {
+      "name": "collar",
+      "label": "Round whiskered drone",
+      "source": "small20",
+      "color": 69,
+      "master": "collar-color-master.png",
+      "comparison": "collar.png",
+      "game": "collar-game.png"
+    },
+    {
+      "name": "dart",
+      "label": "Split-tail dart",
+      "source": "small24",
+      "color": 68,
+      "master": "dart-color-master.png",
+      "comparison": "dart.png",
+      "game": "dart-game.png"
+    },
+    {
+      "name": "box-core",
+      "label": "Square-core craft",
+      "source": "small37",
+      "color": 70,
+      "master": "box-core-color-master.png",
+      "comparison": "box-core.png",
+      "game": "box-core-game.png"
+    },
+    {
+      "name": "open-frame",
+      "label": "Open-frame craft",
+      "source": "small41",
+      "color": 66,
+      "master": "open-frame-color-master.png",
+      "comparison": "open-frame.png",
+      "game": "open-frame-game.png"
+    },
+    {
+      "name": "pursuer",
+      "label": "Twin-ring pursuer",
+      "source": "small36",
+      "color": 71,
+      "master": "pursuer-color-master.png",
+      "comparison": "pursuer.png",
+      "game": "pursuer-game.png"
+    },
+    {
+      "name": "bolt",
+      "label": "Launcher bolt",
+      "source": "shifted8",
+      "color": 71,
+      "master": "bolt-color-master.png",
+      "comparison": "bolt.png",
+      "game": "bolt-game.png"
+    },
+    {
+      "name": "homing-closed",
+      "label": "Homing / folded fins",
+      "source": "small10",
+      "color": 71,
+      "master": "homing-closed-color-master.png",
+      "comparison": "homing-closed.png",
+      "game": "homing-closed-game.png"
+    },
+    {
+      "name": "homing-open",
+      "label": "Homing / deployed fins",
+      "source": "small11",
+      "color": 71,
+      "master": "homing-open-color-master.png",
+      "comparison": "homing-open.png",
+      "game": "homing-open-game.png"
+    }
+  ],
+  "captures": [
+    {
+      "file": "crescent.png",
+      "sha256": "293d508e3d7e17aec37a193ed8a6a3a60ece5859ecb788445728cff8959e765e"
+    },
+    {
+      "file": "crescent-game.png",
+      "sha256": "4655ad0481454c429e233f21624c348a3682f027fa9d7f8ba3a71d8284a40bf4"
+    },
+    {
+      "file": "orb.png",
+      "sha256": "2df41f763097a36a48026496c281e68a2c20644e0995e6f1cfc939e2bc69b501"
+    },
+    {
+      "file": "orb-game.png",
+      "sha256": "aa97bbe1eccad37b18379ace38eee0434b175f9a1e8945af87ea2b43a6f1c4b7"
+    },
+    {
+      "file": "collar.png",
+      "sha256": "c0b720b7c19de036a5a9261c87a7ac4ce7932dbf30a7cb4c8506ca6d7e26fa6f"
+    },
+    {
+      "file": "collar-game.png",
+      "sha256": "21dbf763e3c831e6aa984eafb745fdf00f1ed278de21fb990bd18624c25f4b23"
+    },
+    {
+      "file": "dart.png",
+      "sha256": "71f68f2cbb6501fe917a3c04530c18ff92e0c2788ec7bd9c2aa395ba0bed525c"
+    },
+    {
+      "file": "dart-game.png",
+      "sha256": "90753339387474318daca1c005ee660b014cd4107a26ffa65551054dd32d7ff8"
+    },
+    {
+      "file": "box-core.png",
+      "sha256": "ee642fb4c48d61426a47b866e1ce16540f2b8489f15bfe0aa0693c80cb47a1cf"
+    },
+    {
+      "file": "box-core-game.png",
+      "sha256": "ca84b700a07a175f8ca2dc0b06f8149ae02c7cd0836b5cc031f71cb9d59664fd"
+    },
+    {
+      "file": "open-frame.png",
+      "sha256": "c122ce4fe3a9b20df69e12b933cdc6d83e69a5fda4d1788bfc54075185a7de5e"
+    },
+    {
+      "file": "open-frame-game.png",
+      "sha256": "c45b8bc3a4d2df1bcd5b891fb18f2c8f0ff289afac0d7b024e371a56856b71d5"
+    },
+    {
+      "file": "pursuer.png",
+      "sha256": "6dc685d32a06d9c6d942d3bec2fbb55dac409983a5a84b31ea89e97c232a1f10"
+    },
+    {
+      "file": "pursuer-game.png",
+      "sha256": "82f42a2f31209daf83aededa0b4b19a8528393c12dc013328bbdcb81c832b7ec"
+    },
+    {
+      "file": "bolt.png",
+      "sha256": "33d2c31921cf41d55720146f2a0bf0c1d3c135d769b5e22fe24b0fb2ee7d0475"
+    },
+    {
+      "file": "bolt-game.png",
+      "sha256": "9edb60bd18fe7cd63a239b15037f774cc1ebe3abda5054306bdad758dbf05d67"
+    },
+    {
+      "file": "homing-closed.png",
+      "sha256": "b126e2e4e5f1a941575d578f7b3b4f2b8401abe48a843524340f35e8cd5d4617"
+    },
+    {
+      "file": "homing-closed-game.png",
+      "sha256": "0b1c61724174876cec276e8c0cfa6a61cd0a1b93b863b57463fc2472176b8b9b"
+    },
+    {
+      "file": "homing-open.png",
+      "sha256": "c7b6468dda44081e4d9ca6ec78c2ffb14a9e2697f21e4485aa9b717cbadc8379"
+    },
+    {
+      "file": "homing-open-game.png",
+      "sha256": "182b8e1cdd37d6ac048def7eacf36341541e7749181cf9ba003ffdf675b668fb"
+    },
+    {
+      "file": "overview-flying.png",
+      "sha256": "2f763d0115a12bd7dce368a816e6c7de7e92f2c91654ebbd1715038122491a4a"
+    },
+    {
+      "file": "overview-hazards.png",
+      "sha256": "571492f988f79815bc50b5948cd738fcb77999a5cc83512b3ba73b1a11971174"
+    },
+    {
+      "file": "overview-phases.png",
+      "sha256": "decc86fc9658dd2eb4f47ab247d71471c1709cfdf7c2fdb0b4523846c6b63005"
+    }
+  ]
+}

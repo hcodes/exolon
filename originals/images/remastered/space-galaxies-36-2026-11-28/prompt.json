@@ -1,0 +1,12 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "useCase": "stylized-concept",
+  "screen": 36,
+  "frame": {
+    "x": 78,
+    "y": 30,
+    "w": 172,
+    "h": 78
+  },
+  "prompt": "Use case: stylized-concept. Asset type: transparent painted background cutout for Exolon Remastered Canvas game. Primary request: a deep field containing MANY DISTINCT GALAXIES, about 35 galaxies scattered irregularly across one wide 2.2:1 composition. Three medium-large readable spiral galaxies at different inclinations, ten medium spirals and edge-on thin disks, many smaller distant golden elliptical galaxies. Largest galaxy no more than 16 percent of composition width. Distinct varying scales create depth; irregular asymmetrical arrangement with plentiful transparent gaps and clear separation. Cool blue, lavender and warm ivory/gold galaxy light, softly painted realistic cosmic texture and crisp luminous cores readable when reduced to 172 by 78 game pixels. Entire field fits inside frame with small transparent margins; galaxies in both upper and lower portions, none cut off. Truly transparent background, soft transparent alpha edges. No opaque black or colored background, no nebula blanket, no grid, no labels, no text, no planet, no foreground architecture, no excessive star speckles. Main subjects are galaxies, including readable spiral arms, angled edge-on discs and soft elliptical glows. Moderately luminous galaxies without blown-out white masses."
+}

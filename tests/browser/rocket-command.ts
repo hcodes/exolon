@@ -94,7 +94,7 @@ export async function checkRocketCommand(
             try {
                 const url = `http://127.0.0.1:8091/?${legacy ? 'legacy=1&' : ''}`;
                 if (native) {
-                    await page.goto(`${url}game=${platform}`);
+                    await page.goto(url);
                     await page.locator(`[data-platform="${platform}"]`).focus();
                     await page.keyboard.press('Enter');
                 } else await openGame(page, url);

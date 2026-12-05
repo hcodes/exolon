@@ -3,6 +3,7 @@ import type { PcmBuffer, PcmSource } from '../helpers/browser-mocks.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createAudio } from '../../src/view/audio.ts';
+import { createState, step } from '../../src/model/state.ts';
 
 // Only the Web Audio transport is replaced; both PCM synthesis paths stay real.
 function nativeTransport(started: PcmSource[], stopped: PcmSource[]) {
@@ -39,6 +40,47 @@ function nativeTransport(started: PcmSource[], stopped: PcmSource[]) {
         }
     };
 }
+
+test('only Remastered gives the player rocket its own flight-end sound and cuts the launch short', async () => {
+    const previousWindow = audioGlobals.window;
+    const started: PcmSource[] = [],
+        stopped: PcmSource[] = [];
+    audioGlobals.window = { AudioContext: nativeTransport(started, stopped) };
+    const audio = createAudio({ graphicsMode: 'remastered' });
+    try {
+        await audio.unlock();
+        audio.handle([{ type: 'explosion' }]);
+        const ordinaryExplosion = started.at(-1)!.buffer;
+        audio.handle([{ type: 'grenade' }]);
+        const launch = started.at(-1)!;
+        const state = createState({ id: 0, tiles: Array(768).fill(null), objects: [] });
+        state.grenade = { x: 124, y: 80, dx: 1, phase: 1 };
+        const ended = step(state, {});
+        assert.equal(ended.state.grenade, null);
+        audio.handle(ended.events);
+        assert.equal(started.length, 3, 'Exactly one sound at the flight end, including map edges');
+        assert.ok(stopped.includes(launch), 'A nearby impact cannot leave the engine roaring');
+        const arrival = started.at(-1)!.buffer;
+        assert.notDeepEqual(arrival.getChannelData(0), ordinaryExplosion.getChannelData(0));
+        assert.notDeepEqual(arrival.getChannelData(0), launch.buffer.getChannelData(0));
+        audio.handle([{ type: 'explosion' }]);
+        assert.equal(started.at(-1)!.buffer, ordinaryExplosion, 'Other explosions stay unchanged');
+
+        audio.setGraphicsMode('retro');
+        audio.handle([{ type: 'explosion' }]);
+        const originalExplosion = started.at(-1)!.buffer;
+        audio.handle(ended.events);
+        assert.equal(
+            started.at(-1)!.buffer,
+            originalExplosion,
+            'Retro keeps its original explosion',
+        );
+    } finally {
+        audio.destroy();
+        if (previousWindow === undefined) delete audioGlobals.window;
+        else audioGlobals.window = previousWindow;
+    }
+});
 
 test('graphics selects original or ambient music and stops the previous sound bank', async () => {
     const previousWindow = audioGlobals.window,
@@ -110,6 +152,7 @@ test('every Remastered event has audible stereo PCM, headroom and a quiet releas
         'suit',
         'refill-ammo',
         'refill-grenades',
+        'rocket-impact',
     ] as const;
     try {
         await audio.unlock();
@@ -117,7 +160,9 @@ test('every Remastered event has audible stereo PCM, headroom and a quiet releas
             events.map((type) =>
                 type.startsWith('refill-')
                     ? { type: 'refill', supply: type.slice(7) as 'ammo' | 'grenades' }
-                    : { type },
+                    : type === 'rocket-impact'
+                      ? { type: 'explosion', weapon: 'rocket' }
+                      : { type },
             ),
         );
         assert.equal(started.length, events.length);

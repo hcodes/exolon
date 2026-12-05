@@ -1,0 +1,252 @@
+{
+  "created": "2026-11-28",
+  "tool": "built-in image_gen",
+  "prompts": "generation-prompts.json",
+  "records": [
+    {
+      "name": "beamFoot",
+      "label": "Beam receiver",
+      "index": 0,
+      "file": "beamFoot-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-602cd914-41ab-4de6-8228-86ae61156d80.png"
+    },
+    {
+      "name": "beamEmitter",
+      "label": "Beam emitter",
+      "index": 1,
+      "file": "beamEmitter-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-ef91f792-db98-45ae-b145-9e4771ba32d4.png"
+    },
+    {
+      "name": "ship",
+      "label": "Spacecraft",
+      "index": 2,
+      "file": "ship-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-089025a2-1112-4da1-bf45-d7a06431b92e.png"
+    },
+    {
+      "name": "planet",
+      "label": "Cratered world",
+      "index": 3,
+      "file": "planet-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-74e21289-ba6b-4eb0-925c-b215b2bca3c5.png"
+    },
+    {
+      "name": "crystalBed",
+      "label": "Crystal terrain",
+      "index": 4,
+      "file": "crystalBed-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-f509816d-089a-4b13-9b43-8d099363cca9.png"
+    },
+    {
+      "name": "gantry",
+      "label": "Entry gantry",
+      "index": 5,
+      "file": "gantry-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-f92c8b07-0612-4b4e-a535-f220bae685e9.png"
+    },
+    {
+      "name": "yellowRock",
+      "label": "Golden rock outcrop",
+      "index": 6,
+      "file": "yellowRock-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-af000747-49e6-4b9e-9f05-152548ec2634.png"
+    },
+    {
+      "name": "radar",
+      "label": "Radar dish",
+      "index": 7,
+      "file": "radar-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-adee134b-f3c4-4d13-9f5d-6c3fb2f40d26.png"
+    },
+    {
+      "name": "standingRocket",
+      "label": "Launch rocket",
+      "index": 8,
+      "file": "standingRocket-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-5724fa46-93f5-4306-b538-95b6191d1ab8.png"
+    },
+    {
+      "name": "portal",
+      "label": "Teleport frame",
+      "index": 9,
+      "file": "portal-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-01776f46-4197-49a0-b234-5166913b9dfc.png"
+    },
+    {
+      "name": "supply",
+      "label": "Supply canister",
+      "index": 10,
+      "file": "supply-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-e332be5f-903d-4e46-ab6d-ee2a5a61d551.png"
+    },
+    {
+      "name": "spherePod",
+      "label": "Sphere generator",
+      "index": 11,
+      "file": "spherePod-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-370cc488-6eb2-4263-99b7-59d915caded0.png"
+    },
+    {
+      "name": "grillePlatform",
+      "label": "Grille platform",
+      "index": 12,
+      "file": "grillePlatform-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-114fdc3c-c7ce-4039-a20f-5f45f468499c.png"
+    },
+    {
+      "name": "rockColumn",
+      "label": "Crystal column",
+      "index": 13,
+      "file": "rockColumn-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-5aed4b3a-f9ec-457f-94ee-b3a425c18e9c.png"
+    },
+    {
+      "name": "gantryColumn",
+      "label": "Lattice column",
+      "index": 14,
+      "file": "gantryColumn-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-a2e82924-6cb4-4c39-a241-2c2536806632.png"
+    },
+    {
+      "name": "doubleLauncher",
+      "label": "Twin launcher",
+      "index": 15,
+      "file": "doubleLauncher-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-42e5d1c6-a303-498d-91af-4e936a6894be.png"
+    },
+    {
+      "name": "thrusterPod",
+      "label": "Suspended thruster",
+      "index": 16,
+      "file": "thrusterPod-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-bde60661-560d-4f4e-9931-2b1e4b5cfdff.png"
+    },
+    {
+      "name": "suitChamber",
+      "label": "Suit chamber",
+      "index": 17,
+      "file": "suitChamber-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-94f163ef-3a3d-4dc3-b41c-0cd06bf475fa.png"
+    },
+    {
+      "name": "beaconHead",
+      "label": "Beacon head",
+      "index": 18,
+      "file": "beaconHead-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-7b46b268-4caa-4e46-afc3-fbd6e974294b.png"
+    },
+    {
+      "name": "beaconBase",
+      "label": "Beacon pedestal",
+      "index": 19,
+      "file": "beaconBase-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-92bbadcd-8fb9-4c9d-aa72-92fad67c3282.png"
+    },
+    {
+      "name": "yellowEdging",
+      "label": "Gold edging",
+      "index": 20,
+      "file": "yellowEdging-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-12b01f7c-38d9-4efa-8318-e46eb839f589.png"
+    },
+    {
+      "name": "yellowColumn",
+      "label": "Gold support column",
+      "index": 21,
+      "file": "yellowColumn-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-5010d98d-e2e7-45b9-ac4e-cb8bc2e38985.png"
+    },
+    {
+      "name": "oreHopper",
+      "label": "Ore hopper",
+      "index": 22,
+      "file": "oreHopper-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-6c4fa12b-7578-495c-aed1-9a903bf06c8e.png"
+    },
+    {
+      "name": "crystalHill",
+      "label": "Crystal mound",
+      "index": 23,
+      "file": "crystalHill-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-ce6f8c8f-39f1-4418-9ee3-1c0a3dd89cf3.png"
+    },
+    {
+      "name": "stageGate",
+      "label": "Stage gate",
+      "index": 24,
+      "file": "stageGate-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-3c507f55-1899-4e53-8f52-738a314b443c.png"
+    },
+    {
+      "name": "indicatorBracket",
+      "label": "Indicator bracket",
+      "index": 25,
+      "file": "indicatorBracket-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-b8f4a94b-0e37-42d1-8c34-e86c3f3c47ea.png"
+    },
+    {
+      "name": "upperTurret",
+      "label": "Upper gun housing",
+      "index": 26,
+      "file": "upperTurret-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-447e4671-5d39-4dcf-963e-de6dea2c8cc6.png"
+    },
+    {
+      "name": "lowerLauncher",
+      "label": "Lower launcher housing",
+      "index": 27,
+      "file": "lowerLauncher-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-ec10703e-54b9-4d3e-812b-2d12e0ae9e3f.png"
+    },
+    {
+      "name": "mushroom",
+      "label": "Alien mushroom",
+      "index": 28,
+      "file": "mushroom-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-d9c14825-c67c-492c-aed5-06aa649ab056.png"
+    },
+    {
+      "name": "barrel",
+      "label": "Ribbed barrel module",
+      "index": 29,
+      "file": "barrel-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-e786436e-4207-4ccc-b575-c958ee28dafb.png"
+    },
+    {
+      "name": "diagonalRail",
+      "label": "Diagonal brace",
+      "index": 30,
+      "file": "diagonalRail-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-baa0581b-2c9b-464a-9b61-9076848af1e1.png"
+    },
+    {
+      "name": "voltageTerminals",
+      "label": "Voltage terminal pair",
+      "index": 31,
+      "file": "voltageTerminals-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-89d13cd9-a335-49ae-88f4-d287a0e8704c.png"
+    },
+    {
+      "name": "circuitPlatform",
+      "label": "Circuit platform",
+      "index": 32,
+      "file": "circuitPlatform-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-df738d15-c9ba-4d6e-aaa5-40472f200322.png"
+    },
+    {
+      "name": "openColumn",
+      "label": "Open cyan frame",
+      "index": 33,
+      "file": "openColumn-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-636399ad-bce3-47e3-8feb-402d065d16e9.png"
+    },
+    {
+      "name": "turret",
+      "label": "Main turret body",
+      "index": 34,
+      "file": "turret-master.png",
+      "toolOutput": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-8413542c-cc2e-427b-a36b-79e730012550.png"
+    }
+  ]
+}

@@ -207,6 +207,7 @@ export async function checkSplitControl(
             };
         });
     const drag = async (fraction: number) => {
+        await prepareControl(divider);
         await divider.scrollIntoViewIfNeeded();
         const box = (await divider.boundingBox())!,
             image = await bounds();
@@ -237,7 +238,9 @@ export async function checkSplitControl(
         assert.equal(await divider.isVisible(), true);
         assert.equal(await position(), 50);
         assert.equal(await page.locator('#game').getAttribute('data-graphics'), 'split');
-        await activate('#game');
+        await prepareControl(page.locator('#game'));
+        await page.locator('#game').focus();
+        await page.keyboard.press('x');
         await expectMusic(page, `${name} Split title`, 'ambient');
         await page.screenshot({
             path: `/tmp/exolon-split-title-${name.toLowerCase()}.png`,

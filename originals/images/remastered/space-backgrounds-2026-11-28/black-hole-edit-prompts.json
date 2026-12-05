@@ -1,0 +1,13 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "edits": [
+    {
+      "file": "black-hole-dark.png",
+      "prompt": "Edit the most recent black hole background image. Keep exactly the same black hole shape, position, composition, circular shadow, gravitationally lensed disk and all framing. The user says it is much too bright. Reduce the luminosity of ALL accretion disk and photon-ring light by about 75 percent (two stops), and reduce surrounding dust luminosity by about 85 percent. Remove every white, pale cream and bright yellow highlight; replace these with restrained dim copper and dark amber. The whole image must feel very dark, like a distant phenomenon in a game background, with a thin softly glowing muted amber disk and huge nearly-black regions. Maintain fine disk detail and a legible black silhouette, but nothing in the image should compete in brightness with a game sprite. Lower half remains almost black. No new elements, stars, text, borders or other changes. This is a deliberate substantial darkening, not merely a warmer colour grade."
+    },
+    {
+      "file": "black-hole-balanced.png",
+      "prompt": "Create a balanced-brightness edit of the two provided versions of exactly the same black hole scene. The first brighter version was TOO BRIGHT, and the latest darker version was TOO DARK. Preserve their identical composition and geometry. Target a clear midpoint: the disk filaments should be about twice as luminous as in the latest dark version and approximately 45–50 percent as luminous as in the initial bright version. The warm copper-amber disk and upper gravitational-lensing arch must be clearly visible at a small game-screen size, with a fine gold photon ring and readable swirling detail. Keep the central shadow completely black. No white or cream highlights, no dazzling broad glow. Surrounding dust should be faint but visible. The lower 40 percent remains almost black for gameplay. Keep original position, scale, camera, colours and all geometry. No new elements, stars, text or UI. This is a game backdrop: moderately visible celestial object with restrained highlights, neither bright poster nor nearly invisible."
+    }
+  ]
+}

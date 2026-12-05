@@ -91,6 +91,19 @@ export async function checkMotionTiming(browser: Browser, name: string) {
             await page.keyboard.press('Enter');
             await frame();
             await expectGrenades('10', 'restart restores ammunition');
+            const arrival = await page.locator('#game').evaluate((canvas) => {
+                const mode = canvas.dataset.graphics;
+                return (
+                    mode === 'remastered' ||
+                    (mode === 'split' &&
+                        ['split-left', 'split-right'].some(
+                            (id) =>
+                                (document.getElementById(id) as HTMLSelectElement).value ===
+                                'remastered',
+                        ))
+                );
+            });
+            if (arrival) for (let frameIndex = 0; frameIndex < 30; frameIndex++) await frame(100);
             await page.locator('#game').focus();
         };
         const holdFourteen = async (interval: number) => {
@@ -107,10 +120,7 @@ export async function checkMotionTiming(browser: Browser, name: string) {
             await page.keyboard.up('Space');
         };
         try {
-            await page.goto(`http://127.0.0.1:8091/?graphics=cpc${legacy ? '&legacy=1' : ''}`);
-            await page.locator('[data-platform="cpc"][aria-disabled="false"]').waitFor();
-            await page.locator('[data-platform="cpc"]').focus();
-            await page.keyboard.press('Enter');
+            await page.goto(`http://127.0.0.1:8091/?platform=cpc${legacy ? '&legacy=1' : ''}`);
             await page.locator('#new-game:not([disabled])').waitFor({ state: 'attached' });
             await page.locator('#game').focus();
             await page.keyboard.press('Enter');

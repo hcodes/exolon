@@ -27,6 +27,10 @@ import { SCREEN_COUNT, getSimulationInterval } from '../constants/game.ts';
 import { readLaunchOptions } from '../utils/settings.ts';
 import { createControlMenuController } from './control-menu.ts';
 import { loadGameResources } from '../services/resources.ts';
+import {
+    loadRemasteredArtwork,
+    loadRemasteredSpaceArtwork,
+} from '../services/remastered-artwork.ts';
 import { preferences } from '../services/preferences.ts';
 import { createScoreController } from './scores.ts';
 import { createMusicController } from './music.ts';
@@ -222,6 +226,7 @@ export function createApplication({
     }
     const graphicsControl = createGraphicsController({
         loadModes: (modes) => ensureGraphics?.(modes),
+        onLoadError: notifications.show,
         onChooseClassic,
         onChooseNative: chooseNativeGame,
         select: graphicsSelect,
@@ -522,6 +527,12 @@ export function createApplication({
             ensureGraphics = createOptionalGraphicsInstaller({
                 renderer,
                 loaders: optional,
+                artwork: {
+                    load: () => loadRemasteredArtwork(window.document),
+                    enhance: (data, onUpdate) =>
+                        loadRemasteredSpaceArtwork(window.document, data, onUpdate),
+                    install: renderer.setRemasteredArtwork,
+                },
                 isDisposed: () => disposed,
                 onUnavailable(key) {
                     graphicsControl.setUnavailable(key);

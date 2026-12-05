@@ -85,6 +85,8 @@ export async function checkLegacy(browser: Browser, name: string) {
                 !(document.getElementById('pause') as HTMLButtonElement).hidden &&
                 (document.getElementById('title-screen') as HTMLElement).hidden,
         );
+        // Let the first-screen arrival finish before exercising touch gameplay.
+        await page.waitForTimeout(3000);
         const ammo = await page.locator('#ammo').textContent();
         await checkTouchGestures(page);
         await fire.tap();

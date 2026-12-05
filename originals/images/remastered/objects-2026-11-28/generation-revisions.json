@@ -1,0 +1,89 @@
+{
+  "tool": "image_gen.imagegen",
+  "transparentBackground": true,
+  "records": [
+    {
+      "name": "beamEmitter",
+      "prompt": "Use case: precise-object-edit. Edit REFERENCE1 (the selected high-resolution Exolon object). REFERENCE2 is the authentic tiny source, only for identity and parts; source checkerboard is DITHERED SHADING, NOT geometry! Keep the object's identity, original colors, front orthographic view, game proportions and transparent background. Keep all other correctly drawn parts and true structural openings. Replace the specified mistakes with smooth modern painted continuous material; no literal per-pixel cubes, checkerboard extrusion or voxelstairs. One complete object, no text, background, projectiles or effects. Precise change: Remove all large checkerboard holes and block/pixel-stair teeth on the RIGHT half of the upper GREEN housing and YELLOW box side. They were only original dither shade, not geometry. Make continuous solid green and gold casing planes with dark rightside shading and a few fine realistic vents. Keep central square socket, broad green roof and BOTH cyan downward outlets, same placements.",
+      "generatedPath": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-29d222cd-18d0-4ef4-85f4-1b3222e96acc.png",
+      "sha256": "6e8d68701d161a8581270cbef9d906429aa5078afac3891589abb1c14f1b0ac5",
+      "archivedFile": "beamEmitter-master.png",
+      "selected": true
+    },
+    {
+      "name": "thrusterPod",
+      "prompt": "Use case: precise-object-edit. Edit REFERENCE1 (the selected high-resolution Exolon object). REFERENCE2 is the authentic tiny source, only for identity and parts; source checkerboard is DITHERED SHADING, NOT geometry! Keep the object's identity, original colors, front orthographic view, game proportions and transparent background. Keep all other correctly drawn parts and true structural openings. Replace the specified mistakes with smooth modern painted continuous material; no literal per-pixel cubes, checkerboard extrusion or voxelstairs. One complete object, no text, background, projectiles or effects. Precise change: Replace the huge cubical staircase on the RIGHT of the gold pod by a single continuous rounded/planar side of its solid golden chamber. Overall24:24pod: broad low gold TOPcase, lower case smoothly TAPERS DOWN toward centre, short red bell/nozzle atBOTTOM. No cubical teeth, separatedsteps, checkerholes. Keep red nozzle ashardware, no fire.",
+      "generatedPath": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-f60db621-30ae-4f7d-b24a-17ffc97da32a.png",
+      "sha256": "5384a4ef422733f64701e41c61fa831ca9a138e9e6d81962805b45bd7d9444b0",
+      "archivedFile": "thrusterPod-master.png",
+      "selected": true
+    },
+    {
+      "name": "gantryColumn",
+      "prompt": "Use case: precise-object-edit. Edit REFERENCE1 (the selected high-resolution Exolon object). REFERENCE2 is the authentic tiny source, only for identity and parts; source checkerboard is DITHERED SHADING, NOT geometry! Keep the object's identity, original colors, front orthographic view, game proportions and transparent background. Keep all other correctly drawn parts and true structural openings. Replace the specified mistakes with smooth modern painted continuous material; no literal per-pixel cubes, checkerboard extrusion or voxelstairs. One complete object, no text, background, projectiles or effects. Precise change: Keep the real central GREEN lattice structure, yellow topcap and green bottomfoot. Remove checkerboard/pixel cubes at the topcap's RIGHT end and lowerfoot's RIGHT end: those are dither shading, NOT railholes or geometry. Draw both as solid continuous cap/foot with darker shadedside, smooth outeredges, ordinary mechanical joints. Keep tallslender proportions.",
+      "generatedPath": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-fb225030-071e-488f-903e-2554234be22c.png",
+      "sha256": "22ff0778590909a320e939d2667740b6cab9f1523a5b9bbba194cd212e06095e",
+      "archivedFile": "gantryColumn-master.png",
+      "selected": true
+    },
+    {
+      "name": "indicatorBracket",
+      "prompt": "Use case: precise-object-edit. Edit REFERENCE1 (the selected high-resolution Exolon object). REFERENCE2 is the authentic tiny source, only for identity and parts; source checkerboard is DITHERED SHADING, NOT geometry! Keep the object's identity, original colors, front orthographic view, game proportions and transparent background. Keep all other correctly drawn parts and true structural openings. Replace the specified mistakes with smooth modern painted continuous material; no literal per-pixel cubes, checkerboard extrusion or voxelstairs. One complete object, no text, background, projectiles or effects. Precise change: Keep the magenta SQUARE lamp and simple GREEN L bracket/base. Remove all pixel cubes/checker teeth on rightedges of the base and upright. Replace them by continuous green sideplanes with darkdepthshade, smooth clear outline and restrained fine technicaldetail. No voxelstaircases or blocks stickingoff the side. Preserve short stem and broadlowfoot.",
+      "generatedPath": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-b29de2a6-ff23-4bce-a8a1-a9d2daae5a4f.png",
+      "sha256": "5371034f6fc1c4dc5ff0930cb0d9005150b596758fbbcab39241d53c8718d34f",
+      "archivedFile": "indicatorBracket-master.png",
+      "selected": true
+    },
+    {
+      "name": "openColumn",
+      "prompt": "Use case: precise-object-edit. Edit REFERENCE1 (the selected high-resolution Exolon object). REFERENCE2 is the authentic tiny source, only for identity and parts; source checkerboard is DITHERED SHADING, NOT geometry! Keep the object's identity, original colors, front orthographic view, game proportions and transparent background. Keep all other correctly drawn parts and true structural openings. Replace the specified mistakes with smooth modern painted continuous material; no literal per-pixel cubes, checkerboard extrusion or voxelstairs. One complete object, no text, background, projectiles or effects. Precise change: Keep both continuous CYAN verticalposts, fulltop/bottombeams, central small WHITEplate withfourfasteners and TRUEtransparent voids above/below it. Remove the repeatedpixel TEETH stickingoff RIGHTedge: draw a smooth straight cyan outerpostedge, with a few reasonable fine collarseams matching the LEFT post. No rightedge rungstack or brokenladder.",
+      "generatedPath": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-5630486e-e403-4657-8728-8e4d8ce89c03.png",
+      "sha256": "a2251f1b3d384a38eb68ea68aa1e513bd38d8991c813e6534630031270e660d8",
+      "archivedFile": "openColumn-study-2.png",
+      "selected": false
+    },
+    {
+      "name": "crystalBed",
+      "prompt": "Use case: precise-object-edit. Edit REFERENCE1 (the selected high-resolution Exolon object). REFERENCE2 is the authentic tiny source, only for identity and parts; source checkerboard is DITHERED SHADING, NOT geometry! Keep the object's identity, original colors, front orthographic view, game proportions and transparent background. Keep all other correctly drawn parts and true structural openings. Replace the specified mistakes with smooth modern painted continuous material; no literal per-pixel cubes, checkerboard extrusion or voxelstairs. One complete object, no text, background, projectiles or effects. Precise change: Replace the voxel-like rectangular rockcubes with NATURAL irregular fractured crystallineboulders: broader asymmetric sharpfacets, chippedcracks and darkgeologicalfissures, no regular squarecubegird or per-pixel stairs. Keep RED/MAGENTA patches, overall horizontal32:24rockbed, three interlocking lowlayers and seamlessleft/rightedges. No frame/metal. Modern painted mineral, not Minecraft/extruded8bit.",
+      "generatedPath": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-fb9988ca-3f31-48d0-bd38-cca70dc9873e.png",
+      "sha256": "819472eb5af270ffeec7b53c8e00d33ebc1008366128a8d3b25e503b076e72ec",
+      "archivedFile": "crystalBed-study-2.png",
+      "selected": false
+    },
+    {
+      "name": "lowerLauncher",
+      "prompt": "Use case: precise-object-edit. Edit REFERENCE1 (the selected high-resolution Exolon object). REFERENCE2 is the authentic tiny source, only for identity and parts; source checkerboard is DITHERED SHADING, NOT geometry! Keep the object's identity, original colors, front orthographic view, game proportions and transparent background. Keep all other correctly drawn parts and true structural openings. Replace the specified mistakes with smooth modern painted continuous material; no literal per-pixel cubes, checkerboard extrusion or voxelstairs. One complete object, no text, background, projectiles or effects. Precise change: CRITICALcorrectoriginal48:16fixedlayout: KEEP/ADD a SHORT YELLOW staticMUZZLE at farLEFT, with a thin short yellow connectingrail extendingtowards the GREENreceiver atRIGHT. This stub is STATIC part of thisobject (NOT the other animatedturret barrel). Green horizontalreceiver occupiesrighttwo-thirds; low green/yellow ribbedbase below. Entire source48:16 silhouette, don't omit leftthird. No missile/fire, no tank tracks, no longmodernrifle. Match reference2 exactly for the parts.",
+      "generatedPath": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-f815cf5e-f478-43f5-a6a9-68e15eeb74c4.png",
+      "sha256": "dd2a2227da8b737cfab76b3636101de3dad88ead2db40e713deda10778ed9123",
+      "archivedFile": "lowerLauncher-master.png",
+      "selected": true
+    },
+    {
+      "name": "portal",
+      "prompt": "Use case: precise-object-edit. Edit ONLY the FOUR amber lightwindows in this existing transparent Exolon teleporter image. Currentcanvas1024×1536. The upperpair are much tooLOW (centres aroundx130/y775 andx895/y775); MOVE themUP to centres x130/y570 andx895/y570. Move the lowerpair from y1215 UP to centres x130/y1050 andx895/y1050. Keep eachwindow's size/shape/amberglass/whiteverticalcore. Rebuild the oldwindowlocations as matching continuous CYAN postsections; there mustbe exactlyFOURwindows,total, no duplicates. Keep all otherframeparts, upper/lowercrossbar geometry, cyanmaterial, sidepostwidths, originalsilhouette and centralTRANSPARENTopening unchanged. Do notshiftwholeframe orrescale, changeONLYwindowlocations and repairtheirformerpostregions. Truealpha outsideframe/opening, no text/arrows/background/extraobjects.",
+      "generatedPath": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-80a62dc9-9397-4560-9d14-a3d24a45c6f5.png",
+      "retained": "portal-initial.png",
+      "selected": true,
+      "sha256": "5aa555cfb6c4ffcbcfe070eb5b6ae8a5a0fe8d7877150e1f650bd2128107c9f0",
+      "archivedFile": "portal-master.png"
+    },
+    {
+      "name": "crystalBed",
+      "prompt": "Use case: precise-object-edit. Edit this transparent red-and-magenta Exolon alien rock-bed texture. REMOVE EVERY square punched hole, square recess, grid hole, pixel cutout, cube, and regular staircase mark from the rocks. Replace them with unbroken naturally fractured mineral surfaces: irregular faceted boulders with fine cracks, angular geological planes, uneven chips and dark organic crevices. Red and magenta rock alternating, dark purple deeper rock behind. Preserve the rectangular 4:3 continuous bed footprint, top boundary and transparent outside silhouette. Do not draw mechanical material, holes, square motifs, dice dots or checkerboard in any boulder. Rich saturated 1990s sci-fi platform game painted raster detail, high quality, true alpha, no text or background.",
+      "generatedPath": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-48a3dd00-a633-4f82-82cc-0c7860f58266.png",
+      "retained": "crystalBed-study-2.png",
+      "selected": true,
+      "sha256": "a20fca860b9922ef61249743edc2055d8dc20cb6b2a4f244b77daec38885fd49",
+      "archivedFile": "crystalBed-master.png"
+    },
+    {
+      "name": "openColumn",
+      "prompt": "Use case: precise-object-edit. Edit the attached transparent cyan Exolon open frame. Keep EXACT outer silhouette, 4 corner joints, top and bottom horizontal caps, cyan enamel colors, and the floating silver central rectangular plate with 4 fasteners. The INNER vertical cyan posts are TOO THICK and close the original transparent opening. WIDEN the central open space by thinning ONLY the two inner vertical posts along their full height. On this 971×1620 canvas: left inner opening edge currently x285 should move LEFT to x235; right inner opening edge currently x680 should move RIGHT to x735. The main central hole should span x235..735 and y290..1320, except for the unchanged central silver plate. Both native test locations near rawx280/y635 and rawx690/y1190 must be fully transparent, zero alpha. Outer side pillars x34..170 and x794..937 stay unchanged; central white plate x307..656 stays unchanged. No horizontal rungs or stubs inside opening. Actual transparent alpha inside all openings and outside frame, no black painted fill, no glow or background, no labels.",
+      "generatedPath": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-9f255e19-c92b-49f0-a420-74980a22d0b2.png",
+      "retained": "openColumn-study-2.png",
+      "archivedFile": "openColumn-master.png",
+      "selected": true,
+      "sha256": "973dd7bcef11fad2e713fb54a1c93fe681f11336c81b30233f7fb6ce5419b8ad"
+    }
+  ]
+}

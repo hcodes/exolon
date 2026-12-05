@@ -1,0 +1,62 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "transparentBackground": true,
+  "date": "2026-11-28",
+  "images": [
+    {
+      "name": "blue-ringed-planet",
+      "screen": 23,
+      "frame": {
+        "x": 146,
+        "y": 10,
+        "w": 96,
+        "h": 68
+      },
+      "prompt": "Use case: stylized-concept. Asset type: high-resolution painted planet cutout for Exolon Remastered. One centered complete planet, transparent background, no scene or stars. Square canvas, subject entirely visible with a small transparent margin, fills about85 percent of canvas. Realistic detailed painted science-fiction space illustration, reflected light from upper left, readable broad surface patterns at game size, moderate saturation and luminance, no overexposed glare. Fine antialiased outline and at most a thin atmospheric rim. No text, labels, watermark, frame, UI, terrain, spacecraft, satellites or extra objects. No broad glow; transparency outside the silhouette is essential. Subject: a deep blue planet with a narrow set of pale icy rings inclined diagonally about18 degrees. Complete ring ellipse visible on every side, with dark gaps and soft icy bands, physically passing behind and in front of the sphere. The ring system is about1.8 times the spherical body's diameter. Cool navy and muted cerulean clouds, restrained silver-blue rings, not a wide glowing halo. Preserve the full ring ellipse without clipping."
+    },
+    {
+      "name": "night-city-planet",
+      "screen": 24,
+      "frame": {
+        "x": 28,
+        "y": 8,
+        "w": 64,
+        "h": 64
+      },
+      "prompt": "Use case: stylized-concept. Asset type: high-resolution painted planet cutout for Exolon Remastered. One centered complete planet, transparent background, no scene or stars. Square canvas, subject entirely visible with a small transparent margin, fills about85 percent of canvas. Realistic detailed painted science-fiction space illustration, reflected light from upper left, readable broad surface patterns at game size, moderate saturation and luminance, no overexposed glare. Fine antialiased outline and at most a thin atmospheric rim. No text, labels, watermark, frame, UI, terrain, spacecraft, satellites or extra objects. No broad glow; transparency outside the silhouette is essential. Subject: a populated blue-black terrestrial planet seen from space, thin cyan atmosphere, dark indigo continents and broad clusters of warm gold city lights tracing coastlines across the twilight hemisphere. A partially sunlit cool blue hemisphere remains visible so the full round world is readable at60-pixel size. Broad luminous coastal patterns, no drawn text or geometric logos, no artificial orbit rings. Rich dark blue surfaces with visible texture, not a black featureless disk."
+    },
+    {
+      "name": "pearl-cloud-planet",
+      "screen": 25,
+      "frame": {
+        "x": 166,
+        "y": 12,
+        "w": 52,
+        "h": 52
+      },
+      "prompt": "Use case: stylized-concept. Asset type: high-resolution painted planet cutout for Exolon Remastered. One centered complete planet, transparent background, no scene or stars. Square canvas, subject entirely visible with a small transparent margin, fills about85 percent of canvas. Realistic detailed painted science-fiction space illustration, reflected light from upper left, readable broad surface patterns at game size, moderate saturation and luminance, no overexposed glare. Fine antialiased outline and at most a thin atmospheric rim. No text, labels, watermark, frame, UI, terrain, spacecraft, satellites or extra objects. No broad glow; transparency outside the silhouette is essential. Subject: a pearl-white cloudy world, softly rolling cream and pale silver cloud belts, several broad dark grey swirling gaps, a restrained pale-gold atmospheric limb. Distinctively soft cloud-covered surface, no ice fractures, continents or rings. Keep white details textured and moderate, with a visibly shaded lower-right hemisphere."
+    },
+    {
+      "name": "copper-crater-planet",
+      "screen": 27,
+      "frame": {
+        "x": 146,
+        "y": 12,
+        "w": 60,
+        "h": 60
+      },
+      "prompt": "Use case: stylized-concept. Asset type: high-resolution painted planet cutout for Exolon Remastered. One centered complete planet, transparent background, no scene or stars. Square canvas, subject entirely visible with a small transparent margin, fills about85 percent of canvas. Realistic detailed painted science-fiction space illustration, reflected light from upper left, readable broad surface patterns at game size, moderate saturation and luminance, no overexposed glare. Fine antialiased outline and at most a thin atmospheric rim. No text, labels, watermark, frame, UI, terrain, spacecraft, satellites or extra objects. No broad glow; transparency outside the silhouette is essential. Subject: a rocky copper and muted rose-brown planet with large overlapping craters, several dark basaltic basins and broad weathered mineral streaks. No lava, fire, water or clouds; reflected warm light, not a star. Strong readable crater rims and darker lower-right shading."
+    },
+    {
+      "name": "amethyst-planet",
+      "screen": 28,
+      "frame": {
+        "x": 52,
+        "y": 14,
+        "w": 56,
+        "h": 56
+      },
+      "prompt": "Use case: stylized-concept. Asset type: high-resolution painted planet cutout for Exolon Remastered. One centered complete planet, transparent background, no scene or stars. Square canvas, subject entirely visible with a small transparent margin, fills about85 percent of canvas. Realistic detailed painted science-fiction space illustration, reflected light from upper left, readable broad surface patterns at game size, moderate saturation and luminance, no overexposed glare. Fine antialiased outline and at most a thin atmospheric rim. No text, labels, watermark, frame, UI, terrain, spacecraft, satellites or extra objects. No broad glow; transparency outside the silhouette is essential. Subject: an amethyst mineral planet with broad irregular purple crystalline rock plates, deep violet seams and a few restrained pale lilac reflective facets. Surface remains naturally spherical with the faceted crust following its curvature, not a floating polygon gem or a glass marble. No rings, cities or clouds; broad crystalline terrain visible when reduced to50pixels, subtle thin violet limb."
+    }
+  ]
+}

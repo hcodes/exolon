@@ -25,7 +25,7 @@ test('Amiga validates persisted options and keeps foreign or malformed records o
         ),
         [{ name: 'SCRIPT', score: 123 }],
     );
-    assert.equal(readAmigaLevel('?game=amiga&level=41'), 40);
+    assert.equal(readAmigaLevel('?platform=amiga&level=41'), 40);
     assert.equal(readAmigaLevel('?level=999'), 124);
     assert.equal(readAmigaLevel('?level=-1'), 0);
     assert.equal(readAmigaLevel('?level=NaN'), 0);

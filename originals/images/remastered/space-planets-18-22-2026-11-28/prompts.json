@@ -1,0 +1,62 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "transparentBackground": true,
+  "date": "2026-11-28",
+  "images": [
+    {
+      "name": "cyan-ice-planet",
+      "screen": 18,
+      "frame": {
+        "x": 168,
+        "y": 14,
+        "w": 56,
+        "h": 56
+      },
+      "prompt": "Use case: stylized-concept. Asset type: high-resolution painted planet cutout for Exolon Remastered cosmic backgrounds. A single spherical planet, square canvas, transparent background, no stars or scene. Full circular silhouette entirely visible, centered, occupying about85 percent of canvas width with a small transparent margin. Realistic detailed painted space illustration; reflected light from upper left, subtly darker lower-right hemisphere, moderate readable color rather than overexposed white. Clean soft antialiased edge and only a very thin atmospheric rim; outside the sphere stays transparent. No broad glow, orbit rings, satellites, labels, text, frame, watermark or game objects. It will be reduced to a small planet in a dark side-scrolling game, so use broad distinct surface patterns visible at small size. Do not create a landscape background. Subject: cold cyan ice planet, fractured translucent ice plates, pale blue cracks, restrained white frost and a thin teal atmospheric limb. Broad geometric icy surface patterns, clearly a frozen world rather than an Earth-like ocean planet."
+    },
+    {
+      "name": "ochre-desert-planet",
+      "screen": 19,
+      "frame": {
+        "x": 42,
+        "y": 12,
+        "w": 60,
+        "h": 60
+      },
+      "prompt": "Use case: stylized-concept. Asset type: high-resolution painted planet cutout for Exolon Remastered cosmic backgrounds. A single spherical planet, square canvas, transparent background, no stars or scene. Full circular silhouette entirely visible, centered, occupying about85 percent of canvas width with a small transparent margin. Realistic detailed painted space illustration; reflected light from upper left, subtly darker lower-right hemisphere, moderate readable color rather than overexposed white. Clean soft antialiased edge and only a very thin atmospheric rim; outside the sphere stays transparent. No broad glow, orbit rings, satellites, labels, text, frame, watermark or game objects. It will be reduced to a small planet in a dark side-scrolling game, so use broad distinct surface patterns visible at small size. Do not create a landscape background. Subject: ochre and burnt-sienna desert planet, broad sandy dunes, dark eroded canyon networks, a few cream salt basins, no oceans or clouds. Warm reflected sunlight with readable darker terrain and a very faint dusty rim, not a glowing star."
+    },
+    {
+      "name": "violet-gas-planet",
+      "screen": 20,
+      "frame": {
+        "x": 108,
+        "y": 34,
+        "w": 36,
+        "h": 36
+      },
+      "prompt": "Use case: stylized-concept. Asset type: high-resolution painted planet cutout for Exolon Remastered cosmic backgrounds. A single spherical planet, square canvas, transparent background, no stars or scene. Full circular silhouette entirely visible, centered, occupying about85 percent of canvas width with a small transparent margin. Realistic detailed painted space illustration; reflected light from upper left, subtly darker lower-right hemisphere, moderate readable color rather than overexposed white. Clean soft antialiased edge and only a very thin atmospheric rim; outside the sphere stays transparent. No broad glow, orbit rings, satellites, labels, text, frame, watermark or game objects. It will be reduced to a small planet in a dark side-scrolling game, so use broad distinct surface patterns visible at small size. Do not create a landscape background. Subject: violet gas giant with broad lavender, plum and muted indigo cloud bands, one compact pale lilac oval storm, gently curved bands following the sphere. Simple broad readable pattern suitable for a32-pixel disk. No planetary rings, moons or large corona."
+    },
+    {
+      "name": "emerald-planet",
+      "screen": 21,
+      "frame": {
+        "x": 56,
+        "y": 34,
+        "w": 36,
+        "h": 36
+      },
+      "prompt": "Use case: stylized-concept. Asset type: high-resolution painted planet cutout for Exolon Remastered cosmic backgrounds. A single spherical planet, square canvas, transparent background, no stars or scene. Full circular silhouette entirely visible, centered, occupying about85 percent of canvas width with a small transparent margin. Realistic detailed painted space illustration; reflected light from upper left, subtly darker lower-right hemisphere, moderate readable color rather than overexposed white. Clean soft antialiased edge and only a very thin atmospheric rim; outside the sphere stays transparent. No broad glow, orbit rings, satellites, labels, text, frame, watermark or game objects. It will be reduced to a small planet in a dark side-scrolling game, so use broad distinct surface patterns visible at small size. Do not create a landscape background. Subject: emerald terrestrial planet with dark teal seas, jade-green irregular continents and two broad thin pearl-white cloud swirls. A thin green-cyan atmosphere. Distinct broad land and sea pattern suitable for a32-pixel disk; saturated but restrained, not a glass marble or glowing orb."
+    },
+    {
+      "name": "lava-planet",
+      "screen": 22,
+      "frame": {
+        "x": 128,
+        "y": 14,
+        "w": 56,
+        "h": 56
+      },
+      "prompt": "Use case: stylized-concept. Asset type: high-resolution painted planet cutout for Exolon Remastered cosmic backgrounds. A single spherical planet, square canvas, transparent background, no stars or scene. Full circular silhouette entirely visible, centered, occupying about85 percent of canvas width with a small transparent margin. Realistic detailed painted space illustration; reflected light from upper left, subtly darker lower-right hemisphere, moderate readable color rather than overexposed white. Clean soft antialiased edge and only a very thin atmospheric rim; outside the sphere stays transparent. No broad glow, orbit rings, satellites, labels, text, frame, watermark or game objects. It will be reduced to a small planet in a dark side-scrolling game, so use broad distinct surface patterns visible at small size. Do not create a landscape background. Subject: dark rocky lava planet, charcoal cooled crust separated by several broad amber-orange molten fissures, large dark tectonic plates, a narrow warm rim. Most of the sphere is dark stone; luminous cracks provide readable contrast. No flames, solar prominences or stellar plasma; clearly a solid volcanic planet."
+    }
+  ]
+}

@@ -66,7 +66,7 @@ export async function checkNativePacing(
             }),
         );
         try {
-            await page.goto(`http://127.0.0.1:8091/?game=${platform}&level=4`);
+            await page.goto(`http://127.0.0.1:8091/?level=4`);
             await page.locator(`[data-platform="${platform}"][aria-disabled="false"]`).focus();
             await page.keyboard.press('Enter');
             await page.locator('#new-game:not([disabled])').waitFor({ state: 'attached' });

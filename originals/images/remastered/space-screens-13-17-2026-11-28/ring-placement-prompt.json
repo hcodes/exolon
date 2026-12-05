@@ -1,0 +1,6 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "source": "ring-nebula.png",
+  "output": "ring-nebula-positioned.png",
+  "prompt": "Use case: precise-object-edit. Edit target: the existing ring-nebula Exolon backdrop. Keep the original landscape 16:11 canvas and black background. Change ONLY the turquoise/amber ring nebula's composition: reduce the entire ring and all its outer filaments to about 75 percent of their current size and move it rightward, so the entire visible ring plus faint outer gas fits within x=181..247,y=7..78 on a 256x176 full-image coordinate grid. New center about x=216,y=40. No part of the ring may extend left of x=180. Preserve the oval circular ring shape, turquoise outer gas, gold inner rim, dark central opening, tiny central white dwarf, painted filament detail and existing readable brightness. Do not add objects or text; everything else remains sparse nearly black space. Keep the entire lower half dark. This composition must avoid a game cannon occupying x=144..176,y=48..96, but do not draw the cannon."
+}

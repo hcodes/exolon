@@ -46,7 +46,7 @@ export async function checkPlatformSelection(browser: Browser, name: string) {
                     .waitFor({ state: 'attached' });
                 await openSettings(page);
                 assert.equal(await select.inputValue(), platform);
-                assert.equal(new URL(page.url()).searchParams.get('game'), platform);
+                assert.equal(new URL(page.url()).searchParams.get('platform'), platform);
                 assert.equal(
                     await page.evaluate(() => localStorage.getItem('exolon-graphics')),
                     'split',
@@ -63,12 +63,11 @@ export async function checkPlatformSelection(browser: Browser, name: string) {
             assert.equal(await select.inputValue(), 'c64');
             assert.equal(await page.evaluate(() => localStorage.getItem('exolon-graphics')), 'c64');
             assert.equal(await page.locator('#platform-picker').isVisible(), false);
-            assert.equal(new URL(page.url()).searchParams.get('game'), null);
-            assert.equal(new URL(page.url()).searchParams.get('graphics'), 'c64');
+            assert.equal(new URL(page.url()).searchParams.get('platform'), 'c64');
             assert.equal(await page.locator('#game').getAttribute('width'), '256');
             await select.selectOption('remastered');
             await page.locator('#game[data-graphics="remastered"]').waitFor();
-            assert.equal(new URL(page.url()).searchParams.get('graphics'), 'remastered');
+            assert.equal(new URL(page.url()).searchParams.get('platform'), 'remastered');
             await page.waitForFunction(() =>
                 document.getElementById('music-status')?.textContent?.includes('Music unavailable'),
             );
@@ -146,7 +145,7 @@ export async function checkPlatformSelection(browser: Browser, name: string) {
         }, moduleUrl);
         assert.equal(await page.locator('#graphics-mode').inputValue(), 'retro');
         assert.equal(await page.locator('#game').getAttribute('width'), '256');
-        assert.equal(new URL(page.url()).searchParams.get('game'), null);
+        assert.equal(new URL(page.url()).searchParams.get('platform'), 'retro');
         assert.equal(await page.locator('[data-game="amiga"]').count(), 0);
     } finally {
         release?.();
@@ -172,7 +171,7 @@ export async function checkPlatformSelection(browser: Browser, name: string) {
         await status.waitFor();
         assert.ok((await status.textContent())!.includes('could not be loaded'));
         assert.equal(await failed.locator('#graphics-mode').inputValue(), 'amiga');
-        assert.equal(new URL(failed.url()).searchParams.get('game'), 'amiga');
+        assert.equal(new URL(failed.url()).searchParams.get('platform'), 'amiga');
         await openSettings(failed);
         await failed.locator('#graphics-mode').selectOption('retro');
         await failed.locator('#game[data-graphics="retro"]').waitFor();

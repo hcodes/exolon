@@ -1,0 +1,11 @@
+# Remastered screen35 planetary collision
+
+The user requests a powerful collision between two planets as the next cosmic background. Add it on screen35 only. Saved map structures leave a clear upper-right window x150..252,y0..56 beside the central suit chamber and above the supplies. Compose a cold blue and a copper rocky world visibly interpenetrating/fracturing at a bright impact seam, with hot cracks, ejecta, irregular fragments and a broad shock front. The combined silhouette fits frame150,6,102,50. Preserve moderate total scale and dark lower gameplay; make the impact dramatic through contrast/detail rather than a screen-wide white flash.
+
+Generate one transparent painted master, preserve exact prompt/source bytes and use the existing alpha-contain packer. Append global index37→screen35, fourth-page local slot6 (source0,1584). Expand only space-phenomena.jpg from1536×1584 to1536×2112, seven paintings and one unused cell. This stays inside the established legacy image budget. Preserve first-three JPEG bytes and all earlier six fourth-page decoded cells. Archive the previous page and write a new38-source manifest without altering prior reports. Loader validates2112; page count, API fields, independent loading/disposal/fallback and four URLs stay unchanged.
+
+Reuse paused-clock dust; add a faint expanding elliptical shockwave confined to the clear impact frame. Keep its alpha low and avoid whole-screen flashing. Existing sky crossfades and reduced-motion behavior remain intact. No maps, collision bodies, structures, physics, dependencies, commits or deployment.
+
+Verify exact cell/new dimensions/old-height rejection, pure geometry, visible two-world impact and warm core, complete bounds/brightness, actual painted contribution at both scales, prior pixel/hash preservation, unpainted36 boundary and existing fade/pause/cache/fallback. Run npm test/build and relevant Chromium/Firefox/WebKit space and legacy scenarios. Automated checks do not establish physical-device compatibility.
+
+Packing keeps the first 16 atlas rows of the new cell dark, preventing JPEG chroma interpolation across the preceding row boundary. The final placement was shifted down four game pixels within the clear map window; source PNG bytes remain unchanged.

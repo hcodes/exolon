@@ -1,0 +1,4351 @@
+{
+  "created": "2026-11-28",
+  "description": "Actual runtime artwork comparison. Left: original ZX pixels; right: saved shared art plus current procedural rendering. Modern animation is continuous; phases are samples, not 1:1 bitmap assets. UI/fonts and nonvisual markers are not gameplay sprites.",
+  "count": 172,
+  "categories": {
+    "objects": 56,
+    "hero": 30,
+    "enemies": 24,
+    "projectiles": 9,
+    "fixtures": 26,
+    "effects": 27
+  },
+  "usedBlocks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    58,
+    59,
+    60,
+    61
+  ],
+  "unusedBlocks": [
+    8,
+    9,
+    18,
+    56,
+    57
+  ],
+  "nonVisualBlocks": [
+    39
+  ],
+  "unusedSmallFrames": [
+    8,
+    9,
+    12,
+    13,
+    14,
+    15,
+    33,
+    34,
+    35
+  ],
+  "inputs": [
+    {
+      "file": "src/data/world.json",
+      "sha256": "15de562141a2ac8682a4fb240d12065f9ff0d099baa847ff0260b41054ed283d"
+    },
+    {
+      "file": "src/assets/graphics/zx-spectrum/graphics.json",
+      "sha256": "3ca4dd80ac0e18f8f1dc62c3493fba2b0e2d84b7cd46c1de8d727e1d587016fd"
+    },
+    {
+      "file": "src/view/remastered-scene.ts",
+      "sha256": "1c3f84b566fb8b97fb19d56374615f3d12940a692e441b9257059db81dde4a2f"
+    },
+    {
+      "file": "src/view/remastered-sprites.ts",
+      "sha256": "858e80e63fa37fc0c671c89cf965efc113ed46866c6df58465bb08f81281e82e"
+    },
+    {
+      "file": "src/view/remastered-art.ts",
+      "sha256": "457b740ac305dd4eac8ce84a18d3a798ccb4758b97dce4ec2b27309d080190e1"
+    },
+    {
+      "file": "src/assets/images/remastered/art/scenery.png",
+      "sha256": "38f3d1518dbaa56c7f8d2e6aa0262139f0566148ee4d0fe77b73020b3920fde8"
+    },
+    {
+      "file": "src/assets/images/remastered/art/machinery.png",
+      "sha256": "429ab29fd8270a6794b515c8cd58190b40c5b67dce61a78ab83d0c550b109c23"
+    },
+    {
+      "file": "src/assets/images/remastered/art/hero.png",
+      "sha256": "b9ceb980571716bb078b19b9e22fba9a40e9a1858fe8e244643e352fc965dce7"
+    },
+    {
+      "file": "src/assets/images/remastered/art/fixtures.png",
+      "sha256": "cce51ff6e1be2269441b4fe7588703ce5022144f53fa7c7667513c5cf50f32a3"
+    }
+  ],
+  "records": [
+    {
+      "id": "block-00",
+      "category": "objects",
+      "kind": "block",
+      "label": "beam bottom",
+      "block": 0,
+      "source": "World block 0",
+      "screen": 36,
+      "nativeBounds": {
+        "x": 152,
+        "y": 152,
+        "w": 24,
+        "h": 16
+      },
+      "notes": "",
+      "crop": {
+        "x": 146,
+        "y": 146,
+        "w": 36,
+        "h": 28
+      },
+      "file": "cards/block-00.png",
+      "sha256": "43a23806c885b1949488c7294466b788136c9231120c50a87d2ef2ad7afb10fa",
+      "visiblePixels": {
+        "original": 3279,
+        "modern": 5910
+      }
+    },
+    {
+      "id": "block-01",
+      "category": "objects",
+      "kind": "block",
+      "label": "beam top",
+      "block": 1,
+      "source": "World block 1",
+      "screen": 36,
+      "nativeBounds": {
+        "x": 144,
+        "y": 0,
+        "w": 40,
+        "h": 24
+      },
+      "notes": "",
+      "crop": {
+        "x": 138,
+        "y": -6,
+        "w": 52,
+        "h": 36
+      },
+      "file": "cards/block-01.png",
+      "sha256": "81b3c22eada569684a91daa81598424740302c6c77190ad136e278e8dd331efa",
+      "visiblePixels": {
+        "original": 4248,
+        "modern": 8214
+      }
+    },
+    {
+      "id": "block-02",
+      "category": "objects",
+      "kind": "block",
+      "label": "ship",
+      "block": 2,
+      "source": "World block 2",
+      "screen": 1,
+      "nativeBounds": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 64
+      },
+      "notes": "",
+      "crop": {
+        "x": -6,
+        "y": -6,
+        "w": 100,
+        "h": 76
+      },
+      "file": "cards/block-02.png",
+      "sha256": "72f5c0eb478cec459531edf64d79cbc0a50bcb0ff58ca3f79f04bcdc5da35647",
+      "visiblePixels": {
+        "original": 3386,
+        "modern": 5742
+      }
+    },
+    {
+      "id": "block-03",
+      "category": "objects",
+      "kind": "block",
+      "label": "red planet",
+      "block": 3,
+      "source": "World block 3",
+      "screen": 1,
+      "nativeBounds": {
+        "x": 192,
+        "y": 8,
+        "w": 32,
+        "h": 32
+      },
+      "notes": "",
+      "crop": {
+        "x": 186,
+        "y": 2,
+        "w": 44,
+        "h": 44
+      },
+      "file": "cards/block-03.png",
+      "sha256": "2ccd3371ca723c42b9e131e92190ea68bc0eb026e7054f30b0530700a97b6a2f",
+      "visiblePixels": {
+        "original": 3979,
+        "modern": 4578
+      }
+    },
+    {
+      "id": "block-04",
+      "category": "objects",
+      "kind": "block",
+      "label": "small planet",
+      "block": 4,
+      "source": "World block 4",
+      "screen": 1,
+      "nativeBounds": {
+        "x": 232,
+        "y": 40,
+        "w": 16,
+        "h": 16
+      },
+      "notes": "",
+      "crop": {
+        "x": 226,
+        "y": 34,
+        "w": 28,
+        "h": 28
+      },
+      "file": "cards/block-04.png",
+      "sha256": "8287d69d48c21a8003cd854e8f79c32c88ce4c8e1ee7f95578a8649f473d1051",
+      "visiblePixels": {
+        "original": 2674,
+        "modern": 2835
+      }
+    },
+    {
+      "id": "block-05",
+      "category": "objects",
+      "kind": "block",
+      "label": "turret",
+      "block": 5,
+      "source": "World block 5",
+      "screen": 1,
+      "nativeBounds": {
+        "x": 160,
+        "y": 104,
+        "w": 48,
+        "h": 40
+      },
+      "notes": "",
+      "crop": {
+        "x": 154,
+        "y": 98,
+        "w": 60,
+        "h": 52
+      },
+      "file": "cards/block-05.png",
+      "sha256": "df6bee9fb7b5495423fa604643fcf9e63baccad7e7a20a3974509e797fe8bb40",
+      "visiblePixels": {
+        "original": 2900,
+        "modern": 5045
+      }
+    },
+    {
+      "id": "block-06",
+      "category": "objects",
+      "kind": "block",
+      "label": "red ground",
+      "block": 6,
+      "source": "World block 6",
+      "screen": 74,
+      "nativeBounds": {
+        "x": 56,
+        "y": 152,
+        "w": 32,
+        "h": 24
+      },
+      "notes": "",
+      "crop": {
+        "x": 50,
+        "y": 146,
+        "w": 44,
+        "h": 36
+      },
+      "file": "cards/block-06.png",
+      "sha256": "6ece5dcd2101a4498ad0cb2d742eeee804a36caf422375fedcba2b33489631fc",
+      "visiblePixels": {
+        "original": 4771,
+        "modern": 8773
+      }
+    },
+    {
+      "id": "block-07",
+      "category": "objects",
+      "kind": "block",
+      "label": "red ground",
+      "block": 7,
+      "source": "World block 7",
+      "screen": 74,
+      "nativeBounds": {
+        "x": 152,
+        "y": 152,
+        "w": 32,
+        "h": 24
+      },
+      "notes": "",
+      "crop": {
+        "x": 146,
+        "y": 146,
+        "w": 44,
+        "h": 36
+      },
+      "file": "cards/block-07.png",
+      "sha256": "344b50d716cbabf1e3f42f77720dd966b000539921e70f1fe51f940b3f5ff5f7",
+      "visiblePixels": {
+        "original": 4756,
+        "modern": 8774
+      }
+    },
+    {
+      "id": "block-10",
+      "category": "objects",
+      "kind": "block",
+      "label": "red ground",
+      "block": 10,
+      "source": "World block 10",
+      "screen": 1,
+      "nativeBounds": {
+        "x": 0,
+        "y": 152,
+        "w": 256,
+        "h": 24
+      },
+      "notes": "64px repeating sample",
+      "crop": {
+        "x": -6,
+        "y": 146,
+        "w": 76,
+        "h": 36
+      },
+      "file": "cards/block-10.png",
+      "sha256": "8142482639318c7ad846408fe8c6423fb4b07f056d313eb6114920b62e24ac51",
+      "visiblePixels": {
+        "original": 4077,
+        "modern": 7294
+      }
+    },
+    {
+      "id": "block-11",
+      "category": "objects",
+      "kind": "block",
+      "label": "gate",
+      "block": 11,
+      "source": "World block 11",
+      "screen": 1,
+      "nativeBounds": {
+        "x": 0,
+        "y": 64,
+        "w": 88,
+        "h": 80
+      },
+      "notes": "",
+      "crop": {
+        "x": -6,
+        "y": 58,
+        "w": 100,
+        "h": 92
+      },
+      "file": "cards/block-11.png",
+      "sha256": "817b6eaad98aba6e75bae3ee66f49e7bf5281360f2adf40718e9acb86057be26",
+      "visiblePixels": {
+        "original": 2609,
+        "modern": 5236
+      }
+    },
+    {
+      "id": "block-12",
+      "category": "objects",
+      "kind": "block",
+      "label": "mine",
+      "block": 12,
+      "source": "World block 12",
+      "screen": 8,
+      "nativeBounds": {
+        "x": 80,
+        "y": 152,
+        "w": 16,
+        "h": 8
+      },
+      "notes": "",
+      "crop": {
+        "x": 74,
+        "y": 146,
+        "w": 28,
+        "h": 20
+      },
+      "file": "cards/block-12.png",
+      "sha256": "449faa9392a694611f46f35fb17bffc5b1bb4632547d886eecb8b4dc2779a2e2",
+      "visiblePixels": {
+        "original": 1518,
+        "modern": 2677
+      }
+    },
+    {
+      "id": "block-13",
+      "category": "objects",
+      "kind": "block",
+      "label": "yellow tower",
+      "block": 13,
+      "source": "World block 13",
+      "screen": 1,
+      "nativeBounds": {
+        "x": 216,
+        "y": 80,
+        "w": 40,
+        "h": 64
+      },
+      "notes": "",
+      "crop": {
+        "x": 210,
+        "y": 74,
+        "w": 52,
+        "h": 76
+      },
+      "file": "cards/block-13.png",
+      "sha256": "4480884df09381a611e487e5dbea74f8a6b3c847d46fc3da78ea0b6388fbc537",
+      "visiblePixels": {
+        "original": 2224,
+        "modern": 3493
+      }
+    },
+    {
+      "id": "block-14",
+      "category": "objects",
+      "kind": "block",
+      "label": "red ground",
+      "block": 14,
+      "source": "World block 14",
+      "screen": 2,
+      "nativeBounds": {
+        "x": 0,
+        "y": 152,
+        "w": 256,
+        "h": 24
+      },
+      "notes": "64px repeating sample",
+      "crop": {
+        "x": -6,
+        "y": 146,
+        "w": 76,
+        "h": 36
+      },
+      "file": "cards/block-14.png",
+      "sha256": "7fe8745c92604b5711b93da405616a1ded4bd67289583c2b255f3c30c062ffe4",
+      "visiblePixels": {
+        "original": 4074,
+        "modern": 7295
+      }
+    },
+    {
+      "id": "block-15",
+      "category": "objects",
+      "kind": "block",
+      "label": "radar tower",
+      "block": 15,
+      "source": "World block 15",
+      "screen": 2,
+      "nativeBounds": {
+        "x": 56,
+        "y": 80,
+        "w": 40,
+        "h": 64
+      },
+      "notes": "",
+      "crop": {
+        "x": 50,
+        "y": 74,
+        "w": 52,
+        "h": 76
+      },
+      "file": "cards/block-15.png",
+      "sha256": "47c6d9813b5c86de9c66a9cc64b86bb9c4d738a36a316d3d466e08bcd3fa5662",
+      "visiblePixels": {
+        "original": 2400,
+        "modern": 4128
+      }
+    },
+    {
+      "id": "block-16",
+      "category": "objects",
+      "kind": "block",
+      "label": "rocket tower",
+      "block": 16,
+      "source": "World block 16",
+      "screen": 2,
+      "nativeBounds": {
+        "x": 104,
+        "y": 96,
+        "w": 32,
+        "h": 48
+      },
+      "notes": "",
+      "crop": {
+        "x": 98,
+        "y": 90,
+        "w": 44,
+        "h": 60
+      },
+      "file": "cards/block-16.png",
+      "sha256": "c3f42ed229593dd95c289f249794f25ecc85d55529ab41e19a4ef9e353a9eb7f",
+      "visiblePixels": {
+        "original": 1356,
+        "modern": 2314
+      }
+    },
+    {
+      "id": "block-17",
+      "category": "objects",
+      "kind": "block",
+      "label": "teleport",
+      "block": 17,
+      "source": "World block 17",
+      "screen": 3,
+      "nativeBounds": {
+        "x": 176,
+        "y": 40,
+        "w": 32,
+        "h": 48
+      },
+      "notes": "",
+      "crop": {
+        "x": 170,
+        "y": 34,
+        "w": 44,
+        "h": 60
+      },
+      "file": "cards/block-17.png",
+      "sha256": "b87a7dabe21a28a7c939d1ea497f5bbd17735b4abee0abbaaa94d6f0aef96f0c",
+      "visiblePixels": {
+        "original": 2234,
+        "modern": 4106
+      }
+    },
+    {
+      "id": "block-19",
+      "category": "objects",
+      "kind": "block",
+      "label": "ammo box",
+      "block": 19,
+      "source": "World block 19",
+      "screen": 3,
+      "nativeBounds": {
+        "x": 224,
+        "y": 72,
+        "w": 16,
+        "h": 16
+      },
+      "notes": "",
+      "crop": {
+        "x": 218,
+        "y": 66,
+        "w": 28,
+        "h": 28
+      },
+      "file": "cards/block-19.png",
+      "sha256": "c42f32f02e15caeddbf08503f3202acc39c939796bc52a1c31599d07a89ce10b",
+      "visiblePixels": {
+        "original": 2421,
+        "modern": 4519
+      }
+    },
+    {
+      "id": "block-20",
+      "category": "objects",
+      "kind": "block",
+      "label": "grenade box",
+      "block": 20,
+      "source": "World block 20",
+      "screen": 2,
+      "nativeBounds": {
+        "x": 224,
+        "y": 128,
+        "w": 16,
+        "h": 16
+      },
+      "notes": "",
+      "crop": {
+        "x": 218,
+        "y": 122,
+        "w": 28,
+        "h": 28
+      },
+      "file": "cards/block-20.png",
+      "sha256": "04d6ab1e05354ba0a1704be58f0a908d8707ea6c35721d9d012c92b5112bed52",
+      "visiblePixels": {
+        "original": 2421,
+        "modern": 4527
+      }
+    },
+    {
+      "id": "block-21",
+      "category": "objects",
+      "kind": "block",
+      "label": "sphere pod",
+      "block": 21,
+      "source": "World block 21",
+      "screen": 6,
+      "nativeBounds": {
+        "x": 184,
+        "y": 112,
+        "w": 32,
+        "h": 48
+      },
+      "notes": "",
+      "crop": {
+        "x": 178,
+        "y": 106,
+        "w": 44,
+        "h": 60
+      },
+      "file": "cards/block-21.png",
+      "sha256": "4373f4f710ec90f1073afc6ba832b780f7d66de26ebc333ca58423b7617843aa",
+      "visiblePixels": {
+        "original": 2300,
+        "modern": 3798
+      }
+    },
+    {
+      "id": "block-22",
+      "category": "objects",
+      "kind": "pump",
+      "label": "retracting pump",
+      "phase": 0,
+      "source": "Player frame 24 / block 22",
+      "notes": "Shared source body; movement comes from model offset",
+      "crop": {
+        "x": 58,
+        "y": 58,
+        "w": 36,
+        "h": 44
+      },
+      "file": "cards/block-22.png",
+      "sha256": "8b62540afed7b29afd4e8fc514eb083a29d29ea07babed0ed0ef67e6d86ff337",
+      "visiblePixels": {
+        "original": 2454,
+        "modern": 3306
+      }
+    },
+    {
+      "id": "block-23",
+      "category": "objects",
+      "kind": "block",
+      "label": "green ground",
+      "block": 23,
+      "source": "World block 23",
+      "screen": 29,
+      "nativeBounds": {
+        "x": 0,
+        "y": 160,
+        "w": 256,
+        "h": 16
+      },
+      "notes": "64px repeating sample",
+      "crop": {
+        "x": -6,
+        "y": 154,
+        "w": 76,
+        "h": 28
+      },
+      "file": "cards/block-23.png",
+      "sha256": "33fb563afb464c15b36db19aeb98a0197bf8e34fde854bca5f658b645e6cc734",
+      "visiblePixels": {
+        "original": 2330,
+        "modern": 4387
+      }
+    },
+    {
+      "id": "block-24",
+      "category": "objects",
+      "kind": "block",
+      "label": "white column",
+      "block": 24,
+      "source": "World block 24",
+      "screen": 3,
+      "nativeBounds": {
+        "x": 176,
+        "y": 104,
+        "w": 24,
+        "h": 40
+      },
+      "notes": "",
+      "crop": {
+        "x": 170,
+        "y": 98,
+        "w": 36,
+        "h": 52
+      },
+      "file": "cards/block-24.png",
+      "sha256": "52e760ac9f18cd15360f0c04382cdff78594fafbef5da382c65f5795cca96f3c",
+      "visiblePixels": {
+        "original": 3226,
+        "modern": 5051
+      }
+    },
+    {
+      "id": "block-25",
+      "category": "objects",
+      "kind": "block",
+      "label": "green column",
+      "block": 25,
+      "source": "World block 25",
+      "screen": 11,
+      "nativeBounds": {
+        "x": 0,
+        "y": 88,
+        "w": 32,
+        "h": 56
+      },
+      "notes": "",
+      "crop": {
+        "x": -6,
+        "y": 82,
+        "w": 44,
+        "h": 68
+      },
+      "file": "cards/block-25.png",
+      "sha256": "dad85b1dd66378bdffe3681f03b30298bb1c8f695db19246973bdb5571758500",
+      "visiblePixels": {
+        "original": 1388,
+        "modern": 3056
+      }
+    },
+    {
+      "id": "block-26",
+      "category": "objects",
+      "kind": "block",
+      "label": "double barrel",
+      "block": 26,
+      "source": "World block 26",
+      "screen": 7,
+      "nativeBounds": {
+        "x": 144,
+        "y": 136,
+        "w": 32,
+        "h": 24
+      },
+      "notes": "",
+      "crop": {
+        "x": 138,
+        "y": 130,
+        "w": 44,
+        "h": 36
+      },
+      "file": "cards/block-26.png",
+      "sha256": "3ade3a71614f4acbdc06413cabeb2bab357c37753e16716e2fb64963ffa7c91d",
+      "visiblePixels": {
+        "original": 4143,
+        "modern": 6578
+      }
+    },
+    {
+      "id": "block-27",
+      "category": "objects",
+      "kind": "block",
+      "label": "purple column",
+      "block": 27,
+      "source": "World block 27",
+      "screen": 13,
+      "nativeBounds": {
+        "x": 160,
+        "y": 120,
+        "w": 24,
+        "h": 40
+      },
+      "notes": "",
+      "crop": {
+        "x": 154,
+        "y": 114,
+        "w": 36,
+        "h": 52
+      },
+      "file": "cards/block-27.png",
+      "sha256": "ffbb113a9bbf3c70755ae2b124c606e28c1a1f59ee71ad5deb23e784699402fe",
+      "visiblePixels": {
+        "original": 3226,
+        "modern": 4194
+      }
+    },
+    {
+      "id": "block-28",
+      "category": "objects",
+      "kind": "block",
+      "label": "jump platform",
+      "block": 28,
+      "source": "World block 28",
+      "screen": 7,
+      "nativeBounds": {
+        "x": 72,
+        "y": 80,
+        "w": 24,
+        "h": 24
+      },
+      "notes": "",
+      "crop": {
+        "x": 66,
+        "y": 74,
+        "w": 36,
+        "h": 36
+      },
+      "file": "cards/block-28.png",
+      "sha256": "4746276fe90080c99bfa13261740229c5ba68e20d4177a6b7adabf9debefd55a",
+      "visiblePixels": {
+        "original": 2853,
+        "modern": 4986
+      }
+    },
+    {
+      "id": "block-29",
+      "category": "objects",
+      "kind": "block",
+      "label": "changing room",
+      "block": 29,
+      "source": "World block 29",
+      "screen": 10,
+      "nativeBounds": {
+        "x": 176,
+        "y": 88,
+        "w": 40,
+        "h": 56
+      },
+      "notes": "",
+      "crop": {
+        "x": 170,
+        "y": 82,
+        "w": 52,
+        "h": 68
+      },
+      "file": "cards/block-29.png",
+      "sha256": "78be3247b51907b912fd7540ab601fce189458a9c49ba25bf31f2d251f53b429",
+      "visiblePixels": {
+        "original": 2152,
+        "modern": 3484
+      }
+    },
+    {
+      "id": "block-30",
+      "category": "objects",
+      "kind": "block",
+      "label": "green planet",
+      "block": 30,
+      "source": "World block 30",
+      "screen": 1,
+      "nativeBounds": {
+        "x": 128,
+        "y": 32,
+        "w": 24,
+        "h": 24
+      },
+      "notes": "",
+      "crop": {
+        "x": 122,
+        "y": 26,
+        "w": 36,
+        "h": 36
+      },
+      "file": "cards/block-30.png",
+      "sha256": "8a75da3c91b5534bec50a2f316a1e732580af55671d06fd3df046e855322e27e",
+      "visiblePixels": {
+        "original": 3116,
+        "modern": 3952
+      }
+    },
+    {
+      "id": "block-31",
+      "category": "objects",
+      "kind": "block",
+      "label": "beacon",
+      "block": 31,
+      "source": "World block 31",
+      "screen": 9,
+      "nativeBounds": {
+        "x": 160,
+        "y": 88,
+        "w": 32,
+        "h": 32
+      },
+      "notes": "",
+      "crop": {
+        "x": 154,
+        "y": 82,
+        "w": 44,
+        "h": 44
+      },
+      "file": "cards/block-31.png",
+      "sha256": "497ef9792952a2af106c3468fd54976b1bdd3a261f2f3eed5a0d2184169d0a70",
+      "visiblePixels": {
+        "original": 2113,
+        "modern": 3582
+      }
+    },
+    {
+      "id": "block-32",
+      "category": "objects",
+      "kind": "block",
+      "label": "beacon base",
+      "block": 32,
+      "source": "World block 32",
+      "screen": 9,
+      "nativeBounds": {
+        "x": 160,
+        "y": 120,
+        "w": 32,
+        "h": 40
+      },
+      "notes": "",
+      "crop": {
+        "x": 154,
+        "y": 114,
+        "w": 44,
+        "h": 52
+      },
+      "file": "cards/block-32.png",
+      "sha256": "26d07ebfed61a0ba0032a914be7ecc12a9a53d1cf2aedd4111cb0c4a7043498c",
+      "visiblePixels": {
+        "original": 2644,
+        "modern": 3417
+      }
+    },
+    {
+      "id": "block-33",
+      "category": "objects",
+      "kind": "block",
+      "label": "yellow ground",
+      "block": 33,
+      "source": "World block 33",
+      "screen": 1,
+      "nativeBounds": {
+        "x": 0,
+        "y": 144,
+        "w": 256,
+        "h": 8
+      },
+      "notes": "64px repeating sample",
+      "crop": {
+        "x": -6,
+        "y": 138,
+        "w": 76,
+        "h": 20
+      },
+      "file": "cards/block-33.png",
+      "sha256": "1700c1fadf3399e278433cc62f713284c19d39f51f778dfe872a58d8981b496c",
+      "visiblePixels": {
+        "original": 1352,
+        "modern": 2415
+      }
+    },
+    {
+      "id": "block-34",
+      "category": "objects",
+      "kind": "block",
+      "label": "yellow column",
+      "block": 34,
+      "source": "World block 34",
+      "screen": 6,
+      "nativeBounds": {
+        "x": 144,
+        "y": 144,
+        "w": 8,
+        "h": 32
+      },
+      "notes": "",
+      "crop": {
+        "x": 138,
+        "y": 138,
+        "w": 20,
+        "h": 44
+      },
+      "file": "cards/block-34.png",
+      "sha256": "664a3b29acb9692098c97baf225f2a66b4f6f92944af145dacdeadab51f77729",
+      "visiblePixels": {
+        "original": 1024,
+        "modern": 1755
+      }
+    },
+    {
+      "id": "block-35",
+      "category": "objects",
+      "kind": "block",
+      "label": "small planet",
+      "block": 35,
+      "source": "World block 35",
+      "screen": 6,
+      "nativeBounds": {
+        "x": 8,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "notes": "",
+      "crop": {
+        "x": 2,
+        "y": -6,
+        "w": 28,
+        "h": 28
+      },
+      "file": "cards/block-35.png",
+      "sha256": "e003a319494b56f71274f4370ee61503689bc9153a33a2cb1371082512ac351f",
+      "visiblePixels": {
+        "original": 2674,
+        "modern": 2845
+      }
+    },
+    {
+      "id": "block-36",
+      "category": "objects",
+      "kind": "block",
+      "label": "small planet",
+      "block": 36,
+      "source": "World block 36",
+      "screen": 6,
+      "nativeBounds": {
+        "x": 200,
+        "y": 16,
+        "w": 24,
+        "h": 24
+      },
+      "notes": "",
+      "crop": {
+        "x": 194,
+        "y": 10,
+        "w": 36,
+        "h": 36
+      },
+      "file": "cards/block-36.png",
+      "sha256": "a812ec1097f65bc1e2b4c27be74ac8e96a569765dc00e0abb6fb1fd10d13d2f2",
+      "visiblePixels": {
+        "original": 3116,
+        "modern": 3877
+      }
+    },
+    {
+      "id": "block-37",
+      "category": "objects",
+      "kind": "block",
+      "label": "cyan planet",
+      "block": 37,
+      "source": "World block 37",
+      "screen": 6,
+      "nativeBounds": {
+        "x": 88,
+        "y": 24,
+        "w": 32,
+        "h": 32
+      },
+      "notes": "",
+      "crop": {
+        "x": 82,
+        "y": 18,
+        "w": 44,
+        "h": 44
+      },
+      "file": "cards/block-37.png",
+      "sha256": "1b69602d6b5526b612f7679ba711062a32f40688f4cd12511ebaa2f1ed5d2afc",
+      "visiblePixels": {
+        "original": 3979,
+        "modern": 4837
+      }
+    },
+    {
+      "id": "block-38",
+      "category": "objects",
+      "kind": "block",
+      "label": "white ground",
+      "block": 38,
+      "source": "World block 38",
+      "screen": 14,
+      "nativeBounds": {
+        "x": 0,
+        "y": 160,
+        "w": 256,
+        "h": 16
+      },
+      "notes": "64px repeating sample",
+      "crop": {
+        "x": -6,
+        "y": 154,
+        "w": 76,
+        "h": 28
+      },
+      "file": "cards/block-38.png",
+      "sha256": "2210cbaf9f80f99fe150f0363ec7f59ad118db0ab3b2776db5808ca565e99729",
+      "visiblePixels": {
+        "original": 2330,
+        "modern": 5134
+      }
+    },
+    {
+      "id": "block-40",
+      "category": "objects",
+      "kind": "block",
+      "label": "wagon",
+      "block": 40,
+      "source": "World block 40",
+      "screen": 23,
+      "nativeBounds": {
+        "x": 64,
+        "y": 104,
+        "w": 32,
+        "h": 40
+      },
+      "notes": "",
+      "crop": {
+        "x": 58,
+        "y": 98,
+        "w": 44,
+        "h": 52
+      },
+      "file": "cards/block-40.png",
+      "sha256": "3aa6923c34622267ab0a1615eb40cf3648d8fe6ee7dfc44c1bd44115c0ff3d01",
+      "visiblePixels": {
+        "original": 3946,
+        "modern": 5524
+      }
+    },
+    {
+      "id": "block-41",
+      "category": "objects",
+      "kind": "block",
+      "label": "red hill",
+      "block": 41,
+      "source": "World block 41",
+      "screen": 23,
+      "nativeBounds": {
+        "x": 192,
+        "y": 136,
+        "w": 48,
+        "h": 24
+      },
+      "notes": "",
+      "crop": {
+        "x": 186,
+        "y": 130,
+        "w": 60,
+        "h": 36
+      },
+      "file": "cards/block-41.png",
+      "sha256": "7fc80f6205738a5b696afa1061272c3a2bab9599d5b7bfbc7d050d1cf4efd968",
+      "visiblePixels": {
+        "original": 3754,
+        "modern": 5346
+      }
+    },
+    {
+      "id": "block-42",
+      "category": "objects",
+      "kind": "block",
+      "label": "stage gate",
+      "block": 42,
+      "source": "World block 42",
+      "screen": 25,
+      "nativeBounds": {
+        "x": 96,
+        "y": 32,
+        "w": 64,
+        "h": 120
+      },
+      "notes": "",
+      "crop": {
+        "x": 90,
+        "y": 26,
+        "w": 76,
+        "h": 132
+      },
+      "file": "cards/block-42.png",
+      "sha256": "c4d7ad4953c97cf0c71a0fa07e1f98bafbf5c1b73169fd4215ea5ef9b3ce6f4b",
+      "visiblePixels": {
+        "original": 2269,
+        "modern": 3245
+      }
+    },
+    {
+      "id": "block-43",
+      "category": "objects",
+      "kind": "block",
+      "label": "flash",
+      "block": 43,
+      "source": "World block 43",
+      "screen": 25,
+      "nativeBounds": {
+        "x": 64,
+        "y": 128,
+        "w": 24,
+        "h": 24
+      },
+      "notes": "",
+      "crop": {
+        "x": 58,
+        "y": 122,
+        "w": 36,
+        "h": 36
+      },
+      "file": "cards/block-43.png",
+      "sha256": "79faa015863a39faf0f970e204321cbeaccde9c5afc00757c39b5fc7075f7861",
+      "visiblePixels": {
+        "original": 2280,
+        "modern": 2209
+      }
+    },
+    {
+      "id": "block-44",
+      "category": "objects",
+      "kind": "block",
+      "label": "turret top",
+      "block": 44,
+      "source": "World block 44",
+      "screen": 24,
+      "nativeBounds": {
+        "x": 208,
+        "y": 120,
+        "w": 48,
+        "h": 16
+      },
+      "notes": "",
+      "crop": {
+        "x": 202,
+        "y": 114,
+        "w": 60,
+        "h": 28
+      },
+      "file": "cards/block-44.png",
+      "sha256": "f44bed23e5ea65437cf5069da388df4478144dc84e3db7cf1c1ea6f9e0baed9b",
+      "visiblePixels": {
+        "original": 2044,
+        "modern": 2808
+      }
+    },
+    {
+      "id": "block-45",
+      "category": "objects",
+      "kind": "block",
+      "label": "turret base",
+      "block": 45,
+      "source": "World block 45",
+      "screen": 24,
+      "nativeBounds": {
+        "x": 200,
+        "y": 136,
+        "w": 48,
+        "h": 16
+      },
+      "notes": "",
+      "crop": {
+        "x": 194,
+        "y": 130,
+        "w": 60,
+        "h": 28
+      },
+      "file": "cards/block-45.png",
+      "sha256": "e8d41077581a6206a38cdc267f37848f5a91a5d6658c347cd3f678f742750f82",
+      "visiblePixels": {
+        "original": 2385,
+        "modern": 3150
+      }
+    },
+    {
+      "id": "block-46",
+      "category": "objects",
+      "kind": "block",
+      "label": "mushroom",
+      "block": 46,
+      "source": "World block 46",
+      "screen": 26,
+      "nativeBounds": {
+        "x": 88,
+        "y": 120,
+        "w": 24,
+        "h": 32
+      },
+      "notes": "",
+      "crop": {
+        "x": 82,
+        "y": 114,
+        "w": 36,
+        "h": 44
+      },
+      "file": "cards/block-46.png",
+      "sha256": "fe7fd37aadcdd9f23001a81e6ee99b4c3a1be841af6c01bd552202e75ebfb3db",
+      "visiblePixels": {
+        "original": 2565,
+        "modern": 4011
+      }
+    },
+    {
+      "id": "block-47",
+      "category": "objects",
+      "kind": "block",
+      "label": "yellow barrel",
+      "block": 47,
+      "source": "World block 47",
+      "screen": 30,
+      "nativeBounds": {
+        "x": 48,
+        "y": 16,
+        "w": 24,
+        "h": 32
+      },
+      "notes": "",
+      "crop": {
+        "x": 42,
+        "y": 10,
+        "w": 36,
+        "h": 44
+      },
+      "file": "cards/block-47.png",
+      "sha256": "7d5bae1417699dd5ad2c7b24c820722c260e7f46f49b881580aa2ee6b2cce5cc",
+      "visiblePixels": {
+        "original": 2862,
+        "modern": 4637
+      }
+    },
+    {
+      "id": "block-48",
+      "category": "objects",
+      "kind": "block",
+      "label": "diagonal left",
+      "block": 48,
+      "source": "World block 48",
+      "screen": 26,
+      "nativeBounds": {
+        "x": 64,
+        "y": 24,
+        "w": 24,
+        "h": 24
+      },
+      "notes": "",
+      "crop": {
+        "x": 58,
+        "y": 18,
+        "w": 36,
+        "h": 36
+      },
+      "file": "cards/block-48.png",
+      "sha256": "e54a4fa12bfe403bc1e150ec51ec584399598ec58a67cbdf0211f1eb8aa2a582",
+      "visiblePixels": {
+        "original": 1712,
+        "modern": 2328
+      }
+    },
+    {
+      "id": "block-49",
+      "category": "objects",
+      "kind": "block",
+      "label": "diagonal right",
+      "block": 49,
+      "source": "World block 49",
+      "screen": 26,
+      "nativeBounds": {
+        "x": 16,
+        "y": 24,
+        "w": 24,
+        "h": 24
+      },
+      "notes": "",
+      "crop": {
+        "x": 10,
+        "y": 18,
+        "w": 36,
+        "h": 36
+      },
+      "file": "cards/block-49.png",
+      "sha256": "e32b07e5ceefdc142a1c8567677cd4eac4198fcef88292e3419c9d56f08afdd5",
+      "visiblePixels": {
+        "original": 1797,
+        "modern": 2328
+      }
+    },
+    {
+      "id": "block-50",
+      "category": "objects",
+      "kind": "block",
+      "label": "four barrels",
+      "block": 50,
+      "source": "World block 50",
+      "screen": 26,
+      "nativeBounds": {
+        "x": 40,
+        "y": 24,
+        "w": 24,
+        "h": 128
+      },
+      "notes": "",
+      "crop": {
+        "x": 34,
+        "y": 18,
+        "w": 36,
+        "h": 140
+      },
+      "file": "cards/block-50.png",
+      "sha256": "6afdc9947c6aed29632d451724b8afdb5e414f0c05a8c865f19dca3654215946",
+      "visiblePixels": {
+        "original": 1151,
+        "modern": 2163
+      }
+    },
+    {
+      "id": "block-51",
+      "category": "objects",
+      "kind": "block",
+      "label": "high voltage",
+      "block": 51,
+      "source": "World block 51",
+      "screen": 26,
+      "nativeBounds": {
+        "x": 88,
+        "y": 24,
+        "w": 64,
+        "h": 48
+      },
+      "notes": "",
+      "crop": {
+        "x": 82,
+        "y": 18,
+        "w": 76,
+        "h": 60
+      },
+      "file": "cards/block-51.png",
+      "sha256": "08c79e6d321767b97d15a39fe7c011a59faa4bb38f512c3f272c9d489a84edfe",
+      "visiblePixels": {
+        "original": 3710,
+        "modern": 5606
+      }
+    },
+    {
+      "id": "block-52",
+      "category": "objects",
+      "kind": "block",
+      "label": "yellow ground",
+      "block": 52,
+      "source": "World block 52",
+      "screen": 54,
+      "nativeBounds": {
+        "x": 0,
+        "y": 160,
+        "w": 256,
+        "h": 16
+      },
+      "notes": "64px repeating sample",
+      "crop": {
+        "x": -6,
+        "y": 154,
+        "w": 76,
+        "h": 28
+      },
+      "file": "cards/block-52.png",
+      "sha256": "7af58fba62908c7af318a7d1356ba7adb69a4090aa8e4d56fe83a1f655cabd8d",
+      "visiblePixels": {
+        "original": 2850,
+        "modern": 5134
+      }
+    },
+    {
+      "id": "block-53",
+      "category": "objects",
+      "kind": "block",
+      "label": "transparent column",
+      "block": 53,
+      "source": "World block 53",
+      "screen": 53,
+      "nativeBounds": {
+        "x": 88,
+        "y": 120,
+        "w": 24,
+        "h": 40
+      },
+      "notes": "",
+      "crop": {
+        "x": 82,
+        "y": 114,
+        "w": 36,
+        "h": 52
+      },
+      "file": "cards/block-53.png",
+      "sha256": "d16e844127b6120ba434c1fd89d0a70d97704a8b689b938d449cf91f9f04bab6",
+      "visiblePixels": {
+        "original": 2588,
+        "modern": 2600
+      }
+    },
+    {
+      "id": "block-54",
+      "category": "objects",
+      "kind": "block",
+      "label": "green ground",
+      "block": 54,
+      "source": "World block 54",
+      "screen": 67,
+      "nativeBounds": {
+        "x": 0,
+        "y": 160,
+        "w": 256,
+        "h": 16
+      },
+      "notes": "64px repeating sample",
+      "crop": {
+        "x": -6,
+        "y": 154,
+        "w": 76,
+        "h": 28
+      },
+      "file": "cards/block-54.png",
+      "sha256": "22836db384dd2cdd4ebebd6fb8ff55acc9758942b9054286c5c553bbd1cd5f8f",
+      "visiblePixels": {
+        "original": 2850,
+        "modern": 5134
+      }
+    },
+    {
+      "id": "block-55",
+      "category": "objects",
+      "kind": "block",
+      "label": "yellow brick",
+      "block": 55,
+      "source": "World block 55",
+      "screen": 70,
+      "nativeBounds": {
+        "x": 0,
+        "y": 144,
+        "w": 32,
+        "h": 8
+      },
+      "notes": "",
+      "crop": {
+        "x": -6,
+        "y": 138,
+        "w": 44,
+        "h": 20
+      },
+      "file": "cards/block-55.png",
+      "sha256": "3e5d9c23af25272ffabe468ed0a30b374dc51dbeaea6dc503e5a7583217c6e98",
+      "visiblePixels": {
+        "original": 1841,
+        "modern": 3598
+      }
+    },
+    {
+      "id": "block-58",
+      "category": "objects",
+      "kind": "block",
+      "label": "green ground",
+      "block": 58,
+      "source": "World block 58",
+      "screen": 77,
+      "nativeBounds": {
+        "x": 216,
+        "y": 152,
+        "w": 32,
+        "h": 24
+      },
+      "notes": "",
+      "crop": {
+        "x": 210,
+        "y": 146,
+        "w": 44,
+        "h": 36
+      },
+      "file": "cards/block-58.png",
+      "sha256": "99ab6432c8b85d5b4ec8d14f6d6ba954b1e924a35a210cac05f722e5d9a89eb5",
+      "visiblePixels": {
+        "original": 4771,
+        "modern": 9199
+      }
+    },
+    {
+      "id": "block-59",
+      "category": "objects",
+      "kind": "block",
+      "label": "green ground",
+      "block": 59,
+      "source": "World block 59",
+      "screen": 77,
+      "nativeBounds": {
+        "x": 104,
+        "y": 152,
+        "w": 32,
+        "h": 24
+      },
+      "notes": "",
+      "crop": {
+        "x": 98,
+        "y": 146,
+        "w": 44,
+        "h": 36
+      },
+      "file": "cards/block-59.png",
+      "sha256": "8cb2212b0a038a2571ed2b90023c4df500729906bed23bb3e50f3c57477ef178",
+      "visiblePixels": {
+        "original": 4756,
+        "modern": 9199
+      }
+    },
+    {
+      "id": "block-60",
+      "category": "objects",
+      "kind": "block",
+      "label": "green ground",
+      "block": 60,
+      "source": "World block 60",
+      "screen": 87,
+      "nativeBounds": {
+        "x": 0,
+        "y": 152,
+        "w": 256,
+        "h": 24
+      },
+      "notes": "64px repeating sample",
+      "crop": {
+        "x": -6,
+        "y": 146,
+        "w": 76,
+        "h": 36
+      },
+      "file": "cards/block-60.png",
+      "sha256": "b43b44d2b19883d9ffe4ad3a8f913b5ff8f80195461c2bf4b376e29b70964273",
+      "visiblePixels": {
+        "original": 4077,
+        "modern": 7691
+      }
+    },
+    {
+      "id": "block-61",
+      "category": "objects",
+      "kind": "block",
+      "label": "green ground",
+      "block": 61,
+      "source": "World block 61",
+      "screen": 78,
+      "nativeBounds": {
+        "x": 0,
+        "y": 152,
+        "w": 256,
+        "h": 24
+      },
+      "notes": "64px repeating sample",
+      "crop": {
+        "x": -6,
+        "y": 146,
+        "w": 76,
+        "h": 36
+      },
+      "file": "cards/block-61.png",
+      "sha256": "a86dea53195be3a19d2668d9fdf01fb3818af6fb3993e7f6e9814f3442f08310",
+      "visiblePixels": {
+        "original": 4074,
+        "modern": 7691
+      }
+    },
+    {
+      "id": "hero-normal-0",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Normal · walk 0",
+      "frame": 0,
+      "pose": "walk",
+      "phase": 0,
+      "armor": false,
+      "source": "Player frame 0",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-normal-0.png",
+      "sha256": "07d4e8ea19d6e05177fc2a91f7c8875bd7f9ba055c79fc21ff4cf55416fc10b0",
+      "visiblePixels": {
+        "original": 1719,
+        "modern": 1980
+      }
+    },
+    {
+      "id": "hero-normal-1",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Normal · walk 1",
+      "frame": 1,
+      "pose": "walk",
+      "phase": 0.1,
+      "armor": false,
+      "source": "Player frame 1",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-normal-1.png",
+      "sha256": "b6bb7b3e221dadbff355ff780be35f3cedfeda99abcf3b770f6cde2f6804c71c",
+      "visiblePixels": {
+        "original": 1606,
+        "modern": 1981
+      }
+    },
+    {
+      "id": "hero-normal-2",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Normal · walk 2",
+      "frame": 2,
+      "pose": "walk",
+      "phase": 0.2,
+      "armor": false,
+      "source": "Player frame 2",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-normal-2.png",
+      "sha256": "5d96d422c6e439cb361681e851632d6359ecead26dd4e2dcde68ca71bf452cb9",
+      "visiblePixels": {
+        "original": 1471,
+        "modern": 1804
+      }
+    },
+    {
+      "id": "hero-normal-3",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Normal · walk 3",
+      "frame": 3,
+      "pose": "walk",
+      "phase": 0.3,
+      "armor": false,
+      "source": "Player frame 3",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-normal-3.png",
+      "sha256": "6fa56f614ab09a0b7ec237b0bfb9b8ad7fcb56f0b192e6888fbad5b9ea787fc5",
+      "visiblePixels": {
+        "original": 1578,
+        "modern": 1887
+      }
+    },
+    {
+      "id": "hero-normal-4",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Normal · walk 4",
+      "frame": 4,
+      "pose": "walk",
+      "phase": 0.4,
+      "armor": false,
+      "source": "Player frame 4",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-normal-4.png",
+      "sha256": "fb4063f4adb8ce51591bd45579d2bae03843d980174bcc8967629248255d1dda",
+      "visiblePixels": {
+        "original": 1660,
+        "modern": 1934
+      }
+    },
+    {
+      "id": "hero-normal-5",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Normal · walk 5",
+      "frame": 5,
+      "pose": "walk",
+      "phase": 0.5,
+      "armor": false,
+      "source": "Player frame 5",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-normal-5.png",
+      "sha256": "8e428be2c1a4127a57d446b8f183c65fc3160f1ed5aa5bc20e2a80d54c59597d",
+      "visiblePixels": {
+        "original": 1731,
+        "modern": 1954
+      }
+    },
+    {
+      "id": "hero-normal-6",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Normal · walk 6",
+      "frame": 6,
+      "pose": "walk",
+      "phase": 0.6,
+      "armor": false,
+      "source": "Player frame 6",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-normal-6.png",
+      "sha256": "74fc675ed847365d88d2aa15282df123cee20595df94a30ceac70a91e00ceb82",
+      "visiblePixels": {
+        "original": 1625,
+        "modern": 1952
+      }
+    },
+    {
+      "id": "hero-normal-7",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Normal · walk 7",
+      "frame": 7,
+      "pose": "walk",
+      "phase": 0.7,
+      "armor": false,
+      "source": "Player frame 7",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-normal-7.png",
+      "sha256": "9a03c859cf9369c6a9dd549b71400be45f37b181f39c82df1e8ca709cba503dc",
+      "visiblePixels": {
+        "original": 1469,
+        "modern": 1786
+      }
+    },
+    {
+      "id": "hero-normal-8",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Normal · walk 8",
+      "frame": 8,
+      "pose": "walk",
+      "phase": 0.8,
+      "armor": false,
+      "source": "Player frame 8",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-normal-8.png",
+      "sha256": "4756fa9710a42fea609484f9e2be7e5a669c5306492b754e8b41fa5f3eb88b65",
+      "visiblePixels": {
+        "original": 1631,
+        "modern": 1934
+      }
+    },
+    {
+      "id": "hero-normal-9",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Normal · walk 9",
+      "frame": 9,
+      "pose": "walk",
+      "phase": 0.9,
+      "armor": false,
+      "source": "Player frame 9",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-normal-9.png",
+      "sha256": "feda6ce28759409a174d05ede42dd641001d5965f10ac83c9b7890e95da4b7c0",
+      "visiblePixels": {
+        "original": 1664,
+        "modern": 1967
+      }
+    },
+    {
+      "id": "hero-normal-10",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Normal · crouch",
+      "frame": 10,
+      "pose": "crouch",
+      "phase": 1,
+      "armor": false,
+      "source": "Player frame 10",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-normal-10.png",
+      "sha256": "ea1c7c2b7f2ac95ef0c03df7d513ac9fcbefedc949801c03d3359822b7f406b9",
+      "visiblePixels": {
+        "original": 1560,
+        "modern": 1905
+      }
+    },
+    {
+      "id": "hero-normal-11",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Normal · death",
+      "frame": 11,
+      "pose": "death",
+      "phase": 1.1,
+      "armor": false,
+      "source": "Player frame 11",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-normal-11.png",
+      "sha256": "0ffe5ef0c5035ad9d7c38e3736cee31f059a97f818ee5cc5203ad76fd3e1d75d",
+      "visiblePixels": {
+        "original": 1654,
+        "modern": 1926
+      }
+    },
+    {
+      "id": "hero-normal-idle",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Normal · idle",
+      "frame": 5,
+      "pose": "idle",
+      "phase": 0,
+      "armor": false,
+      "source": "Reuses player frame 5",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-normal-idle.png",
+      "sha256": "da3496f2b8c51ca6d980823bb9870504f77a798efcd861e701685b9491001bac",
+      "visiblePixels": {
+        "original": 1731,
+        "modern": 1930
+      }
+    },
+    {
+      "id": "hero-normal-jump",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Normal · jump",
+      "frame": 3,
+      "pose": "jump",
+      "phase": 0,
+      "armor": false,
+      "source": "Reuses player frame 3",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-normal-jump.png",
+      "sha256": "4a77853f37dd32b10c5fc0394950afc0bb62d8fce8b86f43161a98e2bfe66ee5",
+      "visiblePixels": {
+        "original": 1578,
+        "modern": 1951
+      }
+    },
+    {
+      "id": "hero-normal-fall",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Normal · fall",
+      "frame": 9,
+      "pose": "fall",
+      "phase": 0,
+      "armor": false,
+      "source": "Reuses player frame 9",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-normal-fall.png",
+      "sha256": "0a1fa71593def72e23068f692f4549514935cdc46f1c768d5b768439684b2b8f",
+      "visiblePixels": {
+        "original": 1664,
+        "modern": 1963
+      }
+    },
+    {
+      "id": "hero-armor-0",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Armored · walk 0",
+      "frame": 12,
+      "pose": "walk",
+      "phase": 0,
+      "armor": true,
+      "source": "Player frame 12",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-armor-0.png",
+      "sha256": "574c3da2232c7cbbc2fd9819e5e05b65d8e8d790dc1d75a8f4051f3d76355357",
+      "visiblePixels": {
+        "original": 1882,
+        "modern": 2017
+      }
+    },
+    {
+      "id": "hero-armor-1",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Armored · walk 1",
+      "frame": 13,
+      "pose": "walk",
+      "phase": 0.1,
+      "armor": true,
+      "source": "Player frame 13",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-armor-1.png",
+      "sha256": "20cea56a31bf6cc4ebadc34dfd1ba6e4f0d796242d43ad4f765754914baedda2",
+      "visiblePixels": {
+        "original": 1784,
+        "modern": 2028
+      }
+    },
+    {
+      "id": "hero-armor-2",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Armored · walk 2",
+      "frame": 14,
+      "pose": "walk",
+      "phase": 0.2,
+      "armor": true,
+      "source": "Player frame 14",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-armor-2.png",
+      "sha256": "a0d97149854b0ee16f5956bc464e2e826d2c3b26be63aaff8e5618f8e90f4e42",
+      "visiblePixels": {
+        "original": 1613,
+        "modern": 1843
+      }
+    },
+    {
+      "id": "hero-armor-3",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Armored · walk 3",
+      "frame": 15,
+      "pose": "walk",
+      "phase": 0.3,
+      "armor": true,
+      "source": "Player frame 15",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-armor-3.png",
+      "sha256": "8fb3988d2e9291d398ee39a489d8bbb12d1baf3f66f4d9b0b609dee551b9949c",
+      "visiblePixels": {
+        "original": 1751,
+        "modern": 1927
+      }
+    },
+    {
+      "id": "hero-armor-4",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Armored · walk 4",
+      "frame": 16,
+      "pose": "walk",
+      "phase": 0.4,
+      "armor": true,
+      "source": "Player frame 16",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-armor-4.png",
+      "sha256": "46dc840d16417fbe14bf52e600af071987278590010009ea81766674f67312cc",
+      "visiblePixels": {
+        "original": 1818,
+        "modern": 1979
+      }
+    },
+    {
+      "id": "hero-armor-5",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Armored · walk 5",
+      "frame": 17,
+      "pose": "walk",
+      "phase": 0.5,
+      "armor": true,
+      "source": "Player frame 17",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-armor-5.png",
+      "sha256": "5ccc7e13c7a80df586a67c0fbe6be48ec8a66d3f8f6e22d7dd6141c57ce5aeda",
+      "visiblePixels": {
+        "original": 1883,
+        "modern": 1992
+      }
+    },
+    {
+      "id": "hero-armor-6",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Armored · walk 6",
+      "frame": 18,
+      "pose": "walk",
+      "phase": 0.6,
+      "armor": true,
+      "source": "Player frame 18",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-armor-6.png",
+      "sha256": "adc06aedbe117af6b7b0e2d92c350c541e4c3a6d887a312deaf941239e7fafd7",
+      "visiblePixels": {
+        "original": 1803,
+        "modern": 1996
+      }
+    },
+    {
+      "id": "hero-armor-7",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Armored · walk 7",
+      "frame": 19,
+      "pose": "walk",
+      "phase": 0.7,
+      "armor": true,
+      "source": "Player frame 19",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-armor-7.png",
+      "sha256": "5be0a4e88486cbdf931011f81869d15081ee7892aa355bf9c1a1becdfe981841",
+      "visiblePixels": {
+        "original": 1623,
+        "modern": 1825
+      }
+    },
+    {
+      "id": "hero-armor-8",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Armored · walk 8",
+      "frame": 20,
+      "pose": "walk",
+      "phase": 0.8,
+      "armor": true,
+      "source": "Player frame 20",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-armor-8.png",
+      "sha256": "afb39c8a8d970510f67ffd8b39c5cc04f7a4eb3db4de94134b55535cfeff7278",
+      "visiblePixels": {
+        "original": 1814,
+        "modern": 1971
+      }
+    },
+    {
+      "id": "hero-armor-9",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Armored · walk 9",
+      "frame": 21,
+      "pose": "walk",
+      "phase": 0.9,
+      "armor": true,
+      "source": "Player frame 21",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-armor-9.png",
+      "sha256": "ac4f82e62d1ce448164dc6fc84d50f12c323c0e6992bc6259992a5bfd8f04d5a",
+      "visiblePixels": {
+        "original": 1831,
+        "modern": 2009
+      }
+    },
+    {
+      "id": "hero-armor-10",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Armored · crouch",
+      "frame": 22,
+      "pose": "crouch",
+      "phase": 1,
+      "armor": true,
+      "source": "Player frame 22",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-armor-10.png",
+      "sha256": "acfce1e2e525882971004d7188cb6303ed8b1bf30f2ea1ac59ed5a79037a6cab",
+      "visiblePixels": {
+        "original": 1687,
+        "modern": 1938
+      }
+    },
+    {
+      "id": "hero-armor-11",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Armored · death",
+      "frame": 23,
+      "pose": "death",
+      "phase": 1.1,
+      "armor": true,
+      "source": "Player frame 23",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-armor-11.png",
+      "sha256": "e8c442e91706ee2704d76ca9e578a47af6f3daf94166c5772ccae842d9a94324",
+      "visiblePixels": {
+        "original": 1785,
+        "modern": 1926
+      }
+    },
+    {
+      "id": "hero-armor-idle",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Armored · idle",
+      "frame": 17,
+      "pose": "idle",
+      "phase": 0,
+      "armor": true,
+      "source": "Reuses player frame 17",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-armor-idle.png",
+      "sha256": "b239543a1b5d224bf8a1c0c410aa66ea1809e01ace189dac1d883d39bf85aa0c",
+      "visiblePixels": {
+        "original": 1883,
+        "modern": 1974
+      }
+    },
+    {
+      "id": "hero-armor-jump",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Armored · jump",
+      "frame": 15,
+      "pose": "jump",
+      "phase": 0,
+      "armor": true,
+      "source": "Reuses player frame 15",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-armor-jump.png",
+      "sha256": "fba6314ce22b2f85939b0b38ceb3f885e0677ac5b915c08aa8cfa11e3353e510",
+      "visiblePixels": {
+        "original": 1751,
+        "modern": 1996
+      }
+    },
+    {
+      "id": "hero-armor-fall",
+      "category": "hero",
+      "kind": "hero",
+      "label": "Armored · fall",
+      "frame": 21,
+      "pose": "fall",
+      "phase": 0,
+      "armor": true,
+      "source": "Reuses player frame 21",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 44,
+        "h": 48
+      },
+      "file": "cards/hero-armor-fall.png",
+      "sha256": "feaa9fdc1ce1eeb0f29ca9ed745e4469373b015016fab2001cc7bb97d9cf1e12",
+      "visiblePixels": {
+        "original": 1831,
+        "modern": 2004
+      }
+    },
+    {
+      "id": "enemy-1-0",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "crescent craft · frame 0",
+      "base": 1,
+      "frame": 0,
+      "color": 69,
+      "source": "Small frame 1",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-1-0.png",
+      "sha256": "0895f353930115dd3a4889310dbd280e26babb19d91df33ab48cc62a66dfde3f",
+      "visiblePixels": {
+        "original": 1452,
+        "modern": 1422
+      }
+    },
+    {
+      "id": "enemy-1-1",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "crescent craft · frame 1",
+      "base": 1,
+      "frame": 1,
+      "color": 69,
+      "source": "Small frame 2",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-1-1.png",
+      "sha256": "8c3880a91a2fe54f100deb1e04407b7e3236f6da3898dd804f30077947f4b218",
+      "visiblePixels": {
+        "original": 1456,
+        "modern": 1424
+      }
+    },
+    {
+      "id": "enemy-1-2",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "crescent craft · frame 2",
+      "base": 1,
+      "frame": 2,
+      "color": 69,
+      "source": "Small frame 3",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-1-2.png",
+      "sha256": "5b6e0e36ca32dbd74e78f78fa1ce310b37954fe7acda9bd31093193d4bfcab58",
+      "visiblePixels": {
+        "original": 1460,
+        "modern": 1411
+      }
+    },
+    {
+      "id": "enemy-1-3",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "crescent craft · frame 3",
+      "base": 1,
+      "frame": 3,
+      "color": 69,
+      "source": "Small frame 4",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-1-3.png",
+      "sha256": "dff67ea150119c6196333eb3e1056c2d1eff780e2803bc9a3a37d393512ba0d0",
+      "visiblePixels": {
+        "original": 1456,
+        "modern": 1424
+      }
+    },
+    {
+      "id": "enemy-16-0",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "flying orb · frame 0",
+      "base": 16,
+      "frame": 0,
+      "color": 67,
+      "source": "Small frame 16",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-16-0.png",
+      "sha256": "f3d7374a1747bee9c1daaa5c4f323f6e50afc89208ece193e71e78b0d58551c1",
+      "visiblePixels": {
+        "original": 3040,
+        "modern": 3134
+      }
+    },
+    {
+      "id": "enemy-16-1",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "flying orb · frame 1",
+      "base": 16,
+      "frame": 1,
+      "color": 67,
+      "source": "Small frame 17",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-16-1.png",
+      "sha256": "9296abba1dd64e2098b2e4e89bdf3c465199ff9c80714291f1ddcf9b9f2567d6",
+      "visiblePixels": {
+        "original": 2128,
+        "modern": 2401
+      }
+    },
+    {
+      "id": "enemy-16-2",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "flying orb · frame 2",
+      "base": 16,
+      "frame": 2,
+      "color": 67,
+      "source": "Small frame 18",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-16-2.png",
+      "sha256": "d4eb3b49805992693991c80f0aa39dbff368073515aabfd9b349e0695e20006c",
+      "visiblePixels": {
+        "original": 1376,
+        "modern": 1769
+      }
+    },
+    {
+      "id": "enemy-16-3",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "flying orb · frame 3",
+      "base": 16,
+      "frame": 3,
+      "color": 67,
+      "source": "Small frame 19",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-16-3.png",
+      "sha256": "16da6c9da130525e8f69d744a32c7a5f7c00f348b8c04f66dfee6e1c93eb39e3",
+      "visiblePixels": {
+        "original": 2128,
+        "modern": 2410
+      }
+    },
+    {
+      "id": "enemy-20-0",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "barrel craft · frame 0",
+      "base": 20,
+      "frame": 0,
+      "color": 69,
+      "source": "Small frame 20",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-20-0.png",
+      "sha256": "91f5517946989a9ec90db25d830b582453c6fe596eeaf98bb18ad46171e1b595",
+      "visiblePixels": {
+        "original": 1853,
+        "modern": 1964
+      }
+    },
+    {
+      "id": "enemy-20-1",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "barrel craft · frame 1",
+      "base": 20,
+      "frame": 1,
+      "color": 69,
+      "source": "Small frame 21",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-20-1.png",
+      "sha256": "ce87a50b6a60ed447540fed81fc803bfa878b579093c4bc0d65477f15d59a3c1",
+      "visiblePixels": {
+        "original": 1872,
+        "modern": 1966
+      }
+    },
+    {
+      "id": "enemy-20-2",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "barrel craft · frame 2",
+      "base": 20,
+      "frame": 2,
+      "color": 69,
+      "source": "Small frame 22",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-20-2.png",
+      "sha256": "a47f3c28d76630445d6bd53f7b4c2dce0e3c8bae13331ef3ce3aa4027fb06369",
+      "visiblePixels": {
+        "original": 1872,
+        "modern": 1971
+      }
+    },
+    {
+      "id": "enemy-20-3",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "barrel craft · frame 3",
+      "base": 20,
+      "frame": 3,
+      "color": 69,
+      "source": "Small frame 23",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-20-3.png",
+      "sha256": "d4c3c7017b9f035c1cd6c3116052059ef20f6c00764d03dc2bfb4fd85838fdc9",
+      "visiblePixels": {
+        "original": 1872,
+        "modern": 1969
+      }
+    },
+    {
+      "id": "enemy-24-0",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "alien bell · frame 0",
+      "base": 24,
+      "frame": 0,
+      "color": 68,
+      "source": "Small frame 24",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-24-0.png",
+      "sha256": "b7e01adc28076145c38a6ec309cec0bab7dca37263df8ae058944dfaab8ce760",
+      "visiblePixels": {
+        "original": 1468,
+        "modern": 2152
+      }
+    },
+    {
+      "id": "enemy-24-1",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "alien bell · frame 1",
+      "base": 24,
+      "frame": 1,
+      "color": 68,
+      "source": "Small frame 25",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-24-1.png",
+      "sha256": "c4f4652ad23eed5e33f6cf5a3274141f68340113367f0f43a6aaa8da137543a5",
+      "visiblePixels": {
+        "original": 1436,
+        "modern": 2132
+      }
+    },
+    {
+      "id": "enemy-24-2",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "alien bell · frame 2",
+      "base": 24,
+      "frame": 2,
+      "color": 68,
+      "source": "Small frame 26",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-24-2.png",
+      "sha256": "74a69f504b515ccc793f5321335a0f837751f38721dd4a5a1d9c233c5221d94d",
+      "visiblePixels": {
+        "original": 1404,
+        "modern": 2150
+      }
+    },
+    {
+      "id": "enemy-24-3",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "alien bell · frame 3",
+      "base": 24,
+      "frame": 3,
+      "color": 68,
+      "source": "Small frame 27",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-24-3.png",
+      "sha256": "c4134890b85df1cc0e6f1165ce12497b508cf9f7af1806dafcabe92683d518b8",
+      "visiblePixels": {
+        "original": 1436,
+        "modern": 2152
+      }
+    },
+    {
+      "id": "enemy-37-0",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "turbine · frame 0",
+      "base": 37,
+      "frame": 0,
+      "color": 70,
+      "source": "Small frame 37",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-37-0.png",
+      "sha256": "3aeff7310ded4bffa9097720b5a3805a3c558c5fc1d99c765a28c81601ee42c1",
+      "visiblePixels": {
+        "original": 1520,
+        "modern": 1916
+      }
+    },
+    {
+      "id": "enemy-37-1",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "turbine · frame 1",
+      "base": 37,
+      "frame": 1,
+      "color": 70,
+      "source": "Small frame 38",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-37-1.png",
+      "sha256": "1dc10376a7f4996c2d709a29d4ba3ed63af31aef69f44b6f83e533c1b4ca3978",
+      "visiblePixels": {
+        "original": 1520,
+        "modern": 1905
+      }
+    },
+    {
+      "id": "enemy-37-2",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "turbine · frame 2",
+      "base": 37,
+      "frame": 2,
+      "color": 70,
+      "source": "Small frame 39",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-37-2.png",
+      "sha256": "500b96de1f9dcf5b22e8c2fba1fcbdeefd7b5b253298cf8806482c6594b53868",
+      "visiblePixels": {
+        "original": 1584,
+        "modern": 1908
+      }
+    },
+    {
+      "id": "enemy-37-3",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "turbine · frame 3",
+      "base": 37,
+      "frame": 3,
+      "color": 70,
+      "source": "Small frame 40",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-37-3.png",
+      "sha256": "81c089a874f97fa35ad8a7bfbf15e497787ee214dd1f95b659c33fe56650dc09",
+      "visiblePixels": {
+        "original": 1584,
+        "modern": 1917
+      }
+    },
+    {
+      "id": "enemy-41-0",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "interceptor · frame 0",
+      "base": 41,
+      "frame": 0,
+      "color": 66,
+      "source": "Small frame 41",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-41-0.png",
+      "sha256": "8f4e23fb2723904bb17f9cc56cb520b5137930f03fbe0693148569e11bbde209",
+      "visiblePixels": {
+        "original": 1680,
+        "modern": 1665
+      }
+    },
+    {
+      "id": "enemy-41-1",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "interceptor · frame 1",
+      "base": 41,
+      "frame": 1,
+      "color": 66,
+      "source": "Small frame 42",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-41-1.png",
+      "sha256": "e4ae4b020196d9171788db62c34b462d1401ee6e7f4581b8bb4a2dff3ddb83c0",
+      "visiblePixels": {
+        "original": 1680,
+        "modern": 1665
+      }
+    },
+    {
+      "id": "enemy-41-2",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "interceptor · frame 2",
+      "base": 41,
+      "frame": 2,
+      "color": 66,
+      "source": "Small frame 43",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-41-2.png",
+      "sha256": "ce7e34264e081d23b2352f86c7afcf0551c67fd10f7729b22a0c1fffd985c907",
+      "visiblePixels": {
+        "original": 1680,
+        "modern": 1665
+      }
+    },
+    {
+      "id": "enemy-41-3",
+      "category": "enemies",
+      "kind": "enemy",
+      "label": "interceptor · frame 3",
+      "base": 41,
+      "frame": 3,
+      "color": 66,
+      "source": "Small frame 44",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 32,
+        "h": 32
+      },
+      "file": "cards/enemy-41-3.png",
+      "sha256": "e32713cfbfdf826c8ff480acd4e4742aa6acb9da17cf09744c8b457ac5c415f5",
+      "visiblePixels": {
+        "original": 1680,
+        "modern": 1665
+      }
+    },
+    {
+      "id": "projectile-sphere",
+      "category": "projectiles",
+      "kind": "sphere",
+      "label": "generator sphere · unmasked",
+      "source": "Shifted sprite 7, 8×8",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 24,
+        "h": 24
+      },
+      "file": "cards/projectile-sphere.png",
+      "sha256": "30f1ef5c1f52fa46865ad22d82db283b71f46a6d851987667c009ab3eb052fd7",
+      "visiblePixels": {
+        "original": 1444,
+        "modern": 1272
+      }
+    },
+    {
+      "id": "projectile-killer",
+      "category": "projectiles",
+      "kind": "killer",
+      "label": "pursuer · masked",
+      "source": "Small frame 36, 16×16",
+      "notes": "",
+      "crop": {
+        "x": 54,
+        "y": 54,
+        "w": 36,
+        "h": 36
+      },
+      "file": "cards/projectile-killer.png",
+      "sha256": "9bfcd8d2705f2916b45c1b7033c220e0e204c9dead19d751473d4925a714246c",
+      "visiblePixels": {
+        "original": 1407,
+        "modern": 2036
+      }
+    },
+    {
+      "id": "projectile-0",
+      "category": "projectiles",
+      "kind": "rocket",
+      "frame": 0,
+      "label": "player rocket right",
+      "angle": 0,
+      "homing": false,
+      "player": true,
+      "source": "Shifted sprite 0",
+      "notes": "",
+      "crop": {
+        "x": 50,
+        "y": 50,
+        "w": 44,
+        "h": 36
+      },
+      "file": "cards/projectile-0.png",
+      "sha256": "7f83126dcb08c904de2a5701a9524623b203c5603ff2392c224589f509b100eb",
+      "visiblePixels": {
+        "original": 230,
+        "modern": 459
+      }
+    },
+    {
+      "id": "projectile-1",
+      "category": "projectiles",
+      "kind": "rocket",
+      "frame": 1,
+      "label": "player rocket left",
+      "angle": 3.141592653589793,
+      "homing": false,
+      "player": true,
+      "source": "Shifted sprite 1",
+      "notes": "",
+      "crop": {
+        "x": 50,
+        "y": 50,
+        "w": 44,
+        "h": 36
+      },
+      "file": "cards/projectile-1.png",
+      "sha256": "caffb6a8b9a117821cd5de923c29dae6269681fe04c14d33eacd4a90b4ee017b",
+      "visiblePixels": {
+        "original": 258,
+        "modern": 460
+      }
+    },
+    {
+      "id": "projectile-8",
+      "category": "projectiles",
+      "kind": "rocket",
+      "frame": 8,
+      "label": "launcher missile",
+      "angle": 3.141592653589793,
+      "homing": false,
+      "player": false,
+      "source": "Shifted sprite 8",
+      "notes": "",
+      "crop": {
+        "x": 50,
+        "y": 50,
+        "w": 44,
+        "h": 36
+      },
+      "file": "cards/projectile-8.png",
+      "sha256": "703ce70d7039d4bc737b98cb34d230a46daf9013c881c4f9fbb2ef6e421aa70d",
+      "visiblePixels": {
+        "original": 219,
+        "modern": 460
+      }
+    },
+    {
+      "id": "projectile-10",
+      "category": "projectiles",
+      "kind": "rocket",
+      "frame": 10,
+      "label": "homing missile · fins folded",
+      "angle": 3.141592653589793,
+      "homing": true,
+      "player": false,
+      "source": "Small frame 10",
+      "notes": "",
+      "crop": {
+        "x": 50,
+        "y": 50,
+        "w": 44,
+        "h": 36
+      },
+      "file": "cards/projectile-10.png",
+      "sha256": "c4a6280a5ea8f44e7621b2fc348acf7179b040a77850ad5c5b7f9f5364a57312",
+      "visiblePixels": {
+        "original": 646,
+        "modern": 807
+      }
+    },
+    {
+      "id": "projectile-11",
+      "category": "projectiles",
+      "kind": "rocket",
+      "frame": 11,
+      "label": "homing missile · fins open",
+      "angle": 3.141592653589793,
+      "homing": true,
+      "player": false,
+      "source": "Small frame 11",
+      "notes": "",
+      "crop": {
+        "x": 50,
+        "y": 50,
+        "w": 44,
+        "h": 36
+      },
+      "file": "cards/projectile-11.png",
+      "sha256": "1622e461a069913fb7fd1d02b8a48d1a7d2c00cc08658fe1b98eb1422a60eb09",
+      "visiblePixels": {
+        "original": 958,
+        "modern": 1153
+      }
+    },
+    {
+      "id": "blaster",
+      "category": "projectiles",
+      "kind": "bullet",
+      "label": "blaster shot",
+      "source": "Original 8×1 bitmap",
+      "notes": "",
+      "crop": {
+        "x": 52,
+        "y": 56,
+        "w": 32,
+        "h": 20
+      },
+      "file": "cards/blaster.png",
+      "sha256": "dfda22be616042cb8ac27f27f62604540c7421dcf9643a15cb2e5e2dd5cb1ff3",
+      "visiblePixels": {
+        "original": 155,
+        "modern": 395
+      }
+    },
+    {
+      "id": "enemy-shot",
+      "category": "projectiles",
+      "kind": "enemyBullet",
+      "label": "enemy shot",
+      "source": "Original 2×2 shot",
+      "notes": "",
+      "crop": {
+        "x": 52,
+        "y": 56,
+        "w": 32,
+        "h": 20
+      },
+      "file": "cards/enemy-shot.png",
+      "sha256": "560c04578f96866336f5db2e696a81121daaef5f59c0f067581d9c2e65e030ad",
+      "visiblePixels": {
+        "original": 100,
+        "modern": 208
+      }
+    },
+    {
+      "id": "fixture-barrel-0",
+      "category": "fixtures",
+      "kind": "barrel",
+      "phase": 0,
+      "label": "turret recoil · phase 0",
+      "source": "Turret frame 0",
+      "notes": "",
+      "crop": {
+        "x": 60,
+        "y": 60,
+        "w": 28,
+        "h": 16
+      },
+      "file": "cards/fixture-barrel-0.png",
+      "sha256": "a05679ce655517da1556e9634ae03fb251937530561c51c0e574d6e0eadb5f70",
+      "visiblePixels": {
+        "original": 1194,
+        "modern": 4518
+      }
+    },
+    {
+      "id": "fixture-barrel-1",
+      "category": "fixtures",
+      "kind": "barrel",
+      "phase": 1,
+      "label": "turret recoil · phase 1",
+      "source": "Turret frame 1",
+      "notes": "",
+      "crop": {
+        "x": 60,
+        "y": 60,
+        "w": 28,
+        "h": 16
+      },
+      "file": "cards/fixture-barrel-1.png",
+      "sha256": "6f4e067f528363418cfc6eee016d0a7965e755d6345c360fc8be512a3d76169f",
+      "visiblePixels": {
+        "original": 1128,
+        "modern": 4272
+      }
+    },
+    {
+      "id": "fixture-barrel-2",
+      "category": "fixtures",
+      "kind": "barrel",
+      "phase": 2,
+      "label": "turret recoil · phase 2",
+      "source": "Turret frame 2",
+      "notes": "",
+      "crop": {
+        "x": 60,
+        "y": 60,
+        "w": 28,
+        "h": 16
+      },
+      "file": "cards/fixture-barrel-2.png",
+      "sha256": "aa35c62bcd7ee3bf0987733d73cb256068b57a2bfbc8585ee23e556eb06dcd4e",
+      "visiblePixels": {
+        "original": 1074,
+        "modern": 3972
+      }
+    },
+    {
+      "id": "fixture-barrel-3",
+      "category": "fixtures",
+      "kind": "barrel",
+      "phase": 3,
+      "label": "turret recoil · phase 3",
+      "source": "Turret frame 3",
+      "notes": "",
+      "crop": {
+        "x": 60,
+        "y": 60,
+        "w": 28,
+        "h": 16
+      },
+      "file": "cards/fixture-barrel-3.png",
+      "sha256": "fe0c2afff4abb4e3abf979f9f4b242ccd40a423886852f601b5fcc40b78ba8db",
+      "visiblePixels": {
+        "original": 1002,
+        "modern": 3677
+      }
+    },
+    {
+      "id": "fixture-barrel-4",
+      "category": "fixtures",
+      "kind": "barrel",
+      "phase": 4,
+      "label": "turret recoil · phase 4",
+      "source": "Turret frame 4",
+      "notes": "",
+      "crop": {
+        "x": 60,
+        "y": 60,
+        "w": 28,
+        "h": 16
+      },
+      "file": "cards/fixture-barrel-4.png",
+      "sha256": "adc5479e0cc5cc0f873b6a624d35a20f631b08bf3e852f04cce8069306682f2f",
+      "visiblePixels": {
+        "original": 961,
+        "modern": 3413
+      }
+    },
+    {
+      "id": "fixture-barrel-5",
+      "category": "fixtures",
+      "kind": "barrel",
+      "phase": 5,
+      "label": "turret recoil · phase 5",
+      "source": "Turret frame 5",
+      "notes": "",
+      "crop": {
+        "x": 60,
+        "y": 60,
+        "w": 28,
+        "h": 16
+      },
+      "file": "cards/fixture-barrel-5.png",
+      "sha256": "653ae623dde98fe69d2d402add5b63ae937275acdccbbeba5343eaaa07741341",
+      "visiblePixels": {
+        "original": 889,
+        "modern": 3103
+      }
+    },
+    {
+      "id": "fixture-barrel-6",
+      "category": "fixtures",
+      "kind": "barrel",
+      "phase": 6,
+      "label": "turret recoil · phase 6",
+      "source": "Turret frame 6",
+      "notes": "",
+      "crop": {
+        "x": 60,
+        "y": 60,
+        "w": 28,
+        "h": 16
+      },
+      "file": "cards/fixture-barrel-6.png",
+      "sha256": "31beb02f2e193d84207beaab95dd08cfbc1fcd8acd89e2f4d159105a1eabc1b2",
+      "visiblePixels": {
+        "original": 858,
+        "modern": 2880
+      }
+    },
+    {
+      "id": "fixture-barrel-7",
+      "category": "fixtures",
+      "kind": "barrel",
+      "phase": 7,
+      "label": "turret recoil · phase 7",
+      "source": "Turret frame 7",
+      "notes": "",
+      "crop": {
+        "x": 60,
+        "y": 60,
+        "w": 28,
+        "h": 16
+      },
+      "file": "cards/fixture-barrel-7.png",
+      "sha256": "44c892e206f4ab1b2a7e01316b7ac65afb9616b598a8f994db7c75ba03997eca",
+      "visiblePixels": {
+        "original": 804,
+        "modern": 2616
+      }
+    },
+    {
+      "id": "fixture-barrel-8",
+      "category": "fixtures",
+      "kind": "barrel",
+      "phase": 8,
+      "label": "turret recoil · phase 8",
+      "source": "Turret frame 0",
+      "notes": "",
+      "crop": {
+        "x": 60,
+        "y": 60,
+        "w": 28,
+        "h": 16
+      },
+      "file": "cards/fixture-barrel-8.png",
+      "sha256": "7a1ce4ad65826fee8ea73e6a6332beda7a5e643ec19e07dc4cec66a8d6e8eeca",
+      "visiblePixels": {
+        "original": 1194,
+        "modern": 4518
+      }
+    },
+    {
+      "id": "fixture-torch-0",
+      "category": "fixtures",
+      "kind": "torch",
+      "phase": 0,
+      "label": "ship exhaust · phase 0",
+      "source": "Torch frame 0",
+      "notes": "",
+      "crop": {
+        "x": 58,
+        "y": 60,
+        "w": 20,
+        "h": 28
+      },
+      "file": "cards/fixture-torch-0.png",
+      "sha256": "2bc94648289429adaa6b707cb4fb8324e30757fa416907b15798f04484db1edf",
+      "visiblePixels": {
+        "original": 258,
+        "modern": 1072
+      }
+    },
+    {
+      "id": "fixture-torch-1",
+      "category": "fixtures",
+      "kind": "torch",
+      "phase": 1,
+      "label": "ship exhaust · phase 1",
+      "source": "Torch frame 1",
+      "notes": "",
+      "crop": {
+        "x": 58,
+        "y": 60,
+        "w": 20,
+        "h": 28
+      },
+      "file": "cards/fixture-torch-1.png",
+      "sha256": "696cf542c12828897466c847164a3a276993bb8cf81de2cae438cb57e0f2308a",
+      "visiblePixels": {
+        "original": 341,
+        "modern": 1081
+      }
+    },
+    {
+      "id": "fixture-torch-2",
+      "category": "fixtures",
+      "kind": "torch",
+      "phase": 2,
+      "label": "ship exhaust · phase 2",
+      "source": "Torch frame 2",
+      "notes": "",
+      "crop": {
+        "x": 58,
+        "y": 60,
+        "w": 20,
+        "h": 28
+      },
+      "file": "cards/fixture-torch-2.png",
+      "sha256": "54c916207519a5b22bd1c3362a12f1832f68dfd5aca10ffb0ba114b7e3dd5868",
+      "visiblePixels": {
+        "original": 532,
+        "modern": 1076
+      }
+    },
+    {
+      "id": "fixture-mine-0",
+      "category": "fixtures",
+      "kind": "mine",
+      "phase": 0,
+      "label": "spent mine flame · phase 0",
+      "source": "Mine frame 0",
+      "notes": "Same fixture anchor; current flame height preserved",
+      "crop": {
+        "x": 58,
+        "y": 48,
+        "w": 28,
+        "h": 32
+      },
+      "file": "cards/fixture-mine-0.png",
+      "sha256": "0bd3da59ca12bddb626111ed1acbf2247ab49fb59b48524a7fc22ef3a5e3666d",
+      "visiblePixels": {
+        "original": 688,
+        "modern": 308
+      }
+    },
+    {
+      "id": "fixture-mine-1",
+      "category": "fixtures",
+      "kind": "mine",
+      "phase": 1,
+      "label": "spent mine flame · phase 1",
+      "source": "Mine frame 1",
+      "notes": "Same fixture anchor; current flame height preserved",
+      "crop": {
+        "x": 58,
+        "y": 48,
+        "w": 28,
+        "h": 32
+      },
+      "file": "cards/fixture-mine-1.png",
+      "sha256": "5236412b5d04709255cb83e291beadd5cb8ecf4c97b430849e219927358b97dc",
+      "visiblePixels": {
+        "original": 336,
+        "modern": 292
+      }
+    },
+    {
+      "id": "fixture-wave-0",
+      "category": "fixtures",
+      "kind": "wave",
+      "phase": 0,
+      "label": "high voltage arc · phase 0",
+      "source": "Small frames 28 / 29",
+      "notes": "",
+      "crop": {
+        "x": 58,
+        "y": 58,
+        "w": 44,
+        "h": 28
+      },
+      "file": "cards/fixture-wave-0.png",
+      "sha256": "a272f1e9809f5328d958e7cce216234e2479c7c3b499d64775933f2ddcd03b2c",
+      "visiblePixels": {
+        "original": 740,
+        "modern": 705
+      }
+    },
+    {
+      "id": "fixture-wave-1",
+      "category": "fixtures",
+      "kind": "wave",
+      "phase": 1,
+      "label": "high voltage arc · phase 1",
+      "source": "Small frames 29 / 30",
+      "notes": "",
+      "crop": {
+        "x": 58,
+        "y": 58,
+        "w": 44,
+        "h": 28
+      },
+      "file": "cards/fixture-wave-1.png",
+      "sha256": "0e2ae5bd9f355bbecbaf8daf663fe627c2b02c2afa552e640238024c723f84fa",
+      "visiblePixels": {
+        "original": 797,
+        "modern": 717
+      }
+    },
+    {
+      "id": "fixture-wave-2",
+      "category": "fixtures",
+      "kind": "wave",
+      "phase": 2,
+      "label": "high voltage arc · phase 2",
+      "source": "Small frames 30 / 31",
+      "notes": "",
+      "crop": {
+        "x": 58,
+        "y": 58,
+        "w": 44,
+        "h": 28
+      },
+      "file": "cards/fixture-wave-2.png",
+      "sha256": "15a9c200998def52951279c8d40da45473681e5191e35771b262363b548cc949",
+      "visiblePixels": {
+        "original": 813,
+        "modern": 731
+      }
+    },
+    {
+      "id": "fixture-wave-3",
+      "category": "fixtures",
+      "kind": "wave",
+      "phase": 3,
+      "label": "high voltage arc · phase 3",
+      "source": "Small frames 31 / 32",
+      "notes": "",
+      "crop": {
+        "x": 58,
+        "y": 58,
+        "w": 44,
+        "h": 28
+      },
+      "file": "cards/fixture-wave-3.png",
+      "sha256": "8125607fb4c1d7c5fc57eb423e06c9f06fb40f55c990604b67ebccc411909811",
+      "visiblePixels": {
+        "original": 775,
+        "modern": 747
+      }
+    },
+    {
+      "id": "fixture-beam",
+      "category": "fixtures",
+      "kind": "beam",
+      "label": "vertical energy beam",
+      "source": "Repeating original beam glyph",
+      "notes": "",
+      "crop": {
+        "x": 56,
+        "y": 56,
+        "w": 24,
+        "h": 48
+      },
+      "file": "cards/fixture-beam.png",
+      "sha256": "dbf6d4dd4699a637740a3cd0539dea915458a48fbb0bf57bc645f187980457cf",
+      "visiblePixels": {
+        "original": 840,
+        "modern": 1864
+      }
+    },
+    {
+      "id": "fixture-pump-0",
+      "category": "fixtures",
+      "kind": "pump",
+      "phase": 0,
+      "label": "retracting pump · pose 0",
+      "source": "Player frame 24 (moving fixture)",
+      "notes": "Shared source body; movement comes from model offset",
+      "crop": {
+        "x": 58,
+        "y": 58,
+        "w": 36,
+        "h": 76
+      },
+      "file": "cards/fixture-pump-0.png",
+      "sha256": "5c0e5217b1f0305b7c67825dd5a3eafe3131fce098d4f01911ecb54eafb95bfb",
+      "visiblePixels": {
+        "original": 792,
+        "modern": 1134
+      }
+    },
+    {
+      "id": "fixture-pump-1",
+      "category": "fixtures",
+      "kind": "pump",
+      "phase": 1,
+      "label": "retracting pump · pose 1",
+      "source": "Player frame 24 (moving fixture)",
+      "notes": "Shared source body; movement comes from model offset",
+      "crop": {
+        "x": 58,
+        "y": 58,
+        "w": 36,
+        "h": 76
+      },
+      "file": "cards/fixture-pump-1.png",
+      "sha256": "e4e7a11d4148891badfc8b65ec77a9201d3d37153f172cb2d560eb54edddd04b",
+      "visiblePixels": {
+        "original": 842,
+        "modern": 1137
+      }
+    },
+    {
+      "id": "fixture-pump-2",
+      "category": "fixtures",
+      "kind": "pump",
+      "phase": 2,
+      "label": "retracting pump · pose 2",
+      "source": "Player frame 24 (moving fixture)",
+      "notes": "Shared source body; movement comes from model offset",
+      "crop": {
+        "x": 58,
+        "y": 58,
+        "w": 36,
+        "h": 76
+      },
+      "file": "cards/fixture-pump-2.png",
+      "sha256": "08eb8c3b3723fa35c154f76fec65cfe2e23d5ed6ba848afc48abf60073cd6e95",
+      "visiblePixels": {
+        "original": 794,
+        "modern": 1135
+      }
+    },
+    {
+      "id": "fixture-lamp-0",
+      "category": "fixtures",
+      "kind": "lamp",
+      "phase": 0,
+      "label": "fixture lamp · color 0",
+      "source": "Original fixture glyph + animated attribute",
+      "notes": "",
+      "crop": {
+        "x": 58,
+        "y": 58,
+        "w": 20,
+        "h": 20
+      },
+      "file": "cards/fixture-lamp-0.png",
+      "sha256": "f9555bff59414e148e64716577240a1ae842e8bd17271053655c95727fc456c3",
+      "visiblePixels": {
+        "original": 228,
+        "modern": 1180
+      }
+    },
+    {
+      "id": "fixture-lamp-1",
+      "category": "fixtures",
+      "kind": "lamp",
+      "phase": 1,
+      "label": "fixture lamp · color 1",
+      "source": "Original fixture glyph + animated attribute",
+      "notes": "",
+      "crop": {
+        "x": 58,
+        "y": 58,
+        "w": 20,
+        "h": 20
+      },
+      "file": "cards/fixture-lamp-1.png",
+      "sha256": "661b5c1fc7cb888b4692870e0b48e48317c16b0d077c205597902e71d465b94b",
+      "visiblePixels": {
+        "original": 228,
+        "modern": 1180
+      }
+    },
+    {
+      "id": "fixture-lamp-2",
+      "category": "fixtures",
+      "kind": "lamp",
+      "phase": 2,
+      "label": "fixture lamp · color 2",
+      "source": "Original fixture glyph + animated attribute",
+      "notes": "",
+      "crop": {
+        "x": 58,
+        "y": 58,
+        "w": 20,
+        "h": 20
+      },
+      "file": "cards/fixture-lamp-2.png",
+      "sha256": "0b29cb61612181899df81ed7127e6fb811d63ea738f9f35da2b73ed487fa4e69",
+      "visiblePixels": {
+        "original": 228,
+        "modern": 1180
+      }
+    },
+    {
+      "id": "fixture-lamp-3",
+      "category": "fixtures",
+      "kind": "lamp",
+      "phase": 3,
+      "label": "fixture lamp · color 3",
+      "source": "Original fixture glyph + animated attribute",
+      "notes": "",
+      "crop": {
+        "x": 58,
+        "y": 58,
+        "w": 20,
+        "h": 20
+      },
+      "file": "cards/fixture-lamp-3.png",
+      "sha256": "44d2a33c74dd14f752e11fd435fb448df3b8b560482a2d5f9dbdb2426aa52597",
+      "visiblePixels": {
+        "original": 228,
+        "modern": 1180
+      }
+    },
+    {
+      "id": "effect-small-0",
+      "category": "effects",
+      "kind": "effect",
+      "age": 0,
+      "large": false,
+      "label": "small explosion · tick 0",
+      "source": "Shifted sprite 3",
+      "notes": "Modern continuous effect sampled at same tick",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/effect-small-0.png",
+      "sha256": "1bed0ef1b1eee26a7c8a62b0a52cfc3a9a86fc61d83e207821dbe3e399f5b669",
+      "visiblePixels": {
+        "original": 64,
+        "modern": 259
+      }
+    },
+    {
+      "id": "effect-small-1",
+      "category": "effects",
+      "kind": "effect",
+      "age": 1,
+      "large": false,
+      "label": "small explosion · tick 1",
+      "source": "Shifted sprite 4",
+      "notes": "Modern continuous effect sampled at same tick",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/effect-small-1.png",
+      "sha256": "67e2826f08e850211629c49b63503597f56f94319649cc0d4e364be0000a4193",
+      "visiblePixels": {
+        "original": 44,
+        "modern": 275
+      }
+    },
+    {
+      "id": "effect-small-2",
+      "category": "effects",
+      "kind": "effect",
+      "age": 2,
+      "large": false,
+      "label": "small explosion · tick 2",
+      "source": "Shifted sprite 5",
+      "notes": "Modern continuous effect sampled at same tick",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/effect-small-2.png",
+      "sha256": "9e83792705aaa9d85299e57868180b3760a464ef187fc6c76f43c9b9d8d9674a",
+      "visiblePixels": {
+        "original": 24,
+        "modern": 311
+      }
+    },
+    {
+      "id": "effect-small-3",
+      "category": "effects",
+      "kind": "effect",
+      "age": 3,
+      "large": false,
+      "label": "small explosion · tick 3",
+      "source": "Shifted sprite 3",
+      "notes": "Modern continuous effect sampled at same tick",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/effect-small-3.png",
+      "sha256": "69c41e146503b2b2f1a893f2f45d39f4531c5a2691a021d770c5b9648449ddf3",
+      "visiblePixels": {
+        "original": 64,
+        "modern": 345
+      }
+    },
+    {
+      "id": "effect-small-4",
+      "category": "effects",
+      "kind": "effect",
+      "age": 4,
+      "large": false,
+      "label": "small explosion · tick 4",
+      "source": "Shifted sprite 5",
+      "notes": "Modern continuous effect sampled at same tick",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/effect-small-4.png",
+      "sha256": "1faf2d11a0d4aae8f3d758a53198f5c60f2e0f28981d11693415c71ae114bba3",
+      "visiblePixels": {
+        "original": 24,
+        "modern": 367
+      }
+    },
+    {
+      "id": "effect-small-5",
+      "category": "effects",
+      "kind": "effect",
+      "age": 5,
+      "large": false,
+      "label": "small explosion · tick 5",
+      "source": "Shifted sprite 4",
+      "notes": "Modern continuous effect sampled at same tick",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/effect-small-5.png",
+      "sha256": "a6a0ecda58b62b3688fa71f97ce4acfbcee2d9ac2b5aced48936008151e980b2",
+      "visiblePixels": {
+        "original": 44,
+        "modern": 362
+      }
+    },
+    {
+      "id": "effect-small-6",
+      "category": "effects",
+      "kind": "effect",
+      "age": 6,
+      "large": false,
+      "label": "small explosion · tick 6",
+      "source": "Shifted sprite 5",
+      "notes": "Modern continuous effect sampled at same tick",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/effect-small-6.png",
+      "sha256": "c83357659608df4cca47f240a61b2d0f9c79f313f7bf50e34e7e138d138d5353",
+      "visiblePixels": {
+        "original": 24,
+        "modern": 328
+      }
+    },
+    {
+      "id": "effect-small-7",
+      "category": "effects",
+      "kind": "effect",
+      "age": 7,
+      "large": false,
+      "label": "small explosion · tick 7",
+      "source": "Shifted sprite 5",
+      "notes": "Modern continuous effect sampled at same tick",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/effect-small-7.png",
+      "sha256": "e1fc6b6d85678d0cc02b04c19939ad6c36df390afe436b43fd41ef16f79f30ca",
+      "visiblePixels": {
+        "original": 24,
+        "modern": 276
+      }
+    },
+    {
+      "id": "effect-small-8",
+      "category": "effects",
+      "kind": "effect",
+      "age": 8,
+      "large": false,
+      "label": "small explosion · tick 8",
+      "source": "Shifted sprite 5",
+      "notes": "Modern continuous effect sampled at same tick",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/effect-small-8.png",
+      "sha256": "c09e3f7619b9f16d8b49e8613a684953d9abb667cc44b4abc3f50827f8e63f12",
+      "visiblePixels": {
+        "original": 24,
+        "modern": 222
+      }
+    },
+    {
+      "id": "effect-small-9",
+      "category": "effects",
+      "kind": "effect",
+      "age": 9,
+      "large": false,
+      "label": "small explosion · tick 9",
+      "source": "Shifted sprite 6",
+      "notes": "Modern continuous effect sampled at same tick",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/effect-small-9.png",
+      "sha256": "249f31322979d87ef9a881f82be35f3ea7fb6b017d6c57a2cdb6dfdb0d0a7f6c",
+      "visiblePixels": {
+        "original": 0,
+        "modern": 164
+      }
+    },
+    {
+      "id": "effect-large-0",
+      "category": "effects",
+      "kind": "effect",
+      "age": 0,
+      "large": true,
+      "label": "large explosion · tick 0",
+      "source": "Small frame 0",
+      "notes": "Modern continuous effect sampled at same tick",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/effect-large-0.png",
+      "sha256": "da41c93a553ed7c654528cb14f7f25153a3e229d6b288a1726fae27c066acdc0",
+      "visiblePixels": {
+        "original": 0,
+        "modern": 259
+      }
+    },
+    {
+      "id": "effect-large-1",
+      "category": "effects",
+      "kind": "effect",
+      "age": 1,
+      "large": true,
+      "label": "large explosion · tick 1",
+      "source": "Small frame 1",
+      "notes": "Modern continuous effect sampled at same tick",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/effect-large-1.png",
+      "sha256": "d91c07fc6cfa18c7fd96c5fec8473f64f0bdb274924167af0ae1d338926b86aa",
+      "visiblePixels": {
+        "original": 376,
+        "modern": 275
+      }
+    },
+    {
+      "id": "effect-large-2",
+      "category": "effects",
+      "kind": "effect",
+      "age": 2,
+      "large": true,
+      "label": "large explosion · tick 2",
+      "source": "Small frame 2",
+      "notes": "Modern continuous effect sampled at same tick",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/effect-large-2.png",
+      "sha256": "7aefd7e8bcd063a619117e1f4313cfb2cf8c2fd3727533adf0f1198a3751f75e",
+      "visiblePixels": {
+        "original": 376,
+        "modern": 311
+      }
+    },
+    {
+      "id": "effect-large-3",
+      "category": "effects",
+      "kind": "effect",
+      "age": 3,
+      "large": true,
+      "label": "large explosion · tick 3",
+      "source": "Small frame 3",
+      "notes": "Modern continuous effect sampled at same tick",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/effect-large-3.png",
+      "sha256": "02a7edb18490beb8394049f1c59aecb27808ef20bae2f477f20bbf4929780e33",
+      "visiblePixels": {
+        "original": 376,
+        "modern": 345
+      }
+    },
+    {
+      "id": "effect-large-4",
+      "category": "effects",
+      "kind": "effect",
+      "age": 4,
+      "large": true,
+      "label": "large explosion · tick 4",
+      "source": "Small frame 4",
+      "notes": "Modern continuous effect sampled at same tick",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/effect-large-4.png",
+      "sha256": "165a94b283ccb7401282108a89208874296c44a75e08207a519b1a642faf7df3",
+      "visiblePixels": {
+        "original": 376,
+        "modern": 367
+      }
+    },
+    {
+      "id": "effect-large-5",
+      "category": "effects",
+      "kind": "effect",
+      "age": 5,
+      "large": true,
+      "label": "large explosion · tick 5",
+      "source": "Small frame 5",
+      "notes": "Modern continuous effect sampled at same tick",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/effect-large-5.png",
+      "sha256": "00324328ebe51249f96f0670f2df9ebc15dbfb81c5d44a33423f62fa05733aa1",
+      "visiblePixels": {
+        "original": 272,
+        "modern": 362
+      }
+    },
+    {
+      "id": "effect-large-6",
+      "category": "effects",
+      "kind": "effect",
+      "age": 6,
+      "large": true,
+      "label": "large explosion · tick 6",
+      "source": "Small frame 6",
+      "notes": "Modern continuous effect sampled at same tick",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/effect-large-6.png",
+      "sha256": "2c268778f3eb0726bf4cc810cb1fb29f41e859a6f644ef24be1237e4d849bd1b",
+      "visiblePixels": {
+        "original": 196,
+        "modern": 328
+      }
+    },
+    {
+      "id": "effect-large-7",
+      "category": "effects",
+      "kind": "effect",
+      "age": 7,
+      "large": true,
+      "label": "large explosion · tick 7",
+      "source": "Small frame 7",
+      "notes": "Modern continuous effect sampled at same tick",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/effect-large-7.png",
+      "sha256": "df43792e8de966840294938ab8e0ed967f2cf9b8d5cd888c6774eabfbbff8074",
+      "visiblePixels": {
+        "original": 148,
+        "modern": 276
+      }
+    },
+    {
+      "id": "effect-large-8",
+      "category": "effects",
+      "kind": "effect",
+      "age": 8,
+      "large": true,
+      "label": "large explosion · tick 8",
+      "source": "Small frame 0",
+      "notes": "Modern continuous effect sampled at same tick",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/effect-large-8.png",
+      "sha256": "35e9ba76ef8a09522b22b4eecf00e40f3870ee2407c06132cb204debff059a13",
+      "visiblePixels": {
+        "original": 0,
+        "modern": 222
+      }
+    },
+    {
+      "id": "feedback-shot",
+      "category": "effects",
+      "kind": "feedback",
+      "type": "shot",
+      "label": "shot feedback",
+      "source": "Event feedback (not a 1:1 bitmap)",
+      "notes": "No dedicated original feedback sprite",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/feedback-shot.png",
+      "sha256": "3e5ac108d6aeae00bdc9e185f406cd8623a4929ebe1afcdf8997a8be0d859428",
+      "visiblePixels": {
+        "original": 0,
+        "modern": 87
+      }
+    },
+    {
+      "id": "feedback-turret",
+      "category": "effects",
+      "kind": "feedback",
+      "type": "turret",
+      "label": "turret feedback",
+      "source": "Event feedback (not a 1:1 bitmap)",
+      "notes": "No dedicated original feedback sprite",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/feedback-turret.png",
+      "sha256": "e30799d1acdf46a2349ded4d115b3add7d382dab86ba7533df8923bbc7c415b9",
+      "visiblePixels": {
+        "original": 0,
+        "modern": 87
+      }
+    },
+    {
+      "id": "feedback-hit",
+      "category": "effects",
+      "kind": "feedback",
+      "type": "hit",
+      "label": "hit feedback",
+      "source": "Event feedback (not a 1:1 bitmap)",
+      "notes": "No dedicated original feedback sprite",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/feedback-hit.png",
+      "sha256": "3b3c3b4a68e7ad04eac5425f3da5bf0c44d2af564d2bf5f3c51c152294ce4b73",
+      "visiblePixels": {
+        "original": 0,
+        "modern": 115
+      }
+    },
+    {
+      "id": "feedback-teleport",
+      "category": "effects",
+      "kind": "feedback",
+      "type": "teleport",
+      "label": "teleport feedback",
+      "source": "Event feedback (not a 1:1 bitmap)",
+      "notes": "Original particle emitter / modern sampled effect",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/feedback-teleport.png",
+      "sha256": "29b07c986d463766ef9c79fa9000ffff6f9f94c0facd4da57872bc2597d9a47e",
+      "visiblePixels": {
+        "original": 64,
+        "modern": 478
+      }
+    },
+    {
+      "id": "feedback-teleport-arrive",
+      "category": "effects",
+      "kind": "feedback",
+      "type": "teleport-arrive",
+      "label": "teleport arrive feedback",
+      "source": "Event feedback (not a 1:1 bitmap)",
+      "notes": "Original particle emitter / modern sampled effect",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/feedback-teleport-arrive.png",
+      "sha256": "e266d574abf740329958cf7bf0818ec469984c9bbe9c1f6a08d0844ff7a4ee01",
+      "visiblePixels": {
+        "original": 64,
+        "modern": 478
+      }
+    },
+    {
+      "id": "feedback-suit",
+      "category": "effects",
+      "kind": "feedback",
+      "type": "suit",
+      "label": "suit feedback",
+      "source": "Event feedback (not a 1:1 bitmap)",
+      "notes": "No dedicated original feedback sprite",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/feedback-suit.png",
+      "sha256": "1ad235adb14c450cc43d9115c31571970390a9ff83f1be3245f2b44228d5094b",
+      "visiblePixels": {
+        "original": 0,
+        "modern": 473
+      }
+    },
+    {
+      "id": "feedback-refill",
+      "category": "effects",
+      "kind": "feedback",
+      "type": "refill",
+      "label": "refill feedback",
+      "source": "Event feedback (not a 1:1 bitmap)",
+      "notes": "No dedicated original feedback sprite",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/feedback-refill.png",
+      "sha256": "bdd66fc03bbb4a28120920bbcae0612145184cc7fa6e3ab33322648b05e0c382",
+      "visiblePixels": {
+        "original": 0,
+        "modern": 473
+      }
+    },
+    {
+      "id": "feedback-bonus",
+      "category": "effects",
+      "kind": "feedback",
+      "type": "bonus",
+      "label": "bonus feedback",
+      "source": "Event feedback (not a 1:1 bitmap)",
+      "notes": "No dedicated original feedback sprite",
+      "crop": {
+        "x": 40,
+        "y": 40,
+        "w": 64,
+        "h": 64
+      },
+      "file": "cards/feedback-bonus.png",
+      "sha256": "3a9fdd1757faa37cd086c93e273da4fc1c2b48ba383a39ecc8ad8b444e392e2d",
+      "visiblePixels": {
+        "original": 0,
+        "modern": 473
+      }
+    }
+  ],
+  "overviews": [
+    {
+      "id": "objects",
+      "label": "Level objects",
+      "file": "overview-objects.png",
+      "count": 56,
+      "width": 1576,
+      "height": 3200,
+      "sha256": "9df08732e4d51764194e87042badef3eb645d9c601441fdfb84a54416dbc915e"
+    },
+    {
+      "id": "hero",
+      "label": "Astronaut",
+      "file": "overview-hero.png",
+      "count": 30,
+      "width": 1576,
+      "height": 1832,
+      "sha256": "10e8b5edb42cc1049b1d18ae5bc9eb9f7ea68b3ef90cefee79715d51640e49b7"
+    },
+    {
+      "id": "enemies",
+      "label": "Flying enemies",
+      "file": "overview-enemies.png",
+      "count": 24,
+      "width": 1576,
+      "height": 1376,
+      "sha256": "0f0e651bc60c438d875dcda0a38cac135bce86ee0ab32c7ddf7cc08eba021809"
+    },
+    {
+      "id": "other",
+      "label": "Projectiles, fixtures and effects",
+      "file": "overview-other.png",
+      "count": 62,
+      "width": 1576,
+      "height": 3656,
+      "sha256": "5c04acc1c4517f3385df2f3447c15bcaffb1a5194f718d1adf4f7b951f7b729b"
+    }
+  ],
+  "sourceBanks": {
+    "file": "source-banks.png",
+    "sha256": "50f18ecbf40d7aab95e818a33fbe3b817a25b6cbb8e8ad658bff3712558979fb",
+    "playerFrames": 25,
+    "smallFrames": 45,
+    "shiftedObjects": 9,
+    "shiftAlignments": 4,
+    "barrelFrames": 8,
+    "torchFrames": 3,
+    "mineFrames": 2,
+    "beamGlyphs": 1
+  },
+  "validation": {
+    "cards": 172,
+    "unexpectedEmptyModern": []
+  }
+}

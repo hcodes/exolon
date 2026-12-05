@@ -15,6 +15,7 @@ import type {
     TitleOptions,
     RenderArgs,
     TitleArgs,
+    RemasteredArtwork,
 } from '../types/graphics.ts';
 // Source graphics: Raffaele Cecco / Hewson; disassembly Sergey Erokhin, CC BY-SA 3.0.
 import { drawControlMenu } from './control-menu.ts';
@@ -128,6 +129,9 @@ export function createRenderer(canvas: HTMLCanvasElement, graphics: Graphics) {
         ? 2
         : 4;
     const remastered = createRemasteredRenderer(modernCanvas, graphics, remasteredScale);
+    function setRemasteredArtwork(data: RemasteredArtwork) {
+        remastered.setArtwork(data);
+    }
     const loading = createTitleBackground(fromScr(graphics.loading), graphics.screens.logo);
     let c64: SceneRenderer | null = null;
     function setC64Graphics(data?: NativeGraphics) {
@@ -737,6 +741,7 @@ export function createRenderer(canvas: HTMLCanvasElement, graphics: Graphics) {
         present(screen, time, sharpRaster);
     }
     return {
+        setRemasteredArtwork,
         setC64Graphics,
         setCpcGraphics,
         setSharpGraphics,

@@ -1,0 +1,49 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "sources": [
+    {
+      "file": "eclipse.png",
+      "screen": 36,
+      "frame": {
+        "x": 188,
+        "y": 30,
+        "w": 62,
+        "h": 62
+      },
+      "prompt": "Use case: stylized-concept. Asset type: transparent painted cosmic background cutout for Exolon Remastered. Primary request: A single quiet total solar eclipse seen from distant space. Perfectly round opaque near-black moon silhouette, thin ivory and pale gold solar corona wrapping around it, very short soft radial wisps and one modest diamond bead at upper right. Restrained compact halo. No visible moon texture, no accretion disk, no lensing arc, no galaxy, no extra objects. Calm circular composition with ample transparent margin. At reduction to 62 by 62 pixels it must read as an elegant dark disc outlined with light. Style: detailed softly painted cosmic illustration, cinematic but restrained, real transparent alpha background and feathered transparent edges, no opaque backdrop, no labels, no watermark, no foreground structures. Preserve empty transparent margins around entire object."
+    },
+    {
+      "file": "pillars.png",
+      "screen": 37,
+      "frame": {
+        "x": 88,
+        "y": 6,
+        "w": 150,
+        "h": 94
+      },
+      "prompt": "Use case: stylized-concept. Asset type: transparent painted cosmic background cutout for Exolon Remastered. Primary request: A compact group of three towering interstellar dust columns inspired by the Pillars of Creation: irregular branching rusty amber gas and dust fingers rising diagonally upward, one tall broad column and two shorter narrow columns. Cool teal-blue illuminated edges and sparse tiny pink starbirth knots, faint wispy gas only immediately around the columns. Isolated sculptural nebula cutout, not solid stone mountains. Composition wider than tall, proportions 150 by 94, complete dust bases and tips visible. Dark internal dust, readable silhouettes, moderate glow. No full rectangular nebulous background, no crowded star field, no galaxies, no planet, no text. Style: detailed softly painted cosmic illustration, cinematic but restrained, real transparent alpha background and feathered transparent edges, no opaque backdrop, no labels, no watermark, no foreground structures. Preserve empty transparent margins around entire object."
+    },
+    {
+      "file": "egg.png",
+      "screen": 38,
+      "frame": {
+        "x": 28,
+        "y": 10,
+        "w": 84,
+        "h": 78
+      },
+      "prompt": "Use case: stylized-concept. Asset type: transparent painted cosmic background cutout for Exolon Remastered. Primary request: One Egg Nebula inspired protoplanetary nebula: a dark central equatorial dust band obscuring the star, two opposing paired pale ivory-blue searchlight beams forming a narrow X above and below it, enclosed by several fine concentric oval dusty shells. Distinct layered oval arcs, softly luminous ivory gold and pale icy blue. Single small self-contained sculptural cosmic object, very fine transparent wisps, moderate glow, near-square composition with full shells and beam tips inside transparent margins. Recognizable in 100 by 78 pixels. No galaxy spiral, no ordinary circular ring nebula, no starfield, no text. Style: detailed softly painted cosmic illustration, cinematic but restrained, real transparent alpha background and feathered transparent edges, no opaque backdrop, no labels, no watermark, no foreground structures. Preserve empty transparent margins around entire object."
+    },
+    {
+      "file": "aurora.png",
+      "screen": 39,
+      "frame": {
+        "x": 128,
+        "y": 6,
+        "w": 52,
+        "h": 52
+      },
+      "prompt": "Use case: stylized-concept. Asset type: transparent painted cosmic background cutout for Exolon Remastered. Primary request: One small Jupiter-like banded gas giant, full round planet, rich restrained amber and cream cloud belts with subtle swirling storm textures, an elegant clearly visible thin turquoise-green auroral oval wrapping around its upper polar cap. Aurora lifts slightly above the north limb in a soft violet-blue curtain. Natural spherical shaded planet, lower hemisphere darkened, crisp soft atmospheric rim. Aurora is main distinctive feature, no rings or moons, no unrelated stars, no galaxy. Complete small planet and aurora fit inside square transparent margin, readable at only 52 by 52 pixels, avoid huge glow or oversaturated glare. Style: detailed softly painted cosmic illustration, cinematic but restrained, real transparent alpha background and feathered transparent edges, no opaque backdrop, no labels, no watermark, no foreground structures. Preserve empty transparent margins around entire object."
+    }
+  ]
+}

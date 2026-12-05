@@ -1,5 +1,5 @@
 import type { MotionSnapshot, HeroFrame } from '../types/graphics.ts';
-import type { GameState, GameEvent, FlyingEnemy, ScreenObject } from '../types/game.ts';
+import type { Bullet, GameState, GameEvent, FlyingEnemy, ScreenObject } from '../types/game.ts';
 import type {
     CanvasPaint,
     VectorPath,
@@ -13,12 +13,24 @@ import type {
 // Presentation only. Source positions, collision boxes, artwork and randomness
 // remain owned by the original model and Retro renderer.
 import { drawAstronaut } from './astronaut.ts';
-import { getHeroPose, getJetpackThrust } from './hero-motion.ts';
-import { drawFlyingSpacecraft } from './flying-spacecraft.ts';
+import { getHeroPose, getJetpackThrust, REMASTERED_STRIDE } from './hero-motion.ts';
+import { createRemasteredHeroMotion } from './remastered-hero-motion.ts';
+import { createRemasteredHeroDeath } from './remastered-hero-death.ts';
 import { createProjectileMotion } from './projectile-motion.ts';
 import { createRocketTrail, rocketGeometry, rocketNozzle } from './rocket-trail.ts';
 import { createTeleportMotion } from './teleport-motion.ts';
 import { spectrumPalette } from './palette.ts';
+import type { RemasteredArt } from './remastered-art.ts';
+import { getRemasteredMuzzle } from './remastered-art.ts';
+
+type HeroBarrel = 'normal' | 'upper' | 'lower';
+type RemasteredEffect = SpriteEffect & { barrel?: HeroBarrel };
+interface BulletFrame {
+    source: Bullet;
+    from: Point;
+    to: Point;
+    barrel?: HeroBarrel;
+}
 
 const TAU = Math.PI * 2;
 const clamp = (value: number) => Math.max(0, Math.min(1, Number.isFinite(value) ? value : 0));
@@ -89,163 +101,52 @@ function glow(c: CanvasRenderingContext2D, x: number, y: number, radius: number,
 function flyingEnemy(
     c: CanvasRenderingContext2D,
     enemy: FlyingEnemy,
-    time: number,
     fraction: number,
+    time: number,
+    art?: RemasteredArt,
 ) {
-    const palette = spectrumPalette(enemy.color ?? 69);
-    const frame = Math.floor(time / 70) & 3;
-    if (drawFlyingSpacecraft(c, enemy.sprite, palette, frame)) return;
-    const fill = metal(c, palette);
-    const beat = Math.sin(time * 0.018 + enemy.y);
-    if (enemy.sprite === 16) {
-        // Source frames16..19 are colored circles with radii8/7/6/7.
-        // Interpolate the model's animation phase with the same clock as flight.
-        const phase = ((enemy.phase ?? 0) + 3) & 3,
-            radii = [7.8, 6.8, 5.8, 6.8];
-        const radius = mix(radii[(phase + 3) & 3], radii[phase], fraction);
-        const squash = Math.sin(((phase - 1 + fraction) * Math.PI) / 2) * 0.025;
-        const rx = radius * (1 + squash),
-            ry = radius * (1 - squash);
-        const surface = c.createRadialGradient(
-            -radius * 0.34,
-            -radius * 0.4,
-            0.1,
-            radius * 0.15,
-            radius * 0.18,
-            radius * 1.08,
-        );
-        surface.addColorStop(0, palette.highlight);
-        surface.addColorStop(0.24, palette.light);
-        surface.addColorStop(0.57, palette.base);
-        surface.addColorStop(0.85, palette.shade);
-        surface.addColorStop(1, palette.deep);
-        ellipse(c, 0, 0, rx, ry, surface);
-        c.strokeStyle = palette.deep;
-        c.lineWidth = 0.3;
-        c.stroke();
-        c.beginPath();
-        c.ellipse(
-            -radius * 0.05,
-            -radius * 0.05,
-            rx * 0.76,
-            ry * 0.76,
-            0,
-            Math.PI * 1.08,
-            Math.PI * 1.58,
-        );
-        c.strokeStyle = `${palette.light}99`;
-        c.lineWidth = 0.35;
-        c.stroke();
-    } else if (enemy.sprite === 24) {
-        // Soft alien bell with waving tendrils, distinct from the metal ships.
-        for (let index = 0; index < 5; index++) {
-            const x = -5 + index * 2.3;
-            c.beginPath();
-            c.moveTo(x, 1);
-            c.bezierCurveTo(x + beat * 2, 4, x - beat, 5, x + Math.sin(time * 0.013 + index), 7.5);
-            c.strokeStyle = index & 1 ? palette.light : palette.shade;
-            c.lineWidth = 0.85;
-            c.stroke();
-        }
-        ellipse(c, 0, -1.8, 7, 4.6, fill);
-        ellipse(c, -1.1, -2.3, 4.3, 2.1, palette.deep);
-        ellipse(c, -2, -2.4, 2.6, 1.45, '#93f2dd');
-        ellipse(c, -2.7, -2.5, 0.7, 0.95, '#132e42');
-        line(
-            c,
-            [
-                [-5, -4],
-                [-2, -5.1],
-                [0.5, -4.8],
-            ],
-            palette.highlight,
-            0.65,
-        );
-        for (const x of [-4, 0, 4]) ellipse(c, x, 1.4, 0.6, 0.5, palette.highlight);
-    } else if (enemy.sprite === 37) {
-        // A four-bladed turbine with an independently rotating central rotor.
+    art?.drawFlyingEnemy(c, enemy.sprite, enemy.color ?? 69, enemy.phase ?? 0, fraction, time);
+}
+
+function pursuerFlame(
+    c: CanvasRenderingContext2D,
+    x: number,
+    y: number,
+    time: number,
+    art: RemasteredArt,
+) {
+    // The pursuer moves left; hot gas and embers stream out to the right.
+    // Separate frequencies make the painted folds stretch, bend and flare
+    // independently instead of moving one frozen explosion along the path.
+    for (let tongue = 0; tongue < 3; tongue++) {
+        const phase = time * 0.032 + tongue * 2.3;
+        const pulse = Math.sin(phase) * 0.6 + Math.sin(phase * 1.73) * 0.4;
+        const width = 5 + pulse * 1.3;
         c.save();
-        c.rotate(time * 0.004);
-        for (let index = 0; index < 4; index++) {
-            c.rotate(Math.PI / 2);
-            polygon(
-                c,
-                [
-                    [0, -2],
-                    [-3, -6.5],
-                    [-0.3, -7.5],
-                    [3.6, -4.2],
-                    [2.5, -0.5],
-                ],
-                fill,
-            );
-            line(
-                c,
-                [
-                    [-0.7, -6.4],
-                    [2.7, -4.1],
-                ],
-                palette.highlight,
-            );
-        }
+        c.translate(x + 5, y + (tongue - 1) * 1.8);
+        c.rotate(-Math.PI / 2 + Math.sin(phase * 0.83) * 0.16);
+        c.transform(1, 0, Math.sin(phase * 1.37) * 0.14, 1, 0, 0);
+        c.globalAlpha *= tongue === 1 ? 0.95 : 0.65;
+        art.drawOperation(c, 'exhaust', {
+            x: -width / 2,
+            y: -1,
+            w: width,
+            h: 21 + pulse * 5 + (tongue === 1 ? 4 : 0),
+        });
         c.restore();
-        ellipse(c, 0, 0, 3.7, 3.7, palette.deep);
-        ellipse(c, -0.3, -0.4, 2.6, 2.6, fill);
-        ellipse(c, -0.8, -0.8, 1, 1, '#b7fbff');
-    } else {
-        // The final family is a narrow armoured interceptor with split fins.
-        for (const side of [-1, 1]) {
-            polygon(
-                c,
-                [
-                    [-2, side],
-                    [3.5, side * 6.9],
-                    [6.4, side * 7.1],
-                    [4.2, side * 1.5],
-                ],
-                fill,
-            );
-            line(
-                c,
-                [
-                    [1, side * 2.8],
-                    [4.8, side * 5.9],
-                ],
-                palette.highlight,
-            );
-        }
-        polygon(
-            c,
-            [
-                [-7.7, 0],
-                [-3.8, -2.6],
-                [4.5, -2.5],
-                [7.2, 0],
-                [4.5, 2.5],
-                [-3.8, 2.6],
-            ],
-            fill,
-        );
-        polygon(
-            c,
-            [
-                [-4.4, 0],
-                [-1.2, -1.5],
-                [1.3, -1.2],
-                [0.5, 0.7],
-            ],
-            palette.deep,
-        );
-        line(
-            c,
-            [
-                [-3.2, -0.4],
-                [-1.1, -0.8],
-            ],
-            '#c8ffff',
-            0.65,
-        );
-        ellipse(c, 5.5, 0, 0.8, 1.5, '#ffb979');
+    }
+    for (let spark = 0; spark < 5; spark++) {
+        const progress = (((time * 0.0027 + spark * 0.217) % 1) + 1) % 1;
+        const bend = Math.sin(time * 0.019 + spark * 2.1);
+        c.save();
+        c.globalAlpha *= Math.sin(progress * Math.PI);
+        art.drawOperation(c, 'impact', {
+            x: x + 9 + progress * 28,
+            y: y + (spark - 2) * progress * 1.7 + bend * progress * 2,
+            w: 2.5 - progress,
+            h: 1.8 - progress,
+        });
+        c.restore();
     }
 }
 
@@ -255,11 +156,28 @@ function rocket(
     time: number,
     homing = false,
     player = false,
+    art?: RemasteredArt,
 ) {
     c.save();
     const { offset, length } = rocketGeometry(homing);
     c.translate(pose.x + offset, pose.y + offset);
     c.rotate(pose.angle || 0);
+    if (art) {
+        const flame = 3.3 + Math.sin(time * 0.045) * 0.6;
+        c.save();
+        c.translate(-length, 0);
+        // The shared exhaust points down; the rocket nozzle points backwards.
+        c.rotate(Math.PI / 2);
+        art.drawOperation(c, 'exhaust', { x: -1.5, y: 0, w: 3, h: flame });
+        c.restore();
+        if (player) art.drawOperation(c, 'playerRocket', { x: -4, y: -4, w: 8, h: 8 });
+        else {
+            const opened = homing ? clamp((140 - pose.x) / 8) : 0;
+            art.drawEnemyRocket(c, homing, opened);
+        }
+        c.restore();
+        return;
+    }
     glow(c, -length, 0, 4, '#ff93365c');
     const flame = 3.3 + Math.sin(time * 0.045) * 0.6;
     polygon(
@@ -350,11 +268,24 @@ function rocket(
     c.restore();
 }
 
-function sphere(c: CanvasRenderingContext2D, x: number, y: number, time: number, killer = false) {
+function sphere(
+    c: CanvasRenderingContext2D,
+    x: number,
+    y: number,
+    time: number,
+    killer = false,
+    reference = false,
+    art?: RemasteredArt,
+) {
+    if (art && !killer) {
+        art.drawOperation(c, 'sphere', { x: x - 4, y: y - 4, w: 8, h: 8 });
+        return;
+    }
     c.save();
     c.translate(x, y);
     const radius = killer ? 7 : 3.7;
-    const palette = spectrumPalette(killer ? 67 : 66);
+    // The original generator's 8x8 projectiles always use bright red (0x42).
+    const palette = spectrumPalette(killer ? (reference ? 71 : 67) : 66);
     glow(c, 0, 0, radius * 1.7, killer ? '#fa5ce53a' : '#ff67773d');
     const fill = c.createRadialGradient(-radius * 0.35, -radius * 0.4, 0.2, 0, 0, radius);
     fill.addColorStop(0, palette.highlight);
@@ -387,7 +318,19 @@ function sphere(c: CanvasRenderingContext2D, x: number, y: number, time: number,
     c.restore();
 }
 
-function mineFire(c: CanvasRenderingContext2D, mine: ScreenObject, time: number) {
+function mineFire(
+    c: CanvasRenderingContext2D,
+    mine: ScreenObject,
+    time: number,
+    art?: RemasteredArt,
+) {
+    if (art) {
+        c.save();
+        c.globalAlpha *= 0.88 + Math.sin(time * 0.018 + mine.id * 1.7) * 0.12;
+        art.drawOperation(c, 'mineFire', { x: mine.x * 8, y: mine.y * 8, w: 16, h: 8 });
+        c.restore();
+        return;
+    }
     const phase = time * 0.018 + mine.id * 1.7;
     const height = 6.5 + Math.sin(phase) * 0.6 + Math.sin(phase * 1.83) * 0.3,
         sway = Math.sin(phase * 0.9) * 0.5;
@@ -422,13 +365,17 @@ function mineFire(c: CanvasRenderingContext2D, mine: ScreenObject, time: number)
 }
 
 export function createRemasteredSprites(graphics: Graphics) {
-    const projectiles = createProjectileMotion();
+    const heroMotion = createRemasteredHeroMotion();
+    const heroDeath = createRemasteredHeroDeath();
+    const projectiles = createProjectileMotion(true);
     const trails = createRocketTrail();
     const teleport = createTeleportMotion();
     let snapshot: MotionSnapshot | undefined, hero: HeroFrame | undefined;
     let phase = 0;
-    let effects: SpriteEffect[] = [],
+    let effects: RemasteredEffect[] = [],
         debris: SpriteDebris[] = [];
+    let pursuerFire: (Point & { tick: number })[] = [];
+    let bulletFrames: BulletFrame[] = [];
     let consumed = new WeakSet();
 
     function reset() {
@@ -436,10 +383,80 @@ export function createRemasteredSprites(graphics: Graphics) {
         phase = 0;
         effects = [];
         debris = [];
+        pursuerFire = [];
+        bulletFrames = [];
         consumed = new WeakSet();
         projectiles.reset();
         trails.reset();
         teleport.reset();
+        heroMotion.reset();
+        heroDeath.reset();
+    }
+
+    function muzzlePosition(
+        frame: HeroFrame,
+        barrel: HeroBarrel,
+        amount: number,
+        direction: number,
+    ): Point {
+        const tip = getRemasteredMuzzle(
+            heroMotion.sample(amount),
+            barrel !== 'normal',
+            barrel === 'lower',
+        );
+        return {
+            x: mix(frame.fromX, frame.x, amount) + 12 + direction * tip.x,
+            y: mix(frame.fromY, frame.y, amount) + 16 + tip.y,
+        };
+    }
+
+    function observeBullets(state: GameState, events: GameEvent[], changed: boolean) {
+        if (!hero) return;
+        const frame = hero;
+        const shot = consumed.has(events)
+            ? undefined
+            : events.find((event) => event.type === 'shot');
+        if (!changed && !shot) return;
+        const previous = bulletFrames.slice();
+        bulletFrames = state.bullets.map((source) => {
+            const index = previous.findIndex(
+                (item) =>
+                    item.source.dx === source.dx &&
+                    item.source.y === source.y &&
+                    item.source.x + (changed ? source.dx * 5 : 0) === source.x,
+            );
+            const old = index < 0 ? undefined : previous.splice(index, 1)[0];
+            if (old)
+                return changed
+                    ? {
+                          source: { ...source },
+                          from: old.to,
+                          to: { x: old.to.x + source.dx * 10, y: old.to.y },
+                      }
+                    : old;
+            const root = { x: source.x * 2 + (source.dx < 0 ? 8 : 0), y: source.y + 0.5 };
+            // The model executes five 2px bullet substeps in the firing tick.
+            // Only identified fresh rounds get a painted-barrel launch segment.
+            if (
+                shot &&
+                root.x === shot.x + source.dx * 22 &&
+                (source.y === shot.y || (state.exoskeleton && source.y === shot.y + 6))
+            ) {
+                const barrel = state.exoskeleton
+                    ? source.y === shot.y
+                        ? 'upper'
+                        : 'lower'
+                    : 'normal';
+                const tip = muzzlePosition(frame, barrel, 1, source.dx);
+                return {
+                    source: { ...source },
+                    barrel,
+                    from: muzzlePosition(frame, barrel, 0, source.dx),
+                    to: { x: tip.x + source.dx * 10, y: tip.y },
+                };
+            }
+            return { source: { ...source }, from: root, to: root };
+        });
     }
 
     function observe(state: GameState, events: GameEvent[] = []) {
@@ -453,6 +470,8 @@ export function createRemasteredSprites(graphics: Graphics) {
             return;
         const changed =
             !snapshot || state.tick !== snapshot.tick || state.screenIndex !== snapshot.screen;
+        if (snapshot && state.tick !== snapshot.tick && state.tick !== snapshot.tick + 1)
+            bulletFrames = [];
         const discontinuity =
             !snapshot ||
             state.tick < snapshot.tick ||
@@ -461,12 +480,16 @@ export function createRemasteredSprites(graphics: Graphics) {
         if (discontinuity) {
             effects = [];
             debris = [];
+            pursuerFire = [];
+            bulletFrames = [];
             phase = 0;
             hero = undefined;
             consumed = new WeakSet();
             projectiles.reset();
             trails.reset();
             teleport.reset();
+            heroMotion.reset();
+            heroDeath.reset();
         }
         if (changed) {
             const p = state.player;
@@ -479,7 +502,8 @@ export function createRemasteredSprites(graphics: Graphics) {
             const distance = continuous ? Math.abs(p.x * 2 - snapshot!.x) : 0;
             const walking = !state.death && !p.duck && !p.falling && p.jump < 0 && distance > 0;
             const previousPhase = phase;
-            if (walking) phase += distance / 20;
+            if (walking) phase += distance / REMASTERED_STRIDE;
+            heroMotion.observe(state, phase, walking, Boolean(continuous));
             hero = {
                 x: p.x * 2,
                 y: p.y,
@@ -492,7 +516,17 @@ export function createRemasteredSprites(graphics: Graphics) {
             snapshot = { tick: state.tick, screen: state.screenIndex, x: p.x * 2, y: p.y };
             effects = effects.filter((effect) => state.tick - effect.tick < effect.life);
             debris = debris.filter((piece) => state.tick - piece.tick < 34);
+            // Keep the original emitter's positions and ten-tick lifetime.
+            pursuerFire = pursuerFire.filter((fire) => state.tick - fire.tick < 10);
+            if (state.killer)
+                pursuerFire.push({
+                    x: state.killer.x * 2 + 8,
+                    y: state.killer.y + 8,
+                    tick: state.tick,
+                });
         }
+        observeBullets(state, events, changed);
+        heroDeath.observe(state);
         projectiles.observe(state, events);
         const poses = projectiles.sample(state, 1);
         // The original boost particles are emitted only while phase >= 19.
@@ -527,8 +561,15 @@ export function createRemasteredSprites(graphics: Graphics) {
                     'bonus',
                 ].includes(event.type)
             ) {
-                effects.push({
+                const effect: RemasteredEffect = {
                     type: event.type,
+                    barrel:
+                        event.type === 'shot'
+                            ? state.exoskeleton
+                                ? 'upper'
+                                : 'normal'
+                            : undefined,
+                    direction: event.type === 'turret' ? -1 : state.player.direction,
                     x: event.x,
                     y: event.y,
                     tick: state.tick,
@@ -538,7 +579,11 @@ export function createRemasteredSprites(graphics: Graphics) {
                         : ['shot', 'turret'].includes(event.type)
                           ? 3
                           : 14,
-                });
+                };
+                effects.push(effect);
+                // Capture both barrels at emission, independent of later suit changes.
+                if (event.type === 'shot' && state.exoskeleton)
+                    effects.push({ ...effect, barrel: 'lower', y: effect.y + 6, seed: seed + 1 });
             }
             if (event.type !== 'object-destroyed') continue;
             effects.push({
@@ -582,26 +627,18 @@ export function createRemasteredSprites(graphics: Graphics) {
         amount: number,
         opacity = 1,
         departure: Departure | null = null,
+        art?: RemasteredArt,
     ) {
         if (!state.player || !hero || opacity <= 0) return;
+        if (!departure && (state.death || state.status === 'over')) {
+            heroDeath.draw(c, state, amount, art);
+            return;
+        }
         const p = state.player;
         if (!departure && state.invulnerable && state.tick & 2) return;
-        const kind =
-            state.death || state.status === 'over'
-                ? 'death'
-                : p.duck
-                  ? 'crouch'
-                  : p.falling
-                    ? 'fall'
-                    : p.jump >= 0
-                      ? 'jump'
-                      : hero.walking
-                        ? 'walk'
-                        : 'idle';
-        const pose = getHeroPose(
-            departure ? 'idle' : kind,
-            mix(hero.fromPhase, hero.phase, amount),
-        );
+        const pose = departure
+            ? getHeroPose('idle', 0, 1, 'remastered')
+            : heroMotion.sample(amount);
         c.save();
         c.globalAlpha *= opacity;
         const x = departure ? departure.x : mix(hero.fromX, hero.x, amount);
@@ -613,13 +650,31 @@ export function createRemasteredSprites(graphics: Graphics) {
             death: !departure && Boolean(state.death),
             thrust: departure ? 0 : getJetpackThrust(state, amount),
             timeMs: time,
+            art,
         });
         c.restore();
     }
 
-    function drawEffects(c: CanvasRenderingContext2D, state: GameState, amount: number) {
+    function drawEffects(
+        c: CanvasRenderingContext2D,
+        state: GameState,
+        amount: number,
+        art?: RemasteredArt,
+    ) {
         const tick = state.tick + amount;
-        for (const effect of effects) {
+        for (const stored of effects) {
+            let effect = stored;
+            let lean = 0;
+            if (art && stored.barrel && hero) {
+                const pose = heroMotion.sample(amount);
+                // Follow the same interpolated position and torso pose as the gun.
+                // Suit and facing belong to the emission, even after a turn.
+                effect = {
+                    ...stored,
+                    ...muzzlePosition(hero, stored.barrel, amount, stored.direction ?? 1),
+                };
+                lean = pose.body.lean;
+            }
             const age = tick - effect.tick;
             if (age < 0 || age >= effect.life) continue;
             const fade = 1 - age / effect.life;
@@ -630,6 +685,70 @@ export function createRemasteredSprites(graphics: Graphics) {
             const supply = ['suit', 'refill', 'bonus'].includes(effect.type);
             const small = effect.type === 'hit' || muzzle;
             const color = teleporting || supply ? '#8affed' : '#ffd386';
+            if (art) {
+                if (teleporting || supply) {
+                    art.drawOperation(c, teleporting ? 'teleport' : 'pickup', {
+                        x: effect.x - 10,
+                        y: effect.y - 12 - age * 0.5,
+                        w: 20,
+                        h: 32,
+                    });
+                    for (let index = 0; index < 13; index++) {
+                        const x = effect.x + (noise(effect.seed + index) - 0.5) * 16;
+                        const y = effect.y - 12 + noise(effect.seed + index + 31) * 32 - age * 0.5;
+                        art.drawOperation(c, 'impact', {
+                            x: x - 1,
+                            y,
+                            w: 2,
+                            h: 2 + fade * 3,
+                        });
+                    }
+                } else {
+                    const radius = (small ? 4 : 9) + age * 0.4;
+                    const sprite = muzzle
+                        ? 'muzzle'
+                        : effect.type === 'hit'
+                          ? 'impact'
+                          : age < 3
+                            ? 'blastIgnite'
+                            : age < 7
+                              ? 'blastBloom'
+                              : 'blastRing';
+                    if (muzzle) {
+                        const direction = (effect.direction ?? 1) < 0 ? -1 : 1;
+                        c.save();
+                        c.translate(effect.x, effect.y);
+                        c.scale(direction, 1);
+                        c.rotate(lean);
+                        art.drawOperation(c, 'muzzle', { x: 0, y: -4, w: 12, h: 8 });
+                        c.restore();
+                    } else
+                        art.drawOperation(c, sprite, {
+                            x: effect.x - radius,
+                            y: effect.y - radius,
+                            w: radius * 2,
+                            h: radius * 2,
+                        });
+                    for (let index = 0; index < (small ? 5 : 11); index++) {
+                        const angle = noise(effect.seed + index * 3) * TAU;
+                        const distance = age * (0.65 + noise(effect.seed + index * 3 + 1) * 0.8);
+                        const x = effect.x + Math.cos(angle) * distance;
+                        const y = effect.y + Math.sin(angle) * distance + age * age * 0.025;
+                        c.save();
+                        c.translate(x, y);
+                        c.rotate(angle);
+                        art.drawOperation(c, 'impact', {
+                            x: 0,
+                            y: -(0.5 + fade * 0.5) / 2,
+                            w: 1 + fade * 2,
+                            h: 0.5 + fade * 0.5,
+                        });
+                        c.restore();
+                    }
+                }
+                c.restore();
+                continue;
+            }
             glow(c, effect.x, effect.y, (small ? 4 : 9) + age * 0.4, `${color}70`);
             if (teleporting || supply) {
                 for (let index = 0; index < 13; index++) {
@@ -680,7 +799,6 @@ export function createRemasteredSprites(graphics: Graphics) {
             const age = tick - piece.tick;
             if (age < 0 || age >= 34) continue;
             const seconds = age / 30;
-            const palette = spectrumPalette(piece.color);
             c.save();
             c.globalAlpha *= clamp((34 - age) / 10);
             c.translate(
@@ -688,6 +806,20 @@ export function createRemasteredSprites(graphics: Graphics) {
                 piece.y + 4 + piece.vy * seconds + 90 * seconds * seconds,
             );
             c.rotate(piece.spin * seconds);
+            if (art) {
+                if (piece.bitmap) {
+                    c.beginPath();
+                    for (let row = 0; row < 8; row++)
+                        for (let col = 0; col < 4; col++)
+                            if (piece.bitmap[row] & (128 >> (col + piece.half * 4)))
+                                c.rect(col - 2, row - 4, 1, 1);
+                    c.clip();
+                }
+                art.drawOperation(c, 'shard', { x: -2, y: -4, w: 4, h: 8 }, piece.color);
+                c.restore();
+                continue;
+            }
+            const palette = spectrumPalette(piece.color);
             // Keep each recovered half-cell silhouette as shaded falling metal.
             c.fillStyle = metal(c, palette, -4, 4);
             if (piece.bitmap) {
@@ -703,7 +835,14 @@ export function createRemasteredSprites(graphics: Graphics) {
 
     return {
         observe,
-        draw(c: CanvasRenderingContext2D, state: GameState, visualTimeMs = 0, fraction = 0) {
+        draw(
+            c: CanvasRenderingContext2D,
+            state: GameState,
+            visualTimeMs = 0,
+            fraction = 0,
+            art?: RemasteredArt,
+            heroRevealY?: number,
+        ) {
             if (!state?.player) return;
             if (!snapshot || snapshot.tick !== state.tick || snapshot.screen !== state.screenIndex)
                 observe(state);
@@ -715,9 +854,39 @@ export function createRemasteredSprites(graphics: Graphics) {
             c.clip();
             c.lineCap = 'round';
             c.lineJoin = 'round';
+            if (art)
+                for (const fire of pursuerFire) {
+                    const age = state.tick - fire.tick + amount;
+                    if (age < 0 || age >= 10) continue;
+                    const phase = time * 0.037 + fire.tick * 1.9;
+                    const width = (5 + Math.sin(phase) * 1.2) * (1 - age / 12);
+                    c.save();
+                    c.translate(fire.x + age * 0.3, fire.y + Math.sin(phase * 0.7) * age * 0.18);
+                    c.rotate(-Math.PI / 2 + Math.sin(phase) * 0.3);
+                    c.globalAlpha *= (1 - age / 10) * 0.8;
+                    art.drawOperation(c, 'exhaust', {
+                        x: -width / 2,
+                        y: 0,
+                        w: width,
+                        h: 7 + Math.sin(phase * 1.3) * 2,
+                    });
+                    c.restore();
+                }
+            if (art && state.killer)
+                pursuerFlame(c, state.killer.x * 2 + 8, state.killer.y + 8, time, art);
             for (const puff of trails.sample(state.tick, amount)) {
                 c.save();
                 c.globalAlpha *= puff.opacity;
+                if (art) {
+                    art.drawOperation(c, 'smoke', {
+                        x: puff.x - puff.radius * 1.35,
+                        y: puff.y - puff.radius,
+                        w: puff.radius * 2.7,
+                        h: puff.radius * 2,
+                    });
+                    c.restore();
+                    continue;
+                }
                 ellipse(
                     c,
                     puff.x,
@@ -728,6 +897,12 @@ export function createRemasteredSprites(graphics: Graphics) {
                 );
                 c.restore();
             }
+            c.save();
+            if (heroRevealY !== undefined) {
+                c.beginPath();
+                c.rect(0, 0, 256, heroRevealY);
+                c.clip();
+            }
             const teleportPose = teleport.sample(state, amount);
             if (teleportPose)
                 drawHero(
@@ -737,8 +912,10 @@ export function createRemasteredSprites(graphics: Graphics) {
                     amount,
                     teleportPose.departure.opacity,
                     teleportPose.departure,
+                    art,
                 );
-            drawHero(c, state, time, amount, teleportPose?.arrivalOpacity ?? 1);
+            drawHero(c, state, time, amount, teleportPose?.arrivalOpacity ?? 1, null, art);
+            c.restore();
             for (const enemy of state.enemies || []) {
                 const trajectory = enemy.trajectory || [];
                 const delta = trajectory[
@@ -749,19 +926,44 @@ export function createRemasteredSprites(graphics: Graphics) {
                     enemy.x * 2 + 8 - delta[0] * 2 * (1 - amount),
                     enemy.y + 8 - delta[1] * (1 - amount),
                 );
-                flyingEnemy(c, enemy, time, amount);
+                flyingEnemy(c, enemy, amount, time, art);
                 c.restore();
             }
-            for (const item of state.spheres || []) sphere(c, item.x * 2 + 4, item.y + 4, time);
-            if (state.killer) sphere(c, state.killer.x * 2 + 8, state.killer.y + 8, time, true);
+            if (state.killer && art) {
+                c.save();
+                c.translate(state.killer.x * 2 + 8, state.killer.y + 8);
+                art.drawPursuer(c);
+                c.restore();
+            }
             const poses = projectiles.sample(state, amount);
-            if (poses.grenade) rocket(c, poses.grenade, time, false, true);
+            if (poses.grenade) rocket(c, poses.grenade, time, false, true, art);
             (state.rockets || []).forEach((item, index) =>
-                rocket(c, poses.rockets[index], time, item.kind === 'homing'),
+                rocket(c, poses.rockets[index], time, item.kind === 'homing', false, art),
             );
-            for (const item of state.bullets || []) {
+            for (const [index, item] of (state.bullets || []).entries()) {
                 const x = item.x * 2,
                     dx = item.dx || 1;
+                if (art) {
+                    const frame = bulletFrames[index];
+                    const launch =
+                        frame?.barrel && hero
+                            ? muzzlePosition(hero, frame.barrel, amount, dx)
+                            : undefined;
+                    const position = launch
+                        ? { x: launch.x + dx * 10 * amount, y: launch.y }
+                        : frame
+                          ? {
+                                x: mix(frame.from.x, frame.to.x, amount),
+                                y: mix(frame.from.y, frame.to.y, amount),
+                            }
+                          : { x: x + (dx < 0 ? 8 : 0), y: item.y + 0.5 };
+                    c.save();
+                    c.translate(position.x, position.y);
+                    c.scale(dx < 0 ? -1 : 1, 1);
+                    art.drawOperation(c, 'blaster', { x: 0, y: -0.5, w: 8, h: 1 });
+                    c.restore();
+                    continue;
+                }
                 glow(c, x + 3, item.y, 3.5, '#fff2b22d');
                 line(
                     c,
@@ -783,6 +985,16 @@ export function createRemasteredSprites(graphics: Graphics) {
                 );
             }
             for (const item of state.enemyBullets || []) {
+                if (art) {
+                    // Enlarge the painted halo around the unchanged 2x2 body center.
+                    art.drawOperation(c, 'enemyShot', {
+                        x: item.x * 2 - 2,
+                        y: item.y - 2,
+                        w: 6,
+                        h: 6,
+                    });
+                    continue;
+                }
                 glow(c, item.x * 2 + 1, item.y + 1, 3.5, '#ff735858');
                 ellipse(c, item.x * 2 + 1, item.y + 1, 1.15, 0.9, '#ffdcc1');
             }
@@ -794,8 +1006,26 @@ export function createRemasteredSprites(graphics: Graphics) {
                     !mine.active &&
                     !(state.destroyed || []).includes(mine.instance!)
                 )
-                    mineFire(c, mine, time);
-            drawEffects(c, state, amount);
+                    mineFire(c, mine, time, art);
+            drawEffects(c, state, amount, art);
+            c.restore();
+        },
+        drawSpheres(
+            c: CanvasRenderingContext2D,
+            state: GameState,
+            visualTimeMs = 0,
+            art?: RemasteredArt,
+        ) {
+            if (!state.spheres.length) return;
+            const time = Number.isFinite(visualTimeMs) ? visualTimeMs : 0;
+            c.save();
+            c.beginPath();
+            c.rect(0, 0, 256, 176);
+            c.clip();
+            // Original Sprite8x8_XOR_Preshifted ignores over_player_tab.
+            // Only these generated spheres belong above the scenery foreground.
+            for (const item of state.spheres)
+                sphere(c, item.x * 2 + 4, item.y + 4, time, false, Boolean(art), art);
             c.restore();
         },
         reset,

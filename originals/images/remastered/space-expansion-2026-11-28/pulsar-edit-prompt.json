@@ -1,0 +1,6 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "source": "pulsar.png",
+  "output": "pulsar-brighter.png",
+  "prompt": "Use case: lighting-weather. Edit target: the attached existing Exolon Remastered pulsar backdrop. Change ONLY the brightness of the tiny cyan pulsar and its two opposite narrow horizontal slightly diagonal beams. Keep the exact existing position at 47.5 percent width and 53.5 percent height, same framing, same black background, same sparse stars, same dimensions. Make the white-cyan pinpoint core and cyan beams clearly visible when reduced to a 256x176 game background: about 4 times the current radiance in the core and luminous beam ridges, a subtle small violet halo only. Preserve the narrow beam silhouette wholly within x=29 to66 percent and y=48 to59 percent. Everything below 65 percent height and all surrounding background remains almost black. No text, planets, broad glow, flare spikes or new objects."
+}

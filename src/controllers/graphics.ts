@@ -19,6 +19,7 @@ interface GraphicsOptions {
     onChooseClassic?: (mode: string) => void;
     onChooseNative?: (mode: 'amiga' | 'atari-st') => void;
     onTimingMode?: (mode: string) => void;
+    onLoadError?: (message: string) => void;
     loadModes?: (modes: readonly string[]) => Promise<void> | void;
 }
 
@@ -36,6 +37,7 @@ export function createGraphicsController({
     onTimingMode,
     onChooseNative,
     onChooseClassic,
+    onLoadError,
     loadModes,
 }: GraphicsOptions) {
     const selects = { left, right };
@@ -44,9 +46,9 @@ export function createGraphicsController({
     let renderer: ReturnType<typeof createRenderer> | undefined;
     let disposed = false,
         revision = 0;
-    const readyWaiters = new Set<() => void>();
+    const readyWaiters = new Set<{ resolve(): void; reject(error: unknown): void }>();
     function resolveReady() {
-        for (const resolve of readyWaiters) resolve();
+        for (const waiter of readyWaiters) waiter.resolve();
         readyWaiters.clear();
     }
     for (const option of select.options) {
@@ -107,7 +109,22 @@ export function createGraphicsController({
             applyCurrent();
             select.removeAttribute('aria-busy');
         }
-        void loading.then(completeSelection);
+        function failSelection(error: unknown) {
+            if (disposed || version !== revision) return;
+            select.removeAttribute('aria-busy');
+            if (readyWaiters.size) {
+                for (const waiter of readyWaiters) waiter.reject(error);
+                readyWaiters.clear();
+            } else {
+                select.value = renderer?.graphicsMode || currentMode;
+                onChooseClassic?.(select.value);
+                updateVisibility();
+                onLoadError?.(
+                    error instanceof Error ? error.message : 'Could not load the selected artwork.',
+                );
+            }
+        }
+        void loading.then(completeSelection, failSelection);
     }
     for (const side of SPLIT_SIDES) {
         function handleSplitSideChange() {
@@ -153,7 +170,9 @@ export function createGraphicsController({
         },
         async loadCurrent() {
             if (disposed) return;
-            const ready = new Promise<void>((resolve) => readyWaiters.add(resolve));
+            const ready = new Promise<void>((resolve, reject) =>
+                readyWaiters.add({ resolve, reject }),
+            );
             requestSelection();
             await ready;
         },

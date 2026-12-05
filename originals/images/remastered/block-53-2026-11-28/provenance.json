@@ -1,0 +1,59 @@
+{
+  "tool": "built-in image_gen",
+  "origin": "/Users/seles/.codex/generated_images/01a21688-0dc5-7623-b96a-1b217ba26eb5/exec-dba57646-9423-4854-a08c-ffefda2d319c.png",
+  "promptFile": "prompt.txt",
+  "inputs": [
+    {
+      "path": "originals/images/remastered/sprite-comparison-2026-11-28/cards/block-53.png",
+      "sha256": "d16e844127b6120ba434c1fd89d0a70d97704a8b689b938d449cf91f9f04bab6"
+    },
+    {
+      "path": "originals/images/remastered/level-remasters-2026-11-28/generated-fixtures.png",
+      "sha256": "cce51ff6e1be2269441b4fe7588703ce5022144f53fa7c7667513c5cf50f32a3"
+    }
+  ],
+  "generated": {
+    "file": "generated-frame.png",
+    "sha256": "e9458adf8b8835a842af66225cd71f034ecf18df74933c49b18cfe7cd9cfdeb7",
+    "width": 971,
+    "height": 1619
+  },
+  "packing": {
+    "source": {
+      "x": 119,
+      "y": 98,
+      "w": 732,
+      "h": 1423
+    },
+    "target": {
+      "x": 920,
+      "y": 700,
+      "w": 180,
+      "h": 300
+    },
+    "resampler": "Chromium Canvas 2D, imageSmoothingQuality high",
+    "unchangedPixelsOutsideTarget": 1518516
+  },
+  "sprite": {
+    "file": "frame.png",
+    "sha256": "87194b620b5a097c691bd6b34a1e6bb6cc9e65dc6ac93919efe008b5b737573d",
+    "width": 180,
+    "height": 300
+  },
+  "active": {
+    "file": "src/assets/images/remastered/art/fixtures.png",
+    "sha256": "6fcea77fc0775d9bafda6056196d90358a8918d1fc3b47041cf52753ca2a554a",
+    "width": 1254,
+    "height": 1254
+  },
+  "reviewCaptures": [
+    {
+      "file": "comparison.png",
+      "sha256": "c221603d97e565e8d9136434d5596f47cf24d532106cc8ad8b2bb5cec1eaf5d2"
+    },
+    {
+      "file": "screen-066.png",
+      "sha256": "0252386eb2a3c8f6cf4d3e10d8d1e9fa86377865a506c2685a40949ce378823d"
+    }
+  ]
+}

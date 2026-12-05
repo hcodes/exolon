@@ -1,6 +1,7 @@
 import type { GraphicsMode } from '../types/ui.ts';
 import { SCREEN_COUNT } from '../constants/game.ts';
 import { GRAPHICS_MODES } from '../constants/graphics.ts';
+import { readLaunchPlatform } from './game-launch.ts';
 
 export function readObject(raw: unknown): Record<string, unknown> {
     try {
@@ -27,8 +28,7 @@ export function readLaunchOptions(search: string, savedGraphics: unknown) {
         query.get('debug') === '1'
             ? Math.floor(Math.max(0, Math.min(SCREEN_COUNT - 1, Number(query.get('screen')) || 0)))
             : 0;
-    const requested = (query.get('graphics') || '').trim().toLowerCase();
-    const graphics = requested === 'zx-spectrum' ? 'retro' : requested;
+    const graphics = readLaunchPlatform(search);
     return {
         screenIndex: hasLevel ? value - 1 : legacyIndex,
         graphicsMode: GRAPHICS_MODES.includes(graphics as GraphicsMode)

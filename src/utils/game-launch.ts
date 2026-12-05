@@ -1,8 +1,17 @@
 import { PLATFORM_CHOICES } from '../constants/platforms.ts';
+import { GRAPHICS_MODES } from '../constants/graphics.ts';
+import type { GraphicsMode } from '../types/ui.ts';
 
 export type GameIdentity = 'classic' | 'amiga' | 'atari-st' | 'vr';
+export type LaunchPlatform = GraphicsMode | Exclude<GameIdentity, 'classic'>;
+export function readLaunchPlatform(search: string): LaunchPlatform | undefined {
+    const requested = (new URLSearchParams(search).get('platform') || '').trim().toLowerCase();
+    const value = requested === 'zx-spectrum' ? 'retro' : requested;
+    if (value === 'amiga' || value === 'atari-st' || value === 'vr') return value;
+    return GRAPHICS_MODES.includes(value as GraphicsMode) ? (value as GraphicsMode) : undefined;
+}
 export function readGameIdentity(search: string): GameIdentity {
-    const value = new URLSearchParams(search).get('game');
+    const value = readLaunchPlatform(search);
     return value === 'amiga' || value === 'atari-st' || value === 'vr' ? value : 'classic';
 }
 // Game identity is separate from the current game's Graphics/Split choices.

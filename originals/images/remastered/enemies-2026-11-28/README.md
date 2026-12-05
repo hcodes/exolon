@@ -1,0 +1,13 @@
+# Exolon airborne enemy redraw
+
+The user requested high-quality artwork interpreted from the original eight-bit silhouettes, reduced to game size, and a complete original/new comparison. The final direction uses saturated Exolon enamel/ceramic armor, dark recessed structures and controlled highlights. The user further clarified that family20 has a round body and whisker-like antennae, so the elongated pod study was replaced. Early neutral steel studies are drafts, not the selected appearance.
+
+`*-color-master.png` are the selected full-resolution built-in `image_gen` outputs, preserved unchanged. `*-master.png` are the earlier neutral drafts. `generation.json` records the initial prompts and tool origins; `collar-revision.json` records the selected round, whiskered revision of family20 and supersedes its earlier oval study. `source/` contains nearest-neighbor reference views decoded directly from saved ZX sprite bytes; these references and the comparison captures do not replace independent gameplay goldens.
+
+The six source families are small-bank bases 1,16,20,24,37,41. The source masks identify a crescent, sphere, round whiskered drone, split-tail dart, square-core craft and open-frame craft. The pursuer is frame36, a twin-ring mechanical shape; it is not an orb. Hostile launcher and homing projectiles use shifted8 and small10/11. Original dithering is shading, not extra floating armor blocks.
+
+`tools/graphics/enemies.mjs` performs offline high-quality downsampling. Each selected master is cropped to its measured alpha bounds and mapped to the original occupied sprite rectangle inside its 64×64 atlas cell. Projectiles are mirrored into the renderer's right-facing local axis before its existing flight-angle transform. The packed image stores neutral value detail so a small view-owned cache can reproduce all original enemy ink colors without duplicating full assets. `packing.json` records master dimensions/hashes, crop rectangles, target rectangles and the final atlas hash. The original source geometry, trajectories, collisions, randomized palette choices and 16/14/12/14 orb cycle remain unchanged.
+
+The runtime uses five required sprite atlases. Missing enemy art produces the existing loading error; it never reinstates the discarded procedural flying silhouettes. The optional space artwork retains its independent loading lifecycle. No generation, source extraction or packing occurs during a normal build.
+
+`index.html` is the comparative list; its overview includes every selected appearance with original source frames, high-resolution artwork and the actual downsampled runtime sprite. The four-phase overview additionally covers all 24 source animation slots. These are derived review artifacts, not golden references.

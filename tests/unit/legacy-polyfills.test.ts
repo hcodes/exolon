@@ -48,7 +48,7 @@ for (const symbols of ['native', 'missing', 'chromium38'] as const) {
                 const weakSet = new WeakSet([key]);
                 const typed = new Uint8Array(3).fill(7).slice(1);
                 const url = new URL('../game?level=26', 'https://example.test/reex/index.html');
-                url.searchParams.set('graphics', 'c64');
+                url.searchParams.set('platform', 'c64');
                 let finished = false;
                 const values = await Promise.all([Promise.resolve(2), 3]).finally(function () { finished = true; });
                 return JSON.stringify({
@@ -90,7 +90,7 @@ for (const symbols of ['native', 'missing', 'chromium38'] as const) {
                 math: [5, 12, -1, 0, 2],
                 collections: [125, 'player', true],
                 typed: [7, 7],
-                url: 'https://example.test/game?level=26&graphics=c64',
+                url: 'https://example.test/game?level=26&platform=c64',
                 promise: [2, 3],
                 finished: true,
                 fetch: 'function',

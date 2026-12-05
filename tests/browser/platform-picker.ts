@@ -5,6 +5,7 @@ import { checkPickerShip } from './picker-ship.ts';
 import { checkPickerStars } from './picker-stars.ts';
 import { checkPickerTitle } from './picker-title.ts';
 import { checkPickerStatic } from './picker-static.ts';
+import { checkDirectLaunch } from './direct-launch.ts';
 
 declare global {
     interface Window {
@@ -12,6 +13,7 @@ declare global {
     }
 }
 export async function checkPlatformPicker(browser: Browser, name: string) {
+    await checkDirectLaunch(browser, name);
     await checkPickerStatic(browser, name);
     await checkPickerTitle(browser, name);
     await checkPickerStars(browser, name);
@@ -268,7 +270,7 @@ async function checkVrLanding(browser: Browser) {
         );
         try {
             await page.goto(
-                'http://127.0.0.1:8091/?game=vr&graphics=c64&level=41&test=keep' +
+                'http://127.0.0.1:8091/?level=41&test=keep' +
                     (legacy ? '&legacy=1' : '') +
                     '#scene',
             );
@@ -277,7 +279,7 @@ async function checkVrLanding(browser: Browser) {
             await banner.waitFor();
             if (!legacy) {
                 const address = new URL((await banner.getAttribute('href'))!, page.url());
-                assert.equal(address.searchParams.get('game'), 'vr');
+                assert.equal(address.searchParams.get('platform'), 'vr');
                 assert.equal(address.searchParams.get('graphics'), null);
                 assert.equal(address.searchParams.get('level'), '41');
                 assert.equal(address.searchParams.get('test'), 'keep');

@@ -95,9 +95,7 @@ export async function checkAmiga(
                 }),
             );
         try {
-            await page.goto(
-                `http://127.0.0.1:8091/?game=amiga&level=41${legacy ? '&legacy=1' : ''}`,
-            );
+            await page.goto(`http://127.0.0.1:8091/?level=41${legacy ? '&legacy=1' : ''}`);
             const link = page.locator('[data-platform="amiga"][aria-disabled="false"]');
             await link.waitFor();
             assert.equal(
@@ -276,9 +274,10 @@ export async function checkAmiga(
                 };
             });
         try {
-            await page.goto('http://127.0.0.1:8091/?game=amiga');
+            await page.goto('http://127.0.0.1:8091/');
             await page.locator('[data-platform="amiga"][aria-disabled="false"]').waitFor();
             if (scenario === 'gamepad') {
+                await page.locator('[data-platform="amiga"]').focus();
                 await page.waitForTimeout(80);
                 await page.evaluate(() => {
                     window.__amigaPad.buttons[0] = { pressed: true, value: 1 };
@@ -362,7 +361,7 @@ export async function checkAmiga(
     await prepare(teleportPage);
     await observeAmiga(teleportPage);
     try {
-        await teleportPage.goto('http://127.0.0.1:8091/?game=amiga&level=6');
+        await teleportPage.goto('http://127.0.0.1:8091/?level=6');
         await activate(teleportPage.locator('[data-platform="amiga"][aria-disabled="false"]'));
         await activate(teleportPage.locator('#new-game:not([disabled])'));
         await teleportPage.waitForFunction(() => window.__amigaState?.tick > 2);
@@ -408,7 +407,7 @@ export async function checkAmiga(
     await prepare(turretPage);
     await observeAmiga(turretPage);
     try {
-        await turretPage.goto('http://127.0.0.1:8091/?game=amiga&level=4');
+        await turretPage.goto('http://127.0.0.1:8091/?level=4');
         await activate(turretPage.locator('[data-platform="amiga"][aria-disabled="false"]'));
         await activate(turretPage.locator('#new-game:not([disabled])'));
         await turretPage.waitForFunction(() => window.__amigaState?.tick > 2);
@@ -439,7 +438,7 @@ export async function checkAmiga(
     await prepare(rocketPage);
     await observeAmiga(rocketPage);
     try {
-        await rocketPage.goto('http://127.0.0.1:8091/?game=amiga&level=6');
+        await rocketPage.goto('http://127.0.0.1:8091/?level=6');
         await activate(rocketPage.locator('[data-platform="amiga"][aria-disabled="false"]'));
         await activate(rocketPage.locator('#new-game:not([disabled])'));
         await rocketPage.waitForFunction(() => window.__amigaState?.tick > 2);
@@ -640,7 +639,7 @@ export async function checkAmiga(
             });
         });
         try {
-            await scorePage.goto('http://127.0.0.1:8091/?game=amiga' + (legacy ? '&legacy=1' : ''));
+            await scorePage.goto('http://127.0.0.1:8091/' + (legacy ? '?legacy=1' : ''));
             await activate(scorePage.locator('[data-platform="amiga"][aria-disabled="false"]'));
             await scorePage.locator('#new-game:not([disabled])').waitFor({ state: 'attached' });
             await scorePage.evaluate(() => window.__amigaFrame(0));
@@ -788,9 +787,7 @@ export async function checkAmiga(
             // artwork is hidden; source metadata, movement and clock stay intact.
             pistonScene = true;
             gameOverPit = false;
-            await scorePage.goto(
-                'http://127.0.0.1:8091/?game=amiga&level=10' + (legacy ? '&legacy=1' : ''),
-            );
+            await scorePage.goto('http://127.0.0.1:8091/?level=10' + (legacy ? '&legacy=1' : ''));
             await activate(scorePage.locator('[data-platform="amiga"][aria-disabled="false"]'));
             await activate(scorePage.locator('#new-game:not([disabled])'));
             const expectedPiston = gameStarGraphics.resources.spikes.frames[0].flatMap((ink) => [
@@ -827,7 +824,7 @@ export async function checkAmiga(
             assert.deepEqual(pausedPiston, expectedPiston, 'pausing freezes the extended piston');
             mineScene = true;
             pistonScene = false;
-            await scorePage.goto('http://127.0.0.1:8091/?game=amiga' + (legacy ? '&legacy=1' : ''));
+            await scorePage.goto('http://127.0.0.1:8091/' + (legacy ? '?legacy=1' : ''));
             await activate(scorePage.locator('[data-platform="amiga"][aria-disabled="false"]'));
             await activate(scorePage.locator('#new-game:not([disabled])'));
             const orangeBurst = await scorePage.evaluate(() => {
@@ -854,7 +851,7 @@ export async function checkAmiga(
             // the source32x8 impact, never the enemy's48x24 fireball.
             impactScene = true;
             mineScene = false;
-            await scorePage.goto('http://127.0.0.1:8091/?game=amiga' + (legacy ? '&legacy=1' : ''));
+            await scorePage.goto('http://127.0.0.1:8091/' + (legacy ? '?legacy=1' : ''));
             await activate(scorePage.locator('[data-platform="amiga"][aria-disabled="false"]'));
             await activate(scorePage.locator('#new-game:not([disabled])'));
             await scorePage.evaluate(() => window.__amigaFrame(0));
